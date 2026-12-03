@@ -28,7 +28,7 @@ export class EnemySystem {
       hp:def.hp,brain:behaviors[def.behavior],state:"idle",age:0,facing:"front",turn:0,clipTime:0,
       idleUntil:this.time+.5+this.random()*1.6,scan:0,ready:0,route:[],routeUntil:0,
       target:null,lastSeen:null,lastSeenAt:0,goal:null,lock:null,victims:new Set(),sleep:true};
-    this.enemies.push(e);this.nextWake=0;
+    this.enemies.push(e);this.nextWake=0;this.onSpawn?.(e);
     return e;
   }
   set(e,state) {
@@ -41,12 +41,18 @@ export class EnemySystem {
   face(e,dx,dy) {
     if(Math.abs(dx)+Math.abs(dy)<.01) return;
     const next=direction(dx,dy);
-    if(next!==e.facing) {e.facing=next;e.turn=e.def.timing.turn/1000;}
+    if(next!==e.facing) {e.turnFrom=e.facing;e.facing=next;e.turn=e.def.timing.turn/1000;}
   }
-  free(p,pad,radius,except=null) {
-    if(!this.world.canSweep(p.x,p.y,p.x,p.y,pad)) return false;
-    const bodies=[...this.enemies,...this.targets.values()];
-    return !bodies.some(other=>other!==except && other.hp>0 && distance(p,other)<radius+other.radius);
+  spacingScore(body,other,p) {
+    const min=body.radius+other.radius;
+    const a=body.def?.spacing,b=other.def?.spacing;
+    const wx=a&&b?Math.max(min,a[0]+b[0]):min,wy=a&&b?Math.max(min,a[1]+b[1]):min;
+    return ((p.x-other.x)/wx)**2+((p.y-other.y)/wy)**2;
+  }
+  free(p,def) {
+    if(!this.world.canSweep(p.x,p.y,p.x,p.y,def.padding)) return false;
+    const body={radius:def.targetRadius,def};
+    return ![...this.enemies,...this.targets.values()].some(other=>other.hp>0 && this.spacingScore(body,other,p)<1);
   }
   hasExit(p,padding) {
     const grid=this.world.navigation(padding),cx=Math.floor(p.x/16),cy=Math.floor(p.y/16);
@@ -58,8 +64,8 @@ export class EnemySystem {
     if(!this.world.canSweep(e.x,e.y,dest.x,dest.y,pad)) return false;
     for(const other of this.enemies) {
       if(other===e || other.hp<=0) continue;
-      const limit=other.radius+radius;
-      if(distance(dest,other)<limit && distance(dest,other)<distance(e,other)) return false;
+      const score=this.spacingScore(e,other,dest);
+      if(score<1 && score<this.spacingScore(e,other,e)) return false;
     }
     for(const other of this.targets.values()) {
       if(other===e || other.hp<=0) continue;
@@ -68,6 +74,7 @@ export class EnemySystem {
     e.x=dest.x;e.y=dest.y;return true;
   }
   step(e,dx,dy,steer=true) {
+    const factor=this.moveScale?.(e)??1;dx*=factor;dy*=factor;
     const pad=e.def?.padding??0;
     if(this.moveBody(e,dx,dy,pad,e.radius)) return true;
     if(!steer) return false;
@@ -111,23 +118,29 @@ export class EnemySystem {
   }
   damage(e,t) {
     if(!this.targets.has(t.id)||t.hp<=0) return;
-    t.hurt(e.def.damage,e); this.onEvent("damage",{enemy:e,target:t,amount:e.def.damage});
+    const result=t.hurt(e.def.damage,e);
+    if(result?.hit!==false)this.onEvent("damage",{enemy:e,target:t,amount:result?.loss??e.def.damage,absorbed:result?.absorbed??0});
   }
   hit(e,amount,source=null) {
     if(!this.enemies.includes(e)||e.hp<=0||amount<=0) return false;
-    e.hp=Math.max(0,e.hp-amount);this.effect("spark",e,0,e.type==="drone"?22:14);
+    if(this.resolveHit)return this.resolveHit(source,e,amount);
+    e.hp=Math.max(0,e.hp-amount);
+    return this.react(e,source,!(e.def.behavior==="slam" && ["windup","attack"].includes(e.state)));
+  }
+  react(e,source,interrupt) {
+    this.effect("spark",e,0,e.def.hitHeight??14);
     if(!e.hp) {
       this.set(e,"death");e.sleep=false;e.lock=null;
       const detail={id:e.id,type:e.type,table:e.def.loot,x:e.x,y:e.y,source:source?.id};
       this.onEvent("drop",detail);this.world.emit("enemy:drop",detail);
-    } else if(!(e.def.behavior==="slam" && ["windup","attack"].includes(e.state))) {
+    } else if(interrupt) {
       e.lock=null;e.ready=this.time+.24;this.set(e,"hit");e.age=0;
       if(source && this.targets.has(source.id)) {e.target=source;e.lastSeen={x:source.x,y:source.y};e.lastSeenAt=this.time;}
     }
     return true;
   }
   chooseTarget(e) {
-    const candidates=this.opponents(e).filter(t=>distance(t,e)<=e.def.sense && distance(t,e.home)<=e.def.leash && this.visible(e,t));
+    const candidates=this.opponents(e).filter(t=>distance(t,e)<=e.def.sense && distance(t,e.home)<=e.def.leash && (this.visible(e,t) || distance(t,e)<=e.def.sense*.48));
     candidates.sort((a,b)=>distance(e,a)-distance(e,b));
     const next=candidates[0];
     if(next) {e.target=next;e.lastSeen={x:next.x,y:next.y};e.lastSeenAt=this.time;}
@@ -138,7 +151,7 @@ export class EnemySystem {
     if(e.state==="attack") e.brain.active?.(this,e,Math.min(dt,Math.max(0,duration-e.age+dt)));
     if(e.age+1e-9<duration) return;
     if(e.state==="windup") {
-      this.set(e,"attack");e.victims.clear();e.brain.strike(this,e);
+      this.set(e,"attack");e.victims.clear();e.brain.strike?.(this,e);
     } else if(e.state==="attack") {
       this.set(e,"recover");
     } else if(e.state==="recover"||e.state==="hit") {
@@ -216,14 +229,24 @@ export class EnemySystem {
     for(const effect of this.effects) effect.age+=dt;
     this.effects=this.effects.filter(f=>f.age*1000<this.atlas.effects[f.name].count*this.atlas.effects[f.name].frameMs);
     this.projectiles(dt);
-    for(const e of this.enemies) if(!e.sleep || !e.hp) this.think(e,dt);
+    for(const e of this.enemies) if((!e.sleep || !e.hp) && !(e.hp>0 && e.effects?.stun)) {
+      const x=e.x,y=e.y;this.think(e,dt);
+      e.moving=Math.abs(e.x-x)+Math.abs(e.y-y)>.01;
+    }
     for(const e of this.enemies) if(e.finished && e.zone) e.zone.next=Math.max(e.zone.next,this.time+e.zone.interval);
     this.enemies=this.enemies.filter(e=>!e.finished);
   }
 }
 export function animation(e) {
   if(phaseStates.has(e.state)) return {clip:e.state,progress:Math.min(.999,e.age*1000/e.def.timing[e.state])};
-  if(e.turn>0) return {clip:"turn",progress:1-e.turn*1000/e.def.timing.turn};
-  const clip=walking.has(e.state)?"move":"idle";
+  if(e.turn>0) {
+    const order=["front","right","back","left"],from=order.indexOf(e.turnFrom),to=order.indexOf(e.facing);
+    let progress=1-e.turn*1000/e.def.timing.turn, facing=e.facing;
+    const steps=(to-from+4)%4;
+    if(steps===3) {facing=e.turnFrom;progress=1-progress;}
+    if(steps===2) {facing=progress<.5?order[(from+1)%4]:e.facing;progress=(progress*2)%1;}
+    return {clip:"turn",progress,facing};
+  }
+  const clip=walking.has(e.state) && e.moving?"move":"idle";
   return {clip,progress:(e.clipTime*1000/e.def.timing[clip])%1};
 }

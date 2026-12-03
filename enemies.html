@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172322"><link rel="icon" href="data:,"><title>敌人演练场 · 岑渡</title><link rel="stylesheet" href="game/enemies/lab.css"></head>
+<body><header><div class="mast"><a class="back" href="./" aria-label="返回测试地图">↖</a><span>岑渡 <i>/</i> 城区测试地图</span></div>
+<nav><button id="battleTab" aria-pressed="true">战斗演练</button><button id="galleryTab" aria-pressed="false">动作图鉴</button></nav></header>
+<main><div class="heading"><div><div class="eyebrow">换热厂  /  敌情档案</div><h1>基础敌人演练场</h1></div><div class="head-actions"><select id="map" aria-label="测试地图"><option value="arena">换热厂试车道</option><option value="city">原城区 · 基地出发</option></select><button id="reset" title="重开当前场景">↺ 重置</button></div></div>
+<div class="layout"><section class="work">
+<div id="battle"><div class="panelhead"><span class="lamp"></span><strong id="district">换热厂试车道</strong><small id="sessionState">准备中</small></div>
+<div class="stage" id="stage"><canvas id="field" tabindex="0" aria-label="战斗测试场"></canvas><div class="actorHud"><div>岑渡 <b id="hp">100 / 100</b></div><div class="hpTrack"><i id="hpFill"></i></div></div><div id="fieldNote" role="status"></div>
+<div class="touchpad"><button data-key="KeyW" aria-label="向上移动">↑</button><div><button data-key="KeyA" aria-label="向左移动">←</button><button data-key="KeyS" aria-label="向下移动">↓</button><button data-key="KeyD" aria-label="向右移动">→</button></div></div></div>
+<div class="transport"><button id="play" class="primary">开始演练</button><button id="pulse">释放脉冲</button><span id="stats"></span></div>
+<div class="controls"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>空格</kbd> 近身脉冲</span><span><kbd>P</kbd> 暂停</span></div></div>
+<div id="gallery" hidden><div class="panelhead"><span class="lamp"></span><strong>逐帧预览</strong><small id="clipInfo"></small></div>
+<div class="viewer"><canvas id="specimen" width="420" height="228" aria-label="当前敌人的可控逐帧动画"></canvas></div>
+<div class="gallery-controls"><label>动作 <select id="clip"></select></label><label>朝向 <select id="face"><option value="front">正面</option><option value="back">背面</option><option value="left">左侧</option><option value="right" selected>右侧</option></select></label><button id="animPlay">暂停动画</button><button id="next">下一帧</button></div><input id="scrub" type="range" min="0" max="5" value="0" aria-label="动画帧"></div>
+</section>
+<aside><div class="sidehead">敌人档案 <span>选择查看</span></div><div id="roster"></div><article><div class="identity"><div class="serial" id="serial"></div><h2 id="name"></h2></div><canvas id="portrait" width="238" height="108" aria-label="敌人侧视像素图"></canvas><dl id="specs"></dl><p id="counter"></p><button id="openGallery">查看逐帧动作 ↗</button></article></aside></div><div id="error" role="alert" hidden></div></main>
+<script type="module" src="game/enemies/lab.js"></script></body></html>

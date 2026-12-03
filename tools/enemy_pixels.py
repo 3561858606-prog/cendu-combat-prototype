@@ -122,7 +122,7 @@ def hound(r, gait, breath, tension, attack, fall, flash, variant):
     for side in (-1,1):
         for end in (-1,1):
             stride=math.sin(gait)*side*end*5
-            lift=max(0,math.sin(gait)*side*end)*3
+            lift=max(0,math.cos(gait)*side*end)*3 if gait else 0
             root=(side*5,end*9,hip)
             knee=(side*6,end*9-4+stride*.45,hip*.60+lift)
             heel=(side*7,end*9+(2 if end<0 else -2)+stride,4+lift+4*attack)
@@ -178,6 +178,11 @@ def drone(r, gait, breath, tension, attack, fall, flash, variant, phase):
     r.line((0,-6,z+3),(0,-9,z+11),1,GUN)
     r.light((0,-9,z+11),REDLIGHT,1)
     # Gun cradles below the hull, independently replaceable per animation frame.
+    drone_gun(r,z,attack,flash)
+    r.mount=r.project((0,0,z-9))[0]
+
+
+def drone_gun(r,z,attack,flash):
     r.weapon=True
     r.plate(0,3,z-11,8,10,5,VIOLET)
     r.plate(0,10-3*attack,z-10,5,13,4,GUN,1)
@@ -192,8 +197,9 @@ def heavy(r,gait,breath,tension,attack,fall,flash,variant):
     hip=23+breath-dip
     for s in (-1,1):
         stride=s*math.sin(gait)
-        r.plate(s*9,2+4*stride,max(0,2*stride),11,15,6,GUN,3,1)
-        r.plate(s*9,2+4*stride,4+max(0,2*stride),10,10,10,GOLD,2,-1)
+        lift=max(0,3*math.cos(gait)*s) if gait else 0
+        r.plate(s*9,2+4*stride,lift,11,15,6,GUN,3,1)
+        r.plate(s*9,2+4*stride,4+lift,10,10,10,GOLD,2,-1)
         r.line((s*9,0,hip+2),(s*9,1+4*stride,9+2*stride),6,STEEL)
         r.plate(s*9,6+3*stride,9,8,4,5,SHELL,1)
     r.plate(0,0,hip-4,21,15,8,GUN,3)
@@ -238,20 +244,23 @@ def heavy(r,gait,breath,tension,attack,fall,flash,variant):
 
 def make_frame(kind, clip, i, direction, variant=0, socket=False):
     n=CLIPS[clip]; t=i/max(1,n-1); phase=i/n
-    gait=phase*math.tau if clip=="move" else 0
+    gait=phase*math.tau+.001 if clip=="move" else 0
     breath=round(math.sin(phase*math.tau)*(1.6 if kind=="drone" else 1)) if clip in ("idle","move") else 0
     tension=t if clip=="windup" else 0
     attack=(1-t*.25) if clip=="attack" else (.7*(1-t) if clip=="recover" else 0)
     fall=t if clip=="death" else 0
     jerk=([4,-2,1][i] if clip=="hit" else 0)
-    angle=DIRS[direction]-(1-t)*54 if clip=="turn" else DIRS[direction]
+    order=("front","right","back","left")
+    previous=order[order.index(direction)-1]
+    sweep=(DIRS[direction]-DIRS[previous])%360
+    angle=DIRS[direction]-(1-t)*sweep if clip=="turn" else DIRS[direction]
     r=Rig(CELLS[kind],angle,fall,jerk)
     flash=("#fff5bc" if i%2==0 else "#ff9256") if clip=="windup" else ("#514850" if fall>.55 else None)
     args=(r,gait,breath,tension,attack,fall,flash,variant)
     if kind=="drone": drone(*args,phase=phase)
     elif kind=="hound": hound(*args)
     else: heavy(*args)
-    return r.muzzle if socket else r.render()
+    return getattr(r,socket) if socket else r.render()
 
 
 def effects():
@@ -272,6 +281,8 @@ def effects():
             elif name in ("slam","pulse"):
                 rad=(8+i*4) if name=="slam" else 8+i*5
                 color="#f0ae69" if name=="slam" else "#abf5d9"
+                if i==0:
+                    d.ellipse((4,4,60,60),outline=color,width=1)
                 for j in range(6):
                     d.arc((32-rad,32-rad,32+rad,32+rad),j*60+i*3,j*60+44+i*3,color,2)
                 if name=="slam":
@@ -316,10 +327,26 @@ def export():
             duration=timing.get(clip,{"idle":960,"move":640,"turn":160}.get(clip,480))
             gallery[0].save(dest/"gif"/f"{clip}.gif",save_all=True,append_images=gallery[1:],duration=round(duration/count/10)*10,loop=0,disposal=2)
         for name,im in zip(("body","weapon","sheet"),sheets): im.save(dest/f"{name}.png")
-        atlas["actors"][kind]={"cell":[w,h],"anchor":[ax,ay]}
-    atlas["actors"]["drone"]["muzzle"]={d:make_frame("drone","attack",0,d,socket=True) for d in DIRS}
+        idle_top=min(make_frame(kind,"idle",0,d)[2].getbbox()[1] for d in DIRS)
+        atlas["actors"][kind]={"cell":[w,h],"anchor":[ax,ay],"labelHeight":ay-idle_top+6}
+    # A steerable gun uses the same mount and geometry as the composed frame masters.
+    mounts={d:[make_frame("drone",clip,i,d,socket="mount") for clip,n in CLIPS.items() for i in range(n)] for d in DIRS}
+    gun_sheet=Image.new("RGBA",(48*4,48*32))
+    sockets=[]; axes=[]
+    for row in range(32):
+        angle=row*360/32; axes.append([round(math.sin(angle*DEG),5),round(.46*math.cos(angle*DEG),5)])
+        positions=[]
+        for col in range(4):
+            gun=Rig((48,48,24,30),angle)
+            drone_gun(gun,10,col/3,None)
+            positions.append(gun.muzzle)
+            gun_sheet.paste(gun.render()[2],(48*col,48*row))
+        sockets.append(positions)
+    gun_sheet.save(OUT/"drone/turret.png")
+    atlas["actors"]["drone"]["turret"]={"cell":48,"anchor":[24,29],"mounts":mounts,"sockets":sockets,"axes":axes}
     (OUT/"atlas.json").write_text(json.dumps(atlas,indent=2)+"\n")
     boards()
+    attack_reel(atlas)
 
 
 def boards():
@@ -345,6 +372,42 @@ def boards():
                 w,h,ax,ay=CELLS[kind]; xx=(430+j*370 if concepts else 355+j*186)
                 paste(img,part,xx-ax*2,y+111-ay*2,2)
         img.save(OUT/("概念选案.png" if concepts else "四向定稿.png"))
+
+
+def attack_reel(atlas):
+    defs=json.loads((ROOT/"game/enemies/catalog.json").read_text())["types"]
+    try:
+        font=ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc",18)
+        small=ImageFont.truetype("/System/Library/Fonts/STHeiti Light.ttc",14)
+    except OSError:
+        font=small=ImageFont.load_default(size=16)
+    gallery=[]
+    for t in range(0,2900,50):
+        im=Image.new("RGB",(756,271),"#192623");d=ImageDraw.Draw(im)
+        d.text((20,13),"攻击节奏  /  三种基础敌人",font=font,fill="#e9eadd")
+        for j,(kind,defn) in enumerate(defs.items()):
+            x=j*250+3;y=206
+            d.rectangle((x+6,47,x+244,260),fill="#24332f")
+            d.line((x+15,y,x+235,y),fill="#4a594d")
+            d.text((x+18,55),defn["name"],font=font,fill=defn["color"])
+            d.text((x+157,59),defn["serial"],font=small,fill="#bdc8b9")
+            t1=t-250;clip="idle";phase=0
+            for key in ("windup","attack","recover"):
+                dur=defn["timing"][key]
+                if 0<=t1<dur:
+                    clip=key;phase=t1/dur;break
+                t1-=dur
+            col=min(CLIPS[clip]-1,int(phase*CLIPS[clip]))
+            face="front" if kind=="heavy" else "right" if kind=="hound" else "front"
+            frame=Image.open(OUT/kind/"frames"/face/clip/f"{col:02}.png")
+            w,h,ax,ay=CELLS[kind];frame=frame.resize((w*2,h*2),Image.Resampling.NEAREST)
+            im.paste(frame,(x+123-ax*2,y-ay*2),frame)
+            caption={"idle":"待机","windup":"前摇","attack":"攻击","recover":"收招"}[clip]
+            d.text((x+18,226),caption,font=small,fill="#dce4d5")
+            d.rectangle((x+74,234,x+220,237),fill="#526056")
+            if clip!="idle":d.rectangle((x+74,234,x+74+int(146*phase),237),fill=defn["color"])
+        gallery.append(im)
+    gallery[0].save(OUT/"攻击节奏.gif",save_all=True,append_images=gallery[1:],duration=50,loop=0,disposal=2)
 
 
 if __name__=="__main__":

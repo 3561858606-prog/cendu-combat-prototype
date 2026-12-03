@@ -8,7 +8,8 @@ export function surface(w,h) {
 
 const CHUNK=256, CACHE_LIMIT=48, GID=0x0fffffff;
 export class Renderer {
-  constructor(canvas,world) {
+  constructor(canvas,world,zoom=1) {
+    this.zoom=zoom;
     this.canvas=canvas; this.ctx=canvas.getContext("2d",{alpha:false});
     this.world=world; this.cache=new Map(); this.glows=new Map();
     this.camera={x:0,y:0}; this.stats={chunks:0,visible:0,builds:0,faded:0};
@@ -18,7 +19,7 @@ export class Renderer {
     // Quantize on physical display pixels so Retina screens retain crisp edges.
     const w=innerWidth,h=innerHeight;
     const density = window.devicePixelRatio || 1;
-    const fit = Math.max(1 / density, Math.min(4, w / 980, h / 550));
+    const fit = Math.max(1 / density, Math.min(4, w * this.zoom / 980, h * this.zoom / 550));
     this.scale = Math.max(Math.ceil(.62 * density), Math.floor(fit * density)) / density;
     this.canvas.width=Math.ceil(w/this.scale); this.canvas.height=Math.ceil(h/this.scale);
     this.canvas.style.width=this.canvas.width*this.scale+"px"; this.canvas.style.height=this.canvas.height*this.scale+"px";
@@ -93,7 +94,8 @@ export class Renderer {
     const ctx=this.ctx,c=this.canvas, world=this.world;
     const ox=Math.round(this.camera.x),oy=Math.round(this.camera.y);
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#162331";ctx.fillRect(0,0,c.width,c.height);
-    ctx.translate(-ox,-oy);
+    const shake=entities?.view?.shake||0;
+    ctx.translate(-ox+Math.round(Math.sin(time*.085)*shake*13),-oy+Math.round(Math.cos(time*.095)*shake*9));
     const x0=Math.floor(ox/CHUNK), y0=Math.floor(oy/CHUNK);
     const x1=Math.min(Math.ceil(world.w/CHUNK),Math.ceil((ox+c.width)/CHUNK)), y1=Math.min(Math.ceil(world.h/CHUNK),Math.ceil((oy+c.height)/CHUNK));
     for (let cy=y0;cy<y1;cy++) for (let cx=x0;cx<x1;cx++) {
@@ -132,7 +134,7 @@ export class Renderer {
     sortable.sort(depth);
     for (const o of sortable) {
       if (o.draw) o.draw(ctx);
-      else if (o.actor) this.character(player,time);
+      else if (o.actor) {if(entities?.drawHero)entities.drawHero(ctx);else this.character(player,time);}
       else this.sprite(o,player,time,exploration.opened);
     }
     for (const o of foreground) this.sprite(o,player,time,exploration.opened);
@@ -148,6 +150,7 @@ export class Renderer {
     ctx.imageSmoothingEnabled=true;
     ctx.drawImage(exploration.veil,0,0,world.w,world.h);
     ctx.imageSmoothingEnabled=false;
+    entities?.overlay?.(ctx);
     this.stats.visible=visible.length;this.stats.chunks=this.cache.size;
   }
 }

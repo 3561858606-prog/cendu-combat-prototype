@@ -1,0 +1,25 @@
+.battle {--cyan:#91e1c9;--ink:#12242de8;--edge:#9dbdae69;--gold:#efbd7d}
+.battle #scene {cursor:crosshair}
+#combatVitals {bottom:51px;left:22px;width:260px;padding:11px 13px 7px;border-left:3px solid var(--cyan);pointer-events:none}
+.pilot,.hpLine,.kit,#battleMenu, #hotbar {display:flex;align-items:center}.pilot {justify-content:space-between}.pilot b {font:700 18px/1.2 "PingFang SC",sans-serif;letter-spacing:.16em}
+.pilot span,.hpLine,#resources,.kit,.sheet small,.sheet footer {font-size:11px;color:#c4d2c9}.hpLine {justify-content:space-between;margin:7px 0 3px}.hpLine strong {color:#e8f1dc;font:600 11px monospace}
+.healthRail {height:5px;background:#425452}.healthRail i {display:block;height:100%;background:var(--cyan)}
+#resources {margin:6px 0 1px;font-variant-numeric:tabular-nums}
+.kit {margin-top:5px;border-top:1px solid #718f833b;gap:3px;color:var(--gold)}
+#weaponIcon {width:61px;height:27px;background:url('../../art/combat/equipment.png') no-repeat;background-size:64px 128px;image-rendering:pixelated}
+#battleMenu,#hotbar,#debugReadout {position:absolute;z-index:2;right:22px}
+#battleMenu {top:183px;gap:4px;flex-wrap:wrap;max-width:175px;justify-content:flex-end}
+#battleMenu button,#hotbar button,.sheet button {color:#dae7df;border:1px solid var(--edge);background:var(--ink);border-radius:3px;padding:5px 8px;font-size:11px}
+#battleMenu button:first-child,.sheet button {color:var(--cyan)}#battleMenu button[aria-pressed=true] {border-color:var(--cyan)}
+#hotbar {bottom:18px;gap:4px}#hotbar button {display:grid;position:relative;gap:4px;min-width:47px;height:53px;text-align:left;align-content:start;padding:5px 6px;overflow:hidden;background:linear-gradient(to top,#375852eb var(--cool),var(--ink) var(--cool))}
+#hotbar button small {position:absolute;right:2px;top:2px;font:8px monospace;color:var(--gold)}#hotbar kbd {justify-self:start;color:var(--cyan)}#hotbar button:disabled{opacity:.7}
+#debugReadout {top:241px;margin:0;padding:7px 9px;color:#c2e2cb;font:11px/1.5 monospace;pointer-events:none}
+.combatModal {position:absolute;inset:0;z-index:6;background:#0a151dc9;display:grid;place-items:center;backdrop-filter:blur(2px)}
+.sheet {width:min(490px,92vw);max-height:92vh;overflow:auto;background:#192c34;box-shadow:0 16px 65px #0610189c;border:1px solid #729887;border-top:3px solid var(--cyan);padding:23px}
+.sheet header {display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.sheet h2 {color:#ecf0dc}.sheet button {padding:8px 12px}
+#gearSlots {display:grid;grid-template-columns:1fr 1fr;gap:12px}#gearSlots label {display:grid;gap:4px;font-size:11px;color:#97b5a8}
+#gearSlots select {font:inherit;font-size:13px;padding:7px 4px;background:#10242b;color:#e3ece0;border:1px solid #526f66;max-width:100%}.sheet footer {margin-top:18px}
+.loss {width:320px;text-align:center}.loss h2 {margin-top:6px}.loss p {font-size:13px;margin:14px}
+@media(max-width:730px){#combatVitals {width:190px;bottom:80px;left:9px}#hotbar{left:9px;right:auto;bottom:9px}.battle #controls{display:none}#battleMenu,#debugReadout{right:10px}#battleMenu{top:133px}#debugReadout{top:200px}}
+@media(max-height:510px){#combatVitals{width:185px;bottom:40px}#battleMenu{top:115px}}
+#hotbar button {min-width:57px;height:58px;align-content:space-between}#hotbar button i {pointer-events:none;position:absolute;right:3px;top:13px;width:32px;height:16px;background-image:url('../../art/combat/equipment.png');image-rendering:pixelated}

@@ -11,6 +11,15 @@ export class EncounterSpawner {
       return {point,roster,quota:Math.max(0,Math.floor(point.p.count??3)),interval:Math.max(.25,point.p.respawnSeconds??12),next:0,sequence:0};
     });
   }
+  placeInitial(p) {
+    const sim=this.sim,z=this.zones.find(zone=>zone.point.p.key===p.p.encounter);
+    const type=p.p.enemyType,def=sim.catalog.types[type];
+    if(!z || !def || !z.roster.includes(type) || !inside(z.point,p) || sim.enemies.filter(e=>e.zone===z).length>=z.quota ||
+       !this.allowed(p,def.padding) || !sim.free(p,def) || !sim.hasExit(p,def.padding))
+      throw Error("请检查初始站位、编组配额和通行空间 · "+p.name);
+    z.sequence++;
+    return sim.add(type,{x:p.x,y:p.y},z);
+  }
   allowed(p,padding) {
     const halfW=6+padding, halfH=3+padding;
     return !this.safe.some(r=>p.x+halfW>=r.x && p.x-halfW<r.x+r.w && p.y+halfH>=r.y && p.y-halfH<r.y+r.h);
@@ -32,7 +41,7 @@ export class EncounterSpawner {
         if(q.w<hw*2 || q.h<hh*2) break;
         const p={x:q.x+hw+this.random()*(q.w-2*hw),y:q.y+hh+this.random()*(q.h-2*hh)};
         if(!this.allowed(p,def.padding) || inside(view,p,Math.max(rules.spawnMargin,sim.atlas.actors[kind].anchor[1])) ||
-           observers.some(o=>distance(o,p)<100) || !sim.free(p,def.padding,def.targetRadius)) continue;
+           observers.some(o=>distance(o,p)<100) || !sim.free(p,def)) continue;
         // Prefer connected grid centers, so an authored rectangle cannot put a unit inside an isolated prop.
         if(!sim.hasExit(p,def.padding)) continue;
         const enemy=sim.add(kind,p,z);

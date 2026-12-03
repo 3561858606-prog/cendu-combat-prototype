@@ -6,6 +6,7 @@
 <title>测试地图 · 岑渡</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="game/style.css">
+<link rel="stylesheet" href="game/combat/battle.css">
 <main id="game" aria-label="测试地图探索原型">
   <canvas id="scene" aria-label="岑渡所在的城市街区" tabindex="0"></canvas>
   <section id="location" class="hud">
@@ -28,6 +29,21 @@
       </div>
     </div>
   </section>
+  <div id="tactical" hidden>
+    <section id="combatVitals" class="hud" aria-label="战斗状态">
+      <div class="pilot"><b>岑渡</b><span id="killCount"></span></div>
+      <div class="hpLine"><span>生命</span><strong id="health"></strong></div>
+      <div class="healthRail"><i id="healthBar"></i></div><div id="resources"></div>
+      <div class="kit"><i id="weaponIcon"></i><span id="equippedName"></span></div>
+    </section>
+    <nav id="battleMenu" aria-label="演练工具"><button id="trainButton">进入演练</button><button id="gearButton">换装 <kbd>G</kbd></button><button id="debugButton" aria-pressed="false">调试</button><button id="soundButton" aria-pressed="false">声音关</button></nav>
+    <div id="hotbar" aria-label="战斗操作"></div><pre id="debugReadout" class="hud" hidden></pre>
+    <section id="loadout" class="combatModal" hidden role="dialog" aria-modal="true" aria-labelledby="loadoutTitle">
+      <div class="sheet"><header><div><small>开发者面板</small><h2 id="loadoutTitle">装备配置</h2></div><button id="gearClose">返回街区 <kbd>G</kbd></button></header>
+        <div id="gearSlots"></div><footer>更换后即时生效。打开面板时战斗暂停。</footer></div>
+    </section>
+    <section id="defeat" class="combatModal" hidden role="dialog" aria-modal="true" aria-labelledby="failTitle"><div class="sheet loss"><small>行动记录</small><h2 id="failTitle">岑渡倒下了</h2><p id="result"></p><button id="restartButton">从补给点重新开始</button></div></section>
+  </div>
   <div id="loading" role="status">正在载入街区…</div>
 </main>
 <script type="module" src="game/main.js"></script>

@@ -11,7 +11,8 @@ const motion={x:0,y:0};
 async function start() {
   if (!/^[a-z0-9_-]+$/i.test(mapId)) throw new Error("地图文件名无效");
   const world=await World.load("./maps/"+mapId+".tmj");
-  const renderer=new Renderer($("scene"),world);
+  const combatMode=query.get("mode")!=="explore";
+  const renderer=new Renderer($("scene"),world,combatMode?1.65:1);
   const survey=new Exploration(world,mapId);
   const p={x:world.spawn.x,y:world.spawn.y,facing:"front",walking:false,stride:0};
   const initial=survey.checkpoint;
@@ -24,6 +25,19 @@ async function start() {
     $("message").textContent=text;$("message").classList.add("show");
     clearTimeout(flashTimer);flashTimer=setTimeout(()=>$("message").classList.remove("show"),2100);
   }
+  const battle=combatMode?await (await import("./combat/session.js")).createBattle(world,renderer,p,flash,query.get("seed")):null;
+  if(battle){
+    battle.onClear=()=>{keys.clear();motion.x=motion.y=0;};
+    battle.respawnPoint=()=>survey.checkpoint?{x:survey.checkpoint.p.useX,y:survey.checkpoint.p.useY}:world.spawn;
+    const canvas=renderer.canvas,aim=e=>{battle.pointer={x:e.clientX,y:e.clientY};};
+    canvas.addEventListener("pointermove",aim);
+    canvas.addEventListener("pointerdown",e=>{
+      if(battle.paused||e.button!==0)return;
+      aim(e);canvas.focus();canvas.setPointerCapture(e.pointerId);battle.held=true;battle.request("primary");
+    });
+    canvas.addEventListener("lostpointercapture",()=>{battle.held=false;});
+    addEventListener("pointerup",()=>{battle.held=false;});
+  }
   function respawn() {
     const cp=survey.checkpoint;
     const x=cp?.p.useX??world.spawn.x,y=cp?.p.useY??world.spawn.y;
@@ -31,7 +45,7 @@ async function start() {
     renderer.follow(p,0,true);survey.discover(x,y);world.emit("respawn",{x,y});flash("已返回"+(cp?.name??"安全基地"));
   }
   function use() {
-    if(chartOpen) return;
+    if(chartOpen||battle?.paused||p.hp===0) return;
     const point=world.nearby(p.x,p.y);
     if (!point) return;
     if (point.kind==="Rest") {
@@ -62,7 +76,8 @@ async function start() {
     $("chartProgress").textContent="已测绘 "+survey.percent()+"%";
   }
   function toggleChart() {
-    chartOpen=!chartOpen;$("chart").hidden=!chartOpen;keys.clear();motion.x=motion.y=0;
+    if(battle && (battle.panel.open||p.hp<=0))return;
+    chartOpen=!chartOpen;if(battle){battle.chart=chartOpen;battle.clearInput();}$("chart").hidden=!chartOpen;keys.clear();motion.x=motion.y=0;
     if(chartOpen) {p.walking=false;drawChart();$("closeChart").focus();}
     else $("scene").focus({preventScroll:true});
   }
@@ -79,7 +94,7 @@ async function start() {
     near=world.nearby(p.x,p.y);$("interact").hidden=!near||chartOpen;
     if(near) {
       const label=near.kind==="Rest"?"休息":near.kind==="Loot"?(survey.opened.has(near.p.key)?"查看空箱":"检查装备箱"):"访问终端";
-      const k=document.createElement("kbd");k.textContent="E";$("interact").replaceChildren(k,document.createTextNode(label));
+      const k=document.createElement("kbd");k.textContent=battle?"F":"E";$("interact").replaceChildren(k,document.createTextNode(label));
     }
   }
   function triggers() {
@@ -93,11 +108,15 @@ async function start() {
     active=next;
   }
   function tick(time) {
-    const dt=last?Math.min((time-last)/1000,.075):0;last=time;
+    const elapsed=last?(time-last)/1000:0,dt=Math.min(elapsed,battle ? .25 : .075);last=time;
     let dx=motion.x+Number(keys.has("KeyD")||keys.has("ArrowRight"))-Number(keys.has("KeyA")||keys.has("ArrowLeft"));
     let dy=motion.y+Number(keys.has("KeyS")||keys.has("ArrowDown"))-Number(keys.has("KeyW")||keys.has("ArrowUp"));
     if (chartOpen) dx=dy=0;
     const length=Math.hypot(dx,dy),speed=keys.has("ShiftLeft")||keys.has("ShiftRight")?200:116;
+    if(battle){
+      battle.tick(dt,dx,dy,keys.has("ShiftLeft")||keys.has("ShiftRight"));
+      if(elapsed>0)battle.panel.frameMs+=.075*(Math.min(elapsed,.25)*1000-battle.panel.frameMs);
+    }else{
     p.walking=false;
     if (length) {
       const scale=speed*dt/Math.max(1,length);
@@ -106,9 +125,10 @@ async function start() {
       const distance=Math.hypot(p.x-x,p.y-y);
       p.walking=distance>.01;p.stride+=distance;
     }
-    survey.discover(p.x,p.y);triggers();renderer.follow(p,dt);
-    renderer.draw(p,time,survey);
-    if(hudAt<0||time-hudAt>=95) {hudAt=time;updateHud();}
+    }
+    survey.discover(p.x,p.y);triggers();if(!battle)renderer.follow(p,dt);
+    renderer.draw(p,battle?battle.core.time*1000:time,survey,battle);
+    if(hudAt<0||time-hudAt>=95) {hudAt=time;updateHud();battle?.panel.update();}
     if(time-saveAt>1800) {survey.save();saveAt=time;}
     requestAnimationFrame(tick);
   }
@@ -121,12 +141,24 @@ async function start() {
   $("miniButton").onclick=toggleChart;$("closeChart").onclick=toggleChart;$("interact").onclick=use;
   addEventListener("keydown",e=>{
     if (e.metaKey||e.ctrlKey||e.altKey) return;
+    if (battle?.panel.open){
+      if(!e.repeat&&["Escape","KeyG"].includes(e.code)){e.preventDefault();battle.panel.toggle();} return;
+    }
+    if (battle?.failed || (p.hp===0 && battle))return;
     if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
-    if (e.repeat && ["KeyE","KeyM","KeyR","Escape"].includes(e.code)) return;
+    if(e.repeat && !["KeyA","KeyD","KeyW","KeyS","ShiftLeft","ShiftRight","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))return;
     if(e.code==="KeyM" || (e.code==="Escape" && chartOpen)) {toggleChart();return;}
     if(chartOpen) return;
-    if(e.code==="KeyE") use();
-    if(e.code==="KeyR") respawn();
+    if(battle){
+      if(e.code==="KeyG"){battle.panel.toggle();return;}
+      if(e.code==="F3"){e.preventDefault();battle.panel.toggleDebug();return;}
+      if(e.code==="KeyF"){use();return;}
+      const binding={Space:"dash",KeyQ:"q",KeyE:"e",KeyR:"special",KeyC:"aux"}[e.code];
+      if(binding){battle.request(binding);return;}
+    }else{
+      if(e.code==="KeyE")use();
+      if(e.code==="KeyR")respawn();
+    }
     keys.add(e.code);
   });
   addEventListener("keyup",e=>keys.delete(e.code));
@@ -137,7 +169,7 @@ async function start() {
     motion.x=clamp(dx/length,-1,1);motion.y=clamp(dy/length,-1,1);
     knob.style.transform="translate("+motion.x*25+"px,"+motion.y*25+"px)";
   }
-  function reset() {keys.clear();motion.x=motion.y=0;knob.style.transform="";last=0;}
+  function reset() {battle?.clearInput();keys.clear();motion.x=motion.y=0;knob.style.transform="";last=0;}
   stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stickMove(e);};
   stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId)) stickMove(e);};
   stick.onlostpointercapture=reset;
@@ -146,7 +178,7 @@ async function start() {
   addEventListener("pagehide",()=>survey.save());
   document.addEventListener("visibilitychange",()=>{if(document.hidden){reset();survey.save();}});
   // The prototype exposes the same live APIs used by gameplay and acceptance.
-  window.cityGame={world,player:p,renderer,survey,respawn,interact:use,refreshLoot};
+  window.cityGame={world,player:p,renderer,survey,battle,respawn:battle?()=>battle.restart():respawn,interact:use,refreshLoot};
   survey.discover(p.x,p.y);updateHud();$("loading").hidden=true;
   $("scene").focus({preventScroll:true});requestAnimationFrame(tick);
 }

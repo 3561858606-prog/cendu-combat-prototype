@@ -7,7 +7,7 @@ import {spawn} from "node:child_process";
 import {createHash} from "node:crypto";
 
 const base=fileURLToPath(new URL("../",import.meta.url));
-const port=Number(process.env.PORT || 4178);
+const port=Number(process.env.PORT || 4189);
 const instance="cendu-city-map-"+createHash("sha256").update(resolve(base)).digest("hex").slice(0,16);
 const types={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json",
              ".tmj":"application/json",".tsj":"application/json",".png":"image/png"};
@@ -24,12 +24,13 @@ const server=createServer(async(req,res)=>{
   } catch {res.writeHead(404).end();}
 });
 const auto=process.argv.includes("--open");
+const entry=process.argv.includes("--enemies")?"enemies.html":process.argv.includes("--explore")?"?mode=explore":"";
 const openURL=url=>spawn("open",[url],{stdio:"ignore"});
 server.on("error",async err=>{
   if(err.code==="EADDRINUSE" && auto) {
     try {
       const url="http://127.0.0.1:"+port;
-      if(await (await fetch(url+"/map-status")).text()===instance) {openURL(url);return;}
+      if(await (await fetch(url+"/map-status")).text()===instance) {openURL(url+"/"+entry);return;}
     } catch {}
     server.listen(0,"127.0.0.1");return;
   }
@@ -38,6 +39,6 @@ server.on("error",async err=>{
 server.on("listening",()=>{
   const url="http://127.0.0.1:"+server.address().port+"/";
   console.log("测试地图  "+url);
-  if(auto) openURL(url);
+  if(auto) openURL(url+entry);
 });
 server.listen(port,"127.0.0.1");

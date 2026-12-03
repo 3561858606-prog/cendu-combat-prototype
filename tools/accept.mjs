@@ -6,8 +6,8 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_PATH || "playwright");
 const stage=process.argv[2] || "sample";
 if (!["sample","city"].includes(stage)) throw new Error("sample | city");
-const dir=fileURLToPath(new URL("../验收/",import.meta.url));
-const url=(process.env.MAP_URL || "http://127.0.0.1:4178")+"/?map="+stage;
+const dir=process.env.MAP_REPORT_DIR || fileURLToPath(new URL("../验收/",import.meta.url));
+const url=(process.env.MAP_URL || "http://127.0.0.1:4189")+"/?mode=explore&map="+stage;
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:"chrome",headless:process.env.HEADLESS==="1",
   args:["--window-size=1280,820","--disable-backgrounding-occluded-windows"]});

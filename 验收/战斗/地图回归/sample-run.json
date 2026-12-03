@@ -1,0 +1,415 @@
+{
+  "stage": "sample",
+  "localTime": "2026-12-03 17:01:07",
+  "chrome": "158.0.8127.107",
+  "headless": true,
+  "readyMs": 103,
+  "viewport": [
+    1280,
+    720
+  ],
+  "staticChecks": {
+    "dims": [
+      128,
+      128
+    ],
+    "layers": 11,
+    "images": 360,
+    "anchors": [
+      {
+        "id": "base",
+        "zone": "安全基地",
+        "pathCells": 1
+      },
+      {
+        "id": "neon",
+        "zone": "霓虹商业街",
+        "pathCells": 101
+      },
+      {
+        "id": "market",
+        "zone": "地下黑市",
+        "pathCells": 83
+      },
+      {
+        "id": "plaza",
+        "zone": "中央广场",
+        "pathCells": 91
+      },
+      {
+        "id": "junction-west",
+        "zone": "安全基地",
+        "pathCells": 31
+      },
+      {
+        "id": "junction-north",
+        "zone": "霓虹商业街",
+        "pathCells": 111
+      },
+      {
+        "id": "junction-south",
+        "zone": "狭窄巷道",
+        "pathCells": 143
+      }
+    ],
+    "dataPoints": [
+      {
+        "key": "entry",
+        "type": "Spawn",
+        "reachable": true
+      },
+      {
+        "key": "station-rest",
+        "type": "Rest",
+        "reachable": true
+      },
+      {
+        "key": "base-cache",
+        "type": "Loot",
+        "reachable": true
+      },
+      {
+        "key": "market-cache",
+        "type": "Loot",
+        "reachable": true
+      },
+      {
+        "key": "market-exchange",
+        "type": "Terminal",
+        "reachable": true
+      },
+      {
+        "key": "station-guide",
+        "type": "Terminal",
+        "reachable": true
+      },
+      {
+        "key": "neon-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "plaza-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "market-stairs",
+        "type": "Event",
+        "reachable": true
+      }
+    ],
+    "sprites": 308,
+    "passableCells": 13819,
+    "blockedBuilding": true,
+    "stopsAtFacade": true,
+    "boundary": true,
+    "cameraBounds": true,
+    "bridgeTest": null,
+    "backFade": 1,
+    "frontFade": 0,
+    "baseRoute": 1,
+    "animatedKeys": [
+      "fan0",
+      "ticker0",
+      "ticker0-895-1064"
+    ],
+    "logicalViewport": [
+      1280,
+      720
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "input": {
+    "moved": 32.851199999999835,
+    "facing": "front",
+    "cameraY": 330.8689781286565
+  },
+  "perf": {
+    "seconds": 32.5,
+    "frames": 1950,
+    "avgFPS": 60,
+    "p50ms": 16.7,
+    "p95ms": 16.7,
+    "p99ms": 16.8,
+    "worstMs": 16.8,
+    "over25ms": 0,
+    "over33_4ms": 0,
+    "pathCells": 410,
+    "distancePx": 6500,
+    "arrived": [
+      "neon",
+      "plaza",
+      "market",
+      "base"
+    ],
+    "visited": [
+      "base",
+      "plaza",
+      "neon",
+      "market"
+    ],
+    "surveyed": "49.0",
+    "peakVisible": 109,
+    "peakChunks": 48,
+    "newChunks": 38,
+    "waypoints": [
+      [
+        38.5,
+        48.5
+      ],
+      [
+        46.5,
+        48.5
+      ],
+      [
+        46.5,
+        46.5
+      ],
+      [
+        69.5,
+        46.5
+      ],
+      [
+        69.5,
+        40.5
+      ],
+      [
+        77.5,
+        40.5
+      ],
+      [
+        77.5,
+        32.5
+      ],
+      [
+        86.5,
+        32.5
+      ],
+      [
+        86.5,
+        21.5
+      ],
+      [
+        92.5,
+        21.5
+      ],
+      [
+        92.5,
+        13.5
+      ],
+      [
+        95.5,
+        13.5
+      ],
+      [
+        95.5,
+        5.5
+      ],
+      [
+        95.5,
+        5.5
+      ],
+      [
+        111.5,
+        5.5
+      ],
+      [
+        111.5,
+        17.5
+      ],
+      [
+        112.5,
+        17.5
+      ],
+      [
+        112.5,
+        26.5
+      ],
+      [
+        116.5,
+        26.5
+      ],
+      [
+        116.5,
+        33.5
+      ],
+      [
+        118.5,
+        33.5
+      ],
+      [
+        118.5,
+        42.5
+      ],
+      [
+        121.5,
+        42.5
+      ],
+      [
+        121.5,
+        43.5
+      ],
+      [
+        123.5,
+        43.5
+      ],
+      [
+        123.5,
+        53.5
+      ],
+      [
+        123.5,
+        53.5
+      ],
+      [
+        62.5,
+        53.5
+      ],
+      [
+        62.5,
+        55.5
+      ],
+      [
+        61.5,
+        55.5
+      ],
+      [
+        61.5,
+        59.5
+      ],
+      [
+        60.5,
+        59.5
+      ],
+      [
+        60.5,
+        69.5
+      ],
+      [
+        59.5,
+        69.5
+      ],
+      [
+        59.5,
+        77.5
+      ],
+      [
+        58.5,
+        77.5
+      ],
+      [
+        58.5,
+        80.5
+      ],
+      [
+        52.5,
+        80.5
+      ],
+      [
+        52.5,
+        97.5
+      ],
+      [
+        45.5,
+        97.5
+      ],
+      [
+        45.5,
+        113.5
+      ],
+      [
+        39.5,
+        113.5
+      ],
+      [
+        39.5,
+        117.5
+      ],
+      [
+        39.5,
+        117.5
+      ],
+      [
+        41.5,
+        117.5
+      ],
+      [
+        41.5,
+        116.5
+      ],
+      [
+        44.5,
+        116.5
+      ],
+      [
+        44.5,
+        114.5
+      ],
+      [
+        45.5,
+        114.5
+      ],
+      [
+        45.5,
+        109.5
+      ],
+      [
+        43.5,
+        109.5
+      ],
+      [
+        43.5,
+        97.5
+      ],
+      [
+        42.5,
+        97.5
+      ],
+      [
+        42.5,
+        94.5
+      ],
+      [
+        41.5,
+        94.5
+      ],
+      [
+        41.5,
+        79.5
+      ],
+      [
+        40.5,
+        79.5
+      ],
+      [
+        40.5,
+        63.5
+      ],
+      [
+        38.5,
+        63.5
+      ],
+      [
+        38.5,
+        48.5
+      ]
+    ]
+  },
+  "interactions": {
+    "checkpoint": "station-rest",
+    "box": true,
+    "respawn": [
+      531,
+      771
+    ],
+    "fog": 8130
+  },
+  "persisted": {
+    "box": true,
+    "fog": 8130,
+    "checkpoint": "station-rest",
+    "refreshed": true
+  },
+  "errors": []
+}

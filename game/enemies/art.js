@@ -56,6 +56,8 @@ export function battlefieldArt(sim,art) {
       telegraph(ctx,e);
       ctx.fillStyle="#101a2b66";ctx.beginPath();ctx.ellipse(Math.round(e.x)+2,Math.round(e.y)+1,e.radius*1.35,Math.max(3,e.radius*.43),0,0,2*Math.PI);ctx.fill();
       sortable.push({sortY:e.y,id:e.id+.1,draw(c){
+        const lift=e.effects?.airborne;
+        c.save();if(lift)c.translate(0,-Math.round(18*Math.sin(Math.PI*Math.min(1,lift.remaining/.8))));
         const {clip,progress,facing}=animation(e);
         const dir=facing||e.facing, model=art.atlas.actors[e.type];
         if(model.turret && e.target && !["death","hit"].includes(clip)) {
@@ -69,6 +71,7 @@ export function battlefieldArt(sim,art) {
           const x=Math.round(e.x)-10,y=Math.round(e.y)-(art.atlas.actors[e.type].labelHeight??40);
           c.fillStyle="#111d27";c.fillRect(x-1,y-1,22,4);c.fillStyle=e.def.color;c.fillRect(x,y,Math.ceil(20*e.hp/e.def.hp),2);
         }
+        c.restore();
       }});
     }
     for(const b of sim.shots) sortable.push({sortY:b.y,id:1e7,draw:c=>effect(c,art,"bolt",b.age,b.x,b.y-shotHeight,b.angle)});

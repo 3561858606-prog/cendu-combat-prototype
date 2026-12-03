@@ -10,7 +10,7 @@ const base=fileURLToPath(new URL("../",import.meta.url));
 const port=Number(process.env.PORT || 4189);
 const instance="cendu-city-map-"+createHash("sha256").update(resolve(base)).digest("hex").slice(0,16);
 const types={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json",
-             ".tmj":"application/json",".tsj":"application/json",".png":"image/png"};
+             ".tmj":"application/json",".tsj":"application/json",".png":"image/png",".wav":"audio/wav"};
 const server=createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,"http://localhost");

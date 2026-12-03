@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
-const dir=fileURLToPath(new URL('../验收/战斗/',import.meta.url));
+const dir=process.env.HERO_REPORT_DIR?process.env.HERO_REPORT_DIR.replace(/\/$/,'')+'/':fileURLToPath(new URL('../验收/战斗/',import.meta.url));
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const result={browser:browser.version(),viewport:[1280,720],errors:[]};
@@ -13,7 +13,8 @@ try{
   const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
   page.on('pageerror',e=>result.errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)result.errors.push(r.status()+' '+r.url());});
-  await page.goto(process.env.MAP_URL||'http://127.0.0.1:4189/?seed=170');await page.waitForFunction(()=>window.cityGame?.battle);
+  const solo=new URL(process.env.MAP_URL||'http://127.0.0.1:4189/?seed=170');
+  solo.searchParams.set('party','solo');await page.goto(solo.href);await page.waitForFunction(()=>window.cityGame?.battle);
   await page.evaluate(()=>{
     window.actions=[];window.hits=[];
     cityGame.world.addEventListener('combat:release',e=>actions.push(e.detail.id));

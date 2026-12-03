@@ -25,7 +25,7 @@ async function start() {
     $("message").textContent=text;$("message").classList.add("show");
     clearTimeout(flashTimer);flashTimer=setTimeout(()=>$("message").classList.remove("show"),2100);
   }
-  const battle=combatMode?await (await import("./combat/session.js")).createBattle(world,renderer,p,flash,query.get("seed")):null;
+  const battle=combatMode?await (await import("./combat/session.js")).createBattle(world,renderer,p,flash,query.get("seed"),query.get("party")!=="solo"):null;
   if(battle){
     battle.onClear=()=>{keys.clear();motion.x=motion.y=0;};
     battle.respawnPoint=()=>survey.checkpoint?{x:survey.checkpoint.p.useX,y:survey.checkpoint.p.useY}:world.spawn;
@@ -33,8 +33,9 @@ async function start() {
     canvas.addEventListener("pointermove",aim);
     canvas.addEventListener("pointerdown",e=>{
       if(battle.paused||e.button!==0)return;
-      aim(e);canvas.focus();canvas.setPointerCapture(e.pointerId);battle.held=true;battle.request("primary");
+      aim(e);canvas.focus();if(battle.squadClick())return;canvas.setPointerCapture(e.pointerId);battle.held=true;battle.request("primary");
     });
+    canvas.addEventListener("contextmenu",e=>{if(battle.party.aiming){e.preventDefault();battle.party.cancel();battle.squadPanel.update();}});
     canvas.addEventListener("lostpointercapture",()=>{battle.held=false;});
     addEventListener("pointerup",()=>{battle.held=false;});
   }
@@ -50,7 +51,7 @@ async function start() {
     if (!point) return;
     if (point.kind==="Rest") {
       if(!world.canStand(point.p.useX,point.p.useY)) {flash("复活点被障碍物占用");return;}
-      survey.checkpoint=point;survey.dirty=true;flash("休息完成 · 已记录复活点");
+      battle?.party.rest(point);survey.checkpoint=point;survey.dirty=true;flash("休息完成 · 已记录复活点");
     } else if(point.kind==="Loot") {
       if (survey.opened.has(point.p.key)) {flash("装备箱已检查");return;}
       survey.opened.add(point.p.key);survey.dirty=true;flash("已检查装备箱 · "+point.name);
@@ -128,7 +129,7 @@ async function start() {
     }
     survey.discover(p.x,p.y);triggers();if(!battle)renderer.follow(p,dt);
     renderer.draw(p,battle?battle.core.time*1000:time,survey,battle);
-    if(hudAt<0||time-hudAt>=95) {hudAt=time;updateHud();battle?.panel.update();}
+    if(hudAt<0||time-hudAt>=95) {hudAt=time;updateHud();battle?.panel.update();battle?.squadPanel.update();}
     if(time-saveAt>1800) {survey.save();saveAt=time;}
     requestAnimationFrame(tick);
   }
@@ -150,6 +151,7 @@ async function start() {
     if(e.code==="KeyM" || (e.code==="Escape" && chartOpen)) {toggleChart();return;}
     if(chartOpen) return;
     if(battle){
+      if(battle.squadPanel.key(e.code)){e.preventDefault();return;}
       if(e.code==="KeyG"){battle.panel.toggle();return;}
       if(e.code==="F3"){e.preventDefault();battle.panel.toggleDebug();return;}
       if(e.code==="KeyF"){use();return;}

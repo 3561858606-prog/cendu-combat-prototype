@@ -26,20 +26,34 @@ export class BattleView{
   reset(){this.fx=[];this.shake=0;this.lastHit=null;}
   sound(id){
     if(!this.s.panel?.sound||!this.audio)return;
-    const a=this.audio,o=a.createOscillator(),g=a.createGain(),f=({shot:610,slash:260,thrust:315,emp:115,hit:185,guard:540,dash:380,reload:420})[id]||335;
-    o.type=id==='shot'?'square':'triangle';o.frequency.setValueAtTime(f,a.currentTime);
-    o.frequency.exponentialRampToValueAtTime(f*.48,a.currentTime+.085);
-    g.gain.setValueAtTime(.035,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.105);
-    o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.11);
+    const buffer=this.samples?.get(id);
+    if(buffer){const ctx=this.audio,node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=buffer;
+      gain.gain.value=id==='beamPulse'?.15:.22;node.connect(gain);gain.connect(ctx.destination);node.start();return;}
+    const a=this.audio,o=a.createOscillator(),g=a.createGain(),f=({shot:610,slash:260,thrust:315,emp:115,hit:185,guard:540,dash:380,reload:420,holyHit:260,holySlash:440,holyRise:700,holyBeam:142,charge:830,revive:960})[id]||335;
+    const rise=['charge','revive','holyRise'].includes(id),long=id==='holyBeam'||id==='revive',duration=long?.27:rise?.15:.105;
+    o.type=id==='shot'?'square':id==='holyHit'?'sawtooth':'triangle';o.frequency.setValueAtTime(f,a.currentTime);
+    o.frequency.exponentialRampToValueAtTime(f*(rise?1.62:.48),a.currentTime+duration*.85);
+    g.gain.setValueAtTime(id==='holyHit'?.014:.035,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+duration);
+    o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+duration+.01);
   }
-  enableAudio(){try{this.audio??=new AudioContext();this.audio.resume().catch(()=>{});}catch{}}
+  enableAudio(){
+    try{
+      this.audio??=new AudioContext();this.audio.resume().catch(()=>{});
+      if(!this.samples){
+        this.samples=new Map();
+        const cues=this.s.squadView.art.atlas.audio||{};
+        for(const [id,url] of Object.entries(cues))fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.arrayBuffer();})
+          .then(bytes=>this.audio.decodeAudioData(bytes)).then(buffer=>this.samples.set(id,buffer)).catch(()=>{});
+      }
+    }catch{}
+  }
   event(kind,e){
     const fx=(type,data,life)=>this.fx.push({type,...data,life,age:0});
     if(kind==='hit'){
       if(e.loss||e.absorbed)fx('number',{x:e.target.x,y:e.target.y-(e.target.type==='heavy'?50:37),label:e.loss?'−'+e.loss:'◇ '+e.absorbed,color:e.target===this.s.p?rose:e.absorbed&&!e.loss?teal:amber},.59);
       if(e.target===this.s.p){this.shake=.12;this.lastHit=this.s.core.time;this.sound('hit');}
     }else if(kind==='impact')fx('impact',e,.12);
-    else if(kind==='release'){fx(e.spec.fx,e,.19);this.sound(e.spec.fx);}
+    else if(kind==='release'&&!e.actor.template){fx(e.spec.fx,e,.19);this.sound(e.spec.fx);}
   }
   tick(dt){
     this.shake=Math.max(0,this.shake-dt);

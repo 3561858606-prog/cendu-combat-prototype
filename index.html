@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="game/style.css">
 <link rel="stylesheet" href="game/combat/battle.css">
+<link rel="stylesheet" href="game/squad/squad.css">
 <main id="game" aria-label="测试地图探索原型">
   <canvas id="scene" aria-label="岑渡所在的城市街区" tabindex="0"></canvas>
   <section id="location" class="hud">
@@ -36,7 +37,8 @@
       <div class="healthRail"><i id="healthBar"></i></div><div id="resources"></div>
       <div class="kit"><i id="weaponIcon"></i><span id="equippedName"></span></div>
     </section>
-    <nav id="battleMenu" aria-label="演练工具"><button id="trainButton">进入演练</button><button id="gearButton">换装 <kbd>G</kbd></button><button id="debugButton" aria-pressed="false">调试</button><button id="soundButton" aria-pressed="false">声音关</button></nav>
+    <nav id="battleMenu" aria-label="演练工具"><a href="effects.html" target="_blank" rel="noopener" class="fx-link">动作与特效</a><button id="trainButton">进入演练</button><button id="gearButton">换装 <kbd>G</kbd></button><button id="debugButton" aria-pressed="false">调试</button><button id="soundButton" aria-pressed="false">声音关</button></nav>
+    <section id="partyPanel" class="hud" hidden aria-label="全息小队指挥"></section>
     <div id="hotbar" aria-label="战斗操作"></div><pre id="debugReadout" class="hud" hidden></pre>
     <section id="loadout" class="combatModal" hidden role="dialog" aria-modal="true" aria-labelledby="loadoutTitle">
       <div class="sheet"><header><div><small>开发者面板</small><h2 id="loadoutTitle">装备配置</h2></div><button id="gearClose">返回街区 <kbd>G</kbd></button></header>

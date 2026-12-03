@@ -18,7 +18,7 @@ export function initialize(actor,base,loadout={}){
 }
 // Derive all effective values afresh. Keep inactive pools and cooldowns in reserve.
 export function configure(a,next){
-  const seen=new Set(),stats={...a.base},grants={},bindings={};
+  const seen=new Set(),stats={...a.base},grants=structuredClone(a.template?.resources||{}),bindings={...a.template?.bindings};
   for(const modifier of Object.values(a.bonuses))for(const [key,value] of Object.entries(modifier))stats[key]=(stats[key]||0)+value;
   for(const [slot,id] of Object.entries(next)){
     if(!Object.hasOwn(slots,slot))return false;
@@ -46,12 +46,13 @@ export function configure(a,next){
 // Stable source keys allow a formation or bond provider to replace its own contribution.
 export function setBonuses(a,source,values){
   if(!source||!a.base)return false;
-  if(values&&Object.entries(values).some(([k,v])=>!['hp','power','speed'].includes(k)||!Number.isFinite(v)))return false;
+  if(values&&Object.entries(values).some(([k,v])=>!['hp','power','speed','defense'].includes(k)||!Number.isFinite(v)))return false;
   const next={...a.bonuses};if(values)next[source]={...values};else delete next[source];
   const sum=Object.values(next).reduce((hp,v)=>hp+(v.hp||0),a.base.hp);
   if(sum<=0)return false;
   a.bonuses=next;return configure(a,a.gear);
 }
+export function armorLevel(a){return Math.max(a.armor||0,a.action?.spec.armor||0,a.reactionArmor?.()||0);}
 export function heal(a,amount){
   if(a.hp<=0)return 0;
   const before=a.hp;a.hp=Math.min(a.stats.hp,a.hp+Math.max(0,amount));return a.hp-before;
@@ -77,6 +78,7 @@ export class Combat {
   constructor(world,events=()=>{},implementations=behaviors){
     this.behaviors=implementations;this.world=world;this.emit=events;this.actors=new Set();this.bullets=[];this.zones=[];this.time=0;
   }
+  behavior(a,spec){return a.template?.behaviors?.[spec?.kind]||this.behaviors[spec?.kind];}
   heal(a,amount){return heal(a,amount);}
   command(a,id,target){
     if(!this.actors.has(a)||a.hp<=0||!items[a.gear.optic]?.commands?.includes(id)||!this.opponents(a).includes(target))return false;
@@ -90,17 +92,17 @@ export class Combat {
     const out={hit:false,loss:0,absorbed:0,interrupt:false,killed:false};
     if(target.hp<=0||target.invulnerable||target.dash?.invulnerable||((target.dash||target.dodging)&&!spec.ignoreDodge))return out;
     out.hit=true;
-    const damage=Math.max(0,spec.damage??0);
+    const damage=Math.max(0,(spec.damage??0)-(target.stats?.defense||0));
     out.absorbed=Math.min(target.shield,damage);target.shield-=out.absorbed;
     out.loss=Math.min(target.hp,damage-out.absorbed);target.hp-=out.loss;
-    const armor=Math.max(target.armor||0,target.action?.spec.armor||0,target.reactionArmor?.()||0);
+    const armor=armorLevel(target);
     out.interrupt=spec.interrupt!==false&&(spec.breakPower||0)>=armor;
     if(out.interrupt){target.action=null;target.stagger=rules.hitTime;}
-    if(spec.knock&&out.interrupt&&source){
+    if(spec.knock&&out.interrupt&&source&&!target.effects.airborne){
       const u=direction(source,target);this.move(target,u.x*spec.knock,u.y*spec.knock);
     }
     for(const [key,duration] of Object.entries(spec.status||{})){
-      if(!statuses[key]||(key==='stun'&&!out.interrupt))continue;
+      if(!statuses[key]||((key==='stun'||key==='airborne')&&!out.interrupt))continue;
       target.effects[key]={remaining:Math.max(target.effects[key]?.remaining||0,duration),pulse:target.effects[key]?.pulse??statuses[key].period,source};
     }
     if(!target.hp){out.killed=true;target.action=null;target.dash=null;target.effects={};}
@@ -114,17 +116,20 @@ export class Combat {
   }
   use(actor,binding,request={}){return this.cast(actor,actor.bindings[binding],request);}
   cast(a,id,request={}){
-    const spec=skills[id];
-    if(!spec||!this.behaviors[spec.kind]||!Object.values(a.bindings).includes(id)||!this.actors.has(a)||a.hp<=0||a.stagger>0||a.effects.stun||a.dash||cooldown(a,id)>0)return false;
+    const spec=a.template?.skills?.[id]||skills[id],behavior=this.behavior(a,spec);
+    if(!spec||!behavior||!Object.values(a.bindings).includes(id)||!this.actors.has(a)||a.hp<=0||a.stagger>0||a.effects.stun||a.effects.airborne||a.dash||cooldown(a,id)>0)return false;
     if(a.action&&spec.kind!=='dash')return false;
     const point=request.point||request.target||a,target=request.target;
     if(!Number.isFinite(point.x)||!Number.isFinite(point.y))return false;
     if(spec.aim==='lock'&&(!this.actors.has(target)||target.hp<=0||target.faction===a.faction||distance(a,target)>spec.castRange||!this.clear(a,target)))return false;
     if(spec.aim==='position'&&(distance(a,point)>spec.castRange||!this.clear(a,point)))return false;
+    if(behavior.canStart&&!behavior.canStart(this,a,request))return false;
     if(spec.kind==='refill'&&(!a.grants[spec.resource]||a.pools[spec.resource]>=a.grants[spec.resource].max))return false;
     for(const [key,v] of Object.entries(spec.cost||{}))if(!a.grants[key]||a.pools[key]<v)return false;
-    for(const [key,v] of Object.entries(spec.cost||{}))a.pools[key]-=v;
-    a.cooldowns[id]=spec.cooldown||0;
+    if(!spec.commitOnRelease){
+      for(const [key,v] of Object.entries(spec.cost||{}))a.pools[key]-=v;
+      a.cooldowns[id]=spec.cooldown||0;
+    }
     const action={id,spec,u:direction(a,point),point:{x:point.x,y:point.y},target,age:0,released:false,power:a.stats.power||0};
     a.action=action;
     this.emit('cast',{actor:a,action});
@@ -132,29 +137,35 @@ export class Combat {
     return true;
   }
   release(a,k){
+    const fail=()=>{if(k.spec.commitOnRelease)a.action=null;};
     k.released=true;
     const s=k.spec,hit={...s,damage:(s.damage||0)+k.power};
     let center=a;
     if(s.aim==='position')center=k.point;
     if(s.aim==='lock'){
-      if(!this.actors.has(k.target)||k.target.hp<=0||k.target.faction===a.faction)return;
+      if(!this.actors.has(k.target)||k.target.hp<=0||k.target.faction===a.faction)return fail();
       center=k.target;
     }
-    if(center!==a&&(distance(a,center)>s.castRange||!this.clear(a,center)))return;
+    if(center!==a&&(distance(a,center)>s.castRange||!this.clear(a,center)))return fail();
+    if(s.commitOnRelease&&Object.entries(s.cost||{}).some(([key,v])=>!a.grants[key]||a.pools[key]<v))return fail();
     const effect={actor:a,id:k.id,origin:{x:center.x,y:center.y},u:k.u,point:k.point,spec:s};
-    if(this.behaviors[s.kind]({combat:this,actor:a,action:k,hit,effect})===false)return;
+    if(this.behavior(a,s)({combat:this,actor:a,action:k,hit,effect})===false)return fail();
+    if(s.commitOnRelease){
+      for(const [key,v] of Object.entries(s.cost||{}))a.pools[key]-=v;
+      a.cooldowns[k.id]=Math.max(0,(s.cooldown||0)-(s.cadenceFromStart?k.age:0));
+    }
     this.emit('release',effect);
   }
   area(a,origin,u,s){
     for(const t of this.opponents(a))if(shapeHit(s,origin,u,t)&&this.clear(origin,t))this.strike(a,t,s);
   }
-  speed(a){return (a.effects.stun||a.stagger>0||a.hp<=0||a.dash)?0:(a.effects.slow?statuses.slow.speed:1)*(a.action?.spec.move??1);}
+  speed(a){return (a.effects.stun||a.effects.airborne||a.stagger>0||a.hp<=0||a.dash)?0:(a.effects.slow?statuses.slow.speed:1)*(a.action?.spec.move??1);}
   tick(dt){
     this.time+=dt;
     for(const a of this.actors){
       if(a.hp<=0){a.deadTime+=dt;continue;}
       for(const k of Object.keys(a.cooldowns))a.cooldowns[k]=Math.max(0,a.cooldowns[k]-dt);
-      for(const [k,g] of Object.entries(a.grants))a.pools[k]=Math.min(g.max,a.pools[k]+g.regen*dt);
+      for(const [k,g] of Object.entries(a.grants))a.pools[k]=Math.min(g.max,a.pools[k]+(g.regen||0)*dt);
       a.passiveTime=Math.max(0,a.passiveTime-dt);a.stagger=Math.max(0,a.stagger-dt);
       a.shieldTime=Math.max(0,a.shieldTime-dt);if(!a.shieldTime)a.shield=0;
       for(const [id,fx] of Object.entries(a.effects)){
@@ -169,7 +180,8 @@ export class Combat {
       if(a.dash){const d=a.dash,travel=d.speed*Math.min(dt,d.left);this.move(a,d.u.x*travel,d.u.y*travel);d.left-=dt;if(d.left<1e-8)a.dash=null;}
       const k=a.action;
       if(k){k.age+=dt;if(!k.released&&k.age+1e-8>=(k.spec.windup||0))this.release(a,k);
-        if(k.age+1e-8>=(k.spec.windup||0)+(k.spec.recovery||0))a.action=null;}
+        if(a.action===k&&k.released)this.behavior(a,k.spec).tick?.(this,a,k);
+        if(a.action===k&&k.age+1e-8>=(k.spec.windup||0)+(k.spec.recovery||0))a.action=null;}
     }
     for(const b of this.bullets){
       const len=Math.min(b.left,b.spec.speed*dt),end={x:b.x+b.u.x*len,y:b.y+b.u.y*len};

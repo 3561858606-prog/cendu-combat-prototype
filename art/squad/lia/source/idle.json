@@ -1,0 +1,1004 @@
+{
+  "character": "圣光勇者·莉娅",
+  "design_height_cm": 168,
+  "sword_total_cm": 144,
+  "baseline": "Cen Du youth / 32x48",
+  "cell": [
+    32,
+    48
+  ],
+  "anchor": [
+    16,
+    46
+  ],
+  "coordinates": "top-left pixel boundary; samples/sockets are pixel indices",
+  "rows": [
+    "front",
+    "back",
+    "left",
+    "right"
+  ],
+  "columns": 6,
+  "durations_ms": [
+    300,
+    160,
+    200,
+    260,
+    160,
+    200
+  ],
+  "loop_ms": 1280,
+  "sampling": {
+    "filter": "nearest",
+    "mipmaps": false,
+    "padding": 0,
+    "spacing": 0
+  },
+  "layer_order_back_to_front": [
+    "sword_far",
+    "cape_far",
+    "grip_far",
+    "body",
+    "skirt",
+    "forearms",
+    "cape_near",
+    "shoulders",
+    "clasp",
+    "head",
+    "sword_near",
+    "grip"
+  ],
+  "default_visible": [
+    "sword_far",
+    "cape_far",
+    "grip_far",
+    "body",
+    "skirt",
+    "forearms",
+    "cape_near",
+    "shoulders",
+    "clasp",
+    "head",
+    "sword_near",
+    "grip"
+  ],
+  "equipment": {
+    "cape": [
+      "cape_far",
+      "cape_near",
+      "clasp"
+    ],
+    "pauldrons": [
+      "shoulders"
+    ],
+    "sword": [
+      "sword_far",
+      "sword_near"
+    ]
+  },
+  "compositions": {
+    "default": [
+      "sword_far",
+      "cape_far",
+      "grip_far",
+      "body",
+      "skirt",
+      "forearms",
+      "cape_near",
+      "shoulders",
+      "clasp",
+      "head",
+      "sword_near",
+      "grip"
+    ],
+    "unequipped": [
+      "cape_far",
+      "grip_far",
+      "body",
+      "skirt",
+      "forearms",
+      "cape_near",
+      "shoulders",
+      "clasp",
+      "head",
+      "grip"
+    ],
+    "body_only": [
+      "grip_far",
+      "body",
+      "skirt",
+      "forearms",
+      "head",
+      "grip"
+    ]
+  },
+  "source_palette": {
+    "ink": "#17212C",
+    "edge": "#4C343A",
+    "hair_d": "#98603C",
+    "hair": "#DFA260",
+    "hair_l": "#F5C57B",
+    "hair_hi": "#FFE2A4",
+    "skin_d": "#C7897D",
+    "skin": "#F2BDA8",
+    "skin_l": "#FFE0CB",
+    "eye": "#92582E",
+    "red_d": "#68263C",
+    "red": "#AD364D",
+    "red_l": "#D8586C",
+    "lining": "#4D2032",
+    "armor_d": "#B18E8E",
+    "armor": "#EEDBD2",
+    "armor_l": "#FFF2E8",
+    "hem_d": "#AD8080",
+    "hem": "#EDCDC3",
+    "gold_d": "#97603A",
+    "gold": "#D9A459",
+    "gold_l": "#FFE1A1",
+    "silk_d": "#382932",
+    "silk": "#55404A",
+    "silk_l": "#806067",
+    "boot": "#724A44",
+    "boot_l": "#A77061",
+    "steel": "#B4ACBA",
+    "steel_l": "#F8EBE5",
+    "light": "#FFD080"
+  },
+  "sheets": {
+    "sword_far": "sheets/sword_far.png",
+    "cape_far": "sheets/cape_far.png",
+    "grip_far": "sheets/grip_far.png",
+    "body": "sheets/body.png",
+    "skirt": "sheets/skirt.png",
+    "forearms": "sheets/forearms.png",
+    "cape_near": "sheets/cape_near.png",
+    "shoulders": "sheets/shoulders.png",
+    "clasp": "sheets/clasp.png",
+    "head": "sheets/head.png",
+    "sword_near": "sheets/sword_near.png",
+    "grip": "sheets/grip.png",
+    "default": "sheets/default.png",
+    "unequipped": "sheets/unequipped.png",
+    "body_only": "sheets/body_only.png"
+  },
+  "items": {
+    "front": {
+      "sword": {
+        "file": "items/sword_front.png",
+        "offset": [
+          2,
+          3
+        ],
+        "size": [
+          10,
+          35
+        ],
+        "anchors_local": {
+          "right_grip": [
+            6,
+            28
+          ],
+          "left_grip": [
+            7,
+            31
+          ]
+        }
+      },
+      "cape": {
+        "file": "items/cape_front.png",
+        "offset": [
+          3,
+          22
+        ],
+        "size": [
+          26,
+          18
+        ],
+        "anchors_local": {
+          "primary_clasp": [
+            8,
+            1
+          ]
+        }
+      },
+      "pauldrons": {
+        "file": "items/pauldrons_front.png",
+        "offset": [
+          5,
+          22
+        ],
+        "size": [
+          22,
+          6
+        ],
+        "anchors_local": {
+          "shoulder": [
+            6,
+            1
+          ]
+        }
+      }
+    },
+    "back": {
+      "sword": {
+        "file": "items/sword_back.png",
+        "offset": [
+          20,
+          3
+        ],
+        "size": [
+          11,
+          35
+        ],
+        "anchors_local": {
+          "right_grip": [
+            3,
+            28
+          ],
+          "left_grip": [
+            2,
+            31
+          ]
+        }
+      },
+      "cape": {
+        "file": "items/cape_back.png",
+        "offset": [
+          3,
+          22
+        ],
+        "size": [
+          26,
+          18
+        ],
+        "anchors_local": {
+          "primary_clasp": [
+            8,
+            1
+          ]
+        }
+      },
+      "pauldrons": {
+        "file": "items/pauldrons_back.png",
+        "offset": [
+          5,
+          22
+        ],
+        "size": [
+          22,
+          6
+        ],
+        "anchors_local": {
+          "shoulder": [
+            6,
+            1
+          ]
+        }
+      }
+    },
+    "left": {
+      "sword": {
+        "file": "items/sword_left.png",
+        "offset": [
+          2,
+          5
+        ],
+        "size": [
+          9,
+          33
+        ],
+        "anchors_local": {
+          "right_grip": [
+            5,
+            26
+          ],
+          "left_grip": [
+            6,
+            29
+          ]
+        }
+      },
+      "cape": {
+        "file": "items/cape_left.png",
+        "offset": [
+          15,
+          22
+        ],
+        "size": [
+          14,
+          18
+        ],
+        "anchors_local": {
+          "primary_clasp": [
+            0,
+            1
+          ]
+        }
+      },
+      "pauldrons": {
+        "file": "items/pauldrons_left.png",
+        "offset": [
+          13,
+          22
+        ],
+        "size": [
+          7,
+          6
+        ],
+        "anchors_local": {
+          "shoulder": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "right": {
+      "sword": {
+        "file": "items/sword_right.png",
+        "offset": [
+          21,
+          5
+        ],
+        "size": [
+          10,
+          33
+        ],
+        "anchors_local": {
+          "right_grip": [
+            3,
+            26
+          ],
+          "left_grip": [
+            2,
+            29
+          ]
+        }
+      },
+      "cape": {
+        "file": "items/cape_right.png",
+        "offset": [
+          3,
+          22
+        ],
+        "size": [
+          14,
+          18
+        ],
+        "anchors_local": {
+          "primary_clasp": [
+            13,
+            1
+          ]
+        }
+      },
+      "pauldrons": {
+        "file": "items/pauldrons_right.png",
+        "offset": [
+          12,
+          22
+        ],
+        "size": [
+          7,
+          6
+        ],
+        "anchors_local": {
+          "shoulder": [
+            4,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "directions": {
+    "front": [
+      {
+        "source_rect": [
+          0,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          32,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          64,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          96,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          128,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          160,
+          0,
+          32,
+          48
+        ],
+        "hand_right": [
+          8,
+          31
+        ],
+        "hand_left": [
+          9,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      }
+    ],
+    "back": [
+      {
+        "source_rect": [
+          0,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          32,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          64,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          96,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            22
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          128,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          160,
+          48,
+          32,
+          48
+        ],
+        "hand_right": [
+          23,
+          31
+        ],
+        "hand_left": [
+          22,
+          34
+        ],
+        "sword_layer": "sword_far",
+        "cape_clasps_visible_xy": [
+          [
+            11,
+            23
+          ],
+          [
+            20,
+            23
+          ]
+        ]
+      }
+    ],
+    "left": [
+      {
+        "source_rect": [
+          0,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          32,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          64,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          96,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          128,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          160,
+          96,
+          32,
+          48
+        ],
+        "hand_right": [
+          7,
+          31
+        ],
+        "hand_left": [
+          8,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            15,
+            23
+          ]
+        ]
+      }
+    ],
+    "right": [
+      {
+        "source_rect": [
+          0,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          32,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          64,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          96,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            22
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          128,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            23
+          ]
+        ]
+      },
+      {
+        "source_rect": [
+          160,
+          144,
+          32,
+          48
+        ],
+        "hand_right": [
+          24,
+          31
+        ],
+        "hand_left": [
+          23,
+          34
+        ],
+        "sword_layer": "sword_near",
+        "cape_clasps_visible_xy": [
+          [
+            16,
+            23
+          ]
+        ]
+      }
+    ]
+  }
+}

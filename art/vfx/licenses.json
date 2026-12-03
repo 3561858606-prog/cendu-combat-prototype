@@ -1,0 +1,172 @@
+{
+  "checked_local": "2026-12-04",
+  "collection_note": "合集用于发现素材，每项授权按作者作品页与随包声明复核。",
+  "sources": [
+    {
+      "id": "effekseer-official",
+      "name": "Effekseer Official Effects",
+      "author": "Effekseer Project",
+      "source_url": "https://effekseer.github.io/en/contribute.html",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "官网 CC-0 Sample Effects 项下的官方 13 件集，允许改作与游戏使用。",
+      "use": "编辑环形效果，原生录制后统一着色，与莉娅光束蓄力配合。",
+      "evidence": "官网 Sample Effects 和 Effekseer Official Effects 小节。",
+      "files": [
+        {
+          "path": "originals/effekseer-official.zip",
+          "bytes": 397310,
+          "sha256": "1557697fcaeb3eaa89d62d7fc884e838513a9bd4e18a1aeaf16209ff6e0bd751"
+        }
+      ],
+      "original_url": "https://effekseer.github.io/contributes/Effekseer01.zip",
+      "editable": "source/effekseer/LiaHalo.efkefc",
+      "credit_requested": "作者欢迎署名 Effekseer 与贡献者。"
+    },
+    {
+      "id": "pvfx-foundry",
+      "name": "PVFX Foundry",
+      "author": "nerijs / Pixel VFX Studio",
+      "source_url": "https://nerijs.itch.io/pvfx-foundry",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "采用 effects 下的 sprite-sheet.png、manifest.json 及许可列出的随附说明。原包逐文件声明有范围；本库分发包仅含许可列出的文件，保留第三方告知。",
+      "use": "选取 18 组 strict 网格动画并转换尺寸、轴点、帧时长。",
+      "evidence": "licenses/pvfx.txt 与 licenses/pvfx-third-party.txt",
+      "files": [
+        {
+          "path": "originals/pvfx-foundry-cc0.zip",
+          "bytes": 36498816,
+          "sha256": "c50f853f7d840eef05f787574aeb9a27ba7d8d7f348a41180eb3860d24c4ea60"
+        }
+      ],
+      "full_original_local": "../公共特效原始下载/pvfx-foundry.zip（相对于工程根）",
+      "full_original_sha256": "fc3f4233210d29dc0459b40795d6c18597736f2b2dc30ae5a9c0546acb63be60",
+      "editor": "https://pvfx.deimos.studio"
+    },
+    {
+      "id": "codemanu",
+      "name": "Free Pixel Effects Pack",
+      "author": "CodeManu；包内致谢 Davit Masia",
+      "source_url": "https://opengameart.org/content/free-pixel-effects-pack",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "发布页 CC0，包内声明公有领域，允许个人及商业使用和修改。",
+      "use": "读取原始魔法命中图集并为游戏降采样。",
+      "evidence": "licenses/codemanu.txt",
+      "files": [
+        {
+          "path": "originals/codemanu.zip",
+          "bytes": 1513656,
+          "sha256": "831566871401a9c27246a26f7a760bb9db72a140e88ff134748fb023d30ca1fe"
+        }
+      ],
+      "original_url": "https://opengameart.org/sites/default/files/Free%20Pixel%20Effects%20Pack.zip"
+    },
+    {
+      "id": "kenney",
+      "name": "Particle Pack 1.1",
+      "author": "Kenney Vleugels / Kenney",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "透明粒子 PNG 与包内模板致谢，CC0，允许修改和游戏使用。",
+      "use": "将 star_01 原图制作成八帧剑刃星芒。",
+      "evidence": "licenses/kenney.txt",
+      "files": [
+        {
+          "path": "originals/kenney.zip",
+          "bytes": 15001764,
+          "sha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958"
+        }
+      ],
+      "download_page": "https://opengameart.org/content/particle-pack-80-sprites"
+    },
+    {
+      "id": "warped",
+      "name": "Warped Shooting FX",
+      "author": "Luis Zuno / ansimuz",
+      "source_url": "https://opengameart.org/content/warped-shooting-fx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "发布页 CC0，包内明确允许个人及商业使用、修改与再分发。",
+      "use": "五帧电火花、原始 Aseprite 工程及图像留档。",
+      "evidence": "licenses/warped.txt",
+      "files": [
+        {
+          "path": "originals/warped.zip",
+          "bytes": 13501456,
+          "sha256": "b6945dba8e8da05608fb38abd9b9ff1cf5013663ef71045d1c10f42965062139"
+        }
+      ],
+      "original_url": "https://opengameart.org/sites/default/files/warped_shooting_fx_files.zip"
+    },
+    {
+      "id": "rubberduck",
+      "name": "Teleporter effect",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/teleporter-effect",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "以作者作品页的 CC0 为依据。预览场景不进入游戏。",
+      "use": "保留蓝色母图与含 Blender 工程和独立帧的原包，采用作者推荐的第 31 至 70 帧区间生成循环效果。",
+      "evidence": "作者作品页 License(s) 及 File(s) 小节。",
+      "files": [
+        {
+          "path": "originals/teleporter-blue.png",
+          "bytes": 8671809,
+          "sha256": "a40a8843ab388b924f20a2e898da1a6e0fd29417f896cc95fa1c6fd21d9d3626"
+        },
+        {
+          "path": "originals/teleporter-blender.zip",
+          "bytes": 66115633,
+          "sha256": "082e3c7d6a9ffb6e30ec5305c3b9216652b26dfdd31ab7c697a8823981e26d2d"
+        }
+      ],
+      "collection": "https://opengameart.org/content/cc0-special-effects",
+      "collection_curator": "Ragnar Random",
+      "original_urls": [
+        "https://opengameart.org/sites/default/files/teleporter-effect-blue_1.png",
+        "https://opengameart.org/sites/default/files/teleporter-effect-blend.zip"
+      ]
+    },
+    {
+      "id": "codemanu-pixel-fx",
+      "name": "Pixel FX Pack",
+      "author": "CodeManu",
+      "source_url": "https://opengameart.org/content/pixel-fx-pack",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit_required": false,
+      "scope": "作者作品页 CC0。",
+      "use": "补充收集的十张效果图集，供后续筛选。",
+      "evidence": "作品页 License(s) 小节。",
+      "files": [
+        {
+          "path": "originals/codemanu-pixel-fx.zip",
+          "bytes": 448166,
+          "sha256": "5a32646f95b75fa866e7876e5fc93c4c0ebf00c820a58ba4a799e3606672461e"
+        }
+      ],
+      "original_url": "https://opengameart.org/sites/default/files/pixel_effects.zip"
+    },
+    {
+      "id": "original",
+      "name": "莉娅圣剑特效与程序化音色",
+      "author": "本项目",
+      "license": "项目原创",
+      "scope": "本项目制作的弧斩、强化弧斩、定向光束、垂直光柱、残影及合成音色。",
+      "editable": [
+        "tools/squad/effects.py",
+        "game/combat/view.js"
+      ],
+      "credit_required": false
+    }
+  ]
+}

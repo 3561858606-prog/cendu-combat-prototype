@@ -1,0 +1,125 @@
+{
+  "hound": {
+    "stationary": {
+      "windupMs": 483,
+      "firstDamageMs": 617,
+      "amount": 14
+    },
+    "sidestep": {
+      "windupMs": 483,
+      "firstDamageMs": null,
+      "amount": 0
+    }
+  },
+  "drone": {
+    "stationary": {
+      "windupMs": 700,
+      "firstDamageMs": 1300,
+      "amount": 11
+    },
+    "sidestep": {
+      "windupMs": 700,
+      "firstDamageMs": null,
+      "amount": 0
+    }
+  },
+  "heavy": {
+    "stationary": {
+      "windupMs": 1050,
+      "firstDamageMs": 1050,
+      "amount": 32
+    },
+    "sidestep": {
+      "windupMs": 1050,
+      "firstDamageMs": null,
+      "amount": 0
+    }
+  },
+  "cover": {
+    "blocked": true,
+    "cover": "arena / barricade",
+    "thinWallPixels": 1
+  },
+  "targeting": {
+    "nearest": "ally",
+    "switched": "cendu",
+    "interrupt": true,
+    "armoredWindup": true,
+    "uniqueDrops": 1
+  },
+  "patrol": {
+    "retreat": true,
+    "rejoinedHome": true,
+    "observed": [
+      "patrol",
+      "idle"
+    ]
+  },
+  "paths": {
+    "hound": {
+      "distanceToGoal": 3.48,
+      "maxDetour": 32.3
+    },
+    "drone": {
+      "distanceToGoal": 3.12,
+      "maxDetour": 30.58
+    },
+    "heavy": {
+      "distanceToGoal": 3.97,
+      "maxDetour": 33.22
+    }
+  },
+  "crowd": {
+    "residents": 24,
+    "peakActive": 16,
+    "minEdgeGap": 2,
+    "sleepAndWake": true
+  },
+  "maps": {
+    "arena": {
+      "hound": 1,
+      "drone": 1,
+      "heavy": 1,
+      "east": 3
+    },
+    "city": {
+      "neon-encounter": 3,
+      "industry-encounter": 3,
+      "plaza-encounter": 4,
+      "alley-encounter": 2,
+      "lab-encounter": 3
+    },
+    "sample": {
+      "neon-encounter": 3,
+      "plaza-encounter": 4
+    }
+  },
+  "respawn": {
+    "quota": 1,
+    "interval": 10,
+    "afterDeath": true
+  },
+  "turret": {
+    "orientationSteps": 32,
+    "lockedRow": 12,
+    "socketErrorPixels": 0
+  },
+  "safeRegionAttempts": {
+    "seconds": 8,
+    "spawned": 0
+  },
+  "autonomousDetours": {
+    "hound": {
+      "maxDetour": 32.16,
+      "firstHitSeconds": 0.95
+    },
+    "heavy": {
+      "maxDetour": 31.04,
+      "firstHitSeconds": 2.28
+    }
+  },
+  "slamTargets": {
+    "simultaneousHits": 2,
+    "protectedByCover": 1
+  }
+}

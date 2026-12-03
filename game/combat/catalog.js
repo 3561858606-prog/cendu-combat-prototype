@@ -18,7 +18,7 @@ export const items = {
   lining:{name:'轻量纤维 · 移速 +12',slot:'passive',stats:{speed:12}},
   feedback:{name:'回授线圈 · 命中充能',slot:'passive',onHit:{resource:'energy',gain:3,interval:.25}},
   charger:{name:'蓄流环 · 加快回能',slot:'passive',regen:{energy:4}},
-  lens:{name:'右眼战术观察镜',slot:'optic',commands:['mark']},
+  lens:{name:'右眼战术观察镜',slot:'optic',commands:['mark','squad']},
 };
 export const starter={weapon:'pistol',aux:'emitter',mobility:'runner',q:'barrier',e:'emp',p1:'lining',p2:'feedback',p3:'charger',optic:'lens'};
 export const skills={
@@ -34,4 +34,4 @@ export const skills={
   step:{name:'滑步',kind:'dash',aim:'direction',speed:330,duration:.20,cost:{stamina:25},cooldown:.55,fx:'dash'},
   blink:{name:'相移',kind:'dash',aim:'direction',speed:410,duration:.16,invulnerable:true,cost:{stamina:34},cooldown:.85,fx:'dash'},
 };
-export const statuses={slow:{speed:.48},burn:{period:.6,damage:4},stun:{}};
+export const statuses={slow:{speed:.48},burn:{period:.6,damage:4},stun:{},airborne:{}};

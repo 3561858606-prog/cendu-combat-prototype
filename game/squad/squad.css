@@ -1,0 +1,10 @@
+#partyPanel {position:absolute;left:22px;bottom:172px;width:244px;padding:7px 10px;border-left:3px solid #e1b66e;pointer-events:auto;color:#e8eee1;background:#14232def;z-index:3;font:12px system-ui}
+#partyPanel button,#partyPanel select {color:inherit;background:#233742;border:1px solid #536570;border-radius:3px;cursor:pointer;font:inherit;padding:4px}
+#partyPanel .party-head {width:100%;text-align:left;color:#ffe3a7;font-weight:700;border:0;background:transparent}
+.party-status {font-size:11px;color:#cfcebb}.party-body {display:none}.expanded .party-body {display:grid;gap:5px;margin-top:5px}
+.party-body>select:has(option:only-child){display:none}.party-skills>div {display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}.party-skills button{min-width:133px;text-align:left}.party-body label{display:inline-flex;align-items:center;gap:3px}
+.party-orders {display:grid;grid-template-columns:repeat(3,1fr);gap:3px}#partyPanel button:disabled{opacity:.48;cursor:default}#partyPanel p {font-size:11px;color:#ffdc94;margin:5px 0 0}#partyPanel p:empty{display:none}
+@media(max-height:600px){#partyPanel{bottom:145px;max-height:48vh;overflow:auto}}@media(max-width:730px){#partyPanel{left:9px;width:186px;bottom:207px}}
+.fx-link{font:12px system-ui;color:#dac79d;align-self:center;text-decoration:underline;margin:0 5px}
+
+#partyPanel .party-skills button[data-skill]{background-size:19px 19px;background-repeat:no-repeat;background-position:4px center;padding-left:27px;image-rendering:pixelated}

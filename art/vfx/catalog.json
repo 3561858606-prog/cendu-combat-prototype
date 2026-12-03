@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "origin": "top-left",
+  "sampling": "nearest",
+  "effects": {
+    "sweep": {
+      "name": "大剑横扫",
+      "category": "斩击",
+      "sheet": "sheets/sweep.png",
+      "cell": [
+        96,
+        59
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        31
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/melee/greatsword-sweep/strict/grid/manifest.json"
+    },
+    "upper": {
+      "name": "升龙光轨",
+      "category": "斩击",
+      "sheet": "sheets/upper.png",
+      "cell": [
+        48,
+        76
+      ],
+      "columns": 8,
+      "anchor": [
+        24,
+        62
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/melee/uppercut/strict/grid/manifest.json"
+    },
+    "spark": {
+      "name": "金属火花",
+      "category": "命中",
+      "sheet": "sheets/spark.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 8,
+      "anchor": [
+        32,
+        32
+      ],
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/impacts/hit-spark/strict/grid/manifest.json"
+    },
+    "wave": {
+      "name": "环形冲击",
+      "category": "命中",
+      "sheet": "sheets/wave.png",
+      "cell": [
+        96,
+        42
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        24
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/impacts/shockwave-ring/strict/grid/manifest.json"
+    },
+    "ray": {
+      "name": "天降圣光",
+      "category": "光束",
+      "sheet": "sheets/ray.png",
+      "cell": [
+        48,
+        96
+      ],
+      "columns": 8,
+      "anchor": [
+        24,
+        88
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/holy/divine-beam/strict/grid/manifest.json"
+    },
+    "rune": {
+      "name": "刻印法阵",
+      "category": "魔法阵",
+      "sheet": "sheets/rune.png",
+      "cell": [
+        96,
+        64
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        47
+      ],
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/arcane/magic-circle/strict/grid/manifest.json"
+    },
+    "lance": {
+      "name": "金色光矛",
+      "category": "弹道",
+      "sheet": "sheets/lance.png",
+      "cell": [
+        72,
+        28
+      ],
+      "columns": 8,
+      "anchor": [
+        64,
+        14
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "source": "pvfx-foundry",
+      "recipe": "effects/projectiles/holy-lance-flight/strict/grid/manifest.json"
+    },
+    "shield": {
+      "name": "圣盾",
+      "category": "护盾",
+      "sheet": "sheets/shield.png",
+      "cell": [
+        72,
+        88
+      ],
+      "columns": 8,
+      "anchor": [
+        36,
+        84
+      ],
+      "durations_ms": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "loop": true,
+      "source": "pvfx-foundry",
+      "recipe": "effects/holy/shield-bubble/strict/grid/manifest.json"
+    },
+    "aura": {
+      "name": "圣光积蓄",
+      "category": "光环",
+      "sheet": "sheets/aura.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 8,
+      "anchor": [
+        32,
+        28
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/holy/holy-cast/strict/grid/manifest.json"
+    },
+    "regen": {
+      "name": "圣光复苏",
+      "category": "光环",
+      "sheet": "sheets/regen.png",
+      "cell": [
+        48,
+        80
+      ],
+      "columns": 8,
+      "anchor": [
+        24,
+        72
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/holy/resurrect/strict/grid/manifest.json"
+    },
+    "blink": {
+      "name": "闪现入场",
+      "category": "瞬移",
+      "sheet": "sheets/blink.png",
+      "cell": [
+        40,
+        64
+      ],
+      "columns": 8,
+      "anchor": [
+        20,
+        57
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/arcane/teleport-in/strict/grid/manifest.json"
+    },
+    "trail": {
+      "name": "位移残光",
+      "category": "残影",
+      "sheet": "sheets/trail.png",
+      "cell": [
+        96,
+        36
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        18
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/arcane/blink-dash/strict/grid/manifest.json"
+    },
+    "frost": {
+      "name": "冰晶碎裂",
+      "category": "元素",
+      "sheet": "sheets/frost.png",
+      "cell": [
+        96,
+        61
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        52
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/ice/ice-shatter/strict/grid/manifest.json"
+    },
+    "bolt": {
+      "name": "电弧放电",
+      "category": "元素",
+      "sheet": "sheets/bolt.png",
+      "cell": [
+        96,
+        63
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        35
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/lightning/arc-discharge/strict/grid/manifest.json"
+    },
+    "blast": {
+      "name": "圣光新星",
+      "category": "爆炸",
+      "sheet": "sheets/blast.png",
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        69
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/explosions/holy-explosion/strict/grid/manifest.json"
+    },
+    "rift": {
+      "name": "重力涡流",
+      "category": "空间效果",
+      "sheet": "sheets/rift.png",
+      "cell": [
+        96,
+        86
+      ],
+      "columns": 8,
+      "anchor": [
+        48,
+        43
+      ],
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "source": "pvfx-foundry",
+      "recipe": "effects/arcane/gravity-well/strict/grid/manifest.json"
+    },
+    "portal": {
+      "name": "传送门",
+      "category": "空间效果",
+      "sheet": "sheets/portal.png",
+      "cell": [
+        81,
+        96
+      ],
+      "columns": 8,
+      "anchor": [
+        40,
+        81
+      ],
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/arcane/portal-summon/strict/grid/manifest.json"
+    },
+    "mark": {
+      "name": "目标锁定",
+      "category": "魔法阵",
+      "sheet": "sheets/mark.png",
+      "cell": [
+        48,
+        48
+      ],
+      "columns": 8,
+      "anchor": [
+        24,
+        24
+      ],
+      "durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "source": "pvfx-foundry",
+      "recipe": "effects/telegraphs/lock-on-reticle/strict/grid/manifest.json"
+    },
+    "magicHit": {
+      "name": "碎光命中",
+      "category": "命中",
+      "sheet": "sheets/magicHit.png",
+      "cell": [
+        50,
+        50
+      ],
+      "columns": 8,
+      "anchor": [
+        25,
+        25
+      ],
+      "durations_ms": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "source": "codemanu",
+      "recipe": "5_magickahit_spritesheet.png"
+    },
+    "arc": {
+      "name": "圣剑弧线",
+      "category": "斩击",
+      "sheet": "sheets/arc.png",
+      "cell": [
+        80,
+        80
+      ],
+      "columns": 8,
+      "anchor": [
+        40,
+        40
+      ],
+      "durations_ms": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "loop": false,
+      "source": "original",
+      "recipe": "tools/squad/effects.py"
+    },
+    "arcPlus": {
+      "name": "积蓄挥斩",
+      "category": "斩击",
+      "sheet": "sheets/arcPlus.png",
+      "cell": [
+        80,
+        80
+      ],
+      "columns": 8,
+      "anchor": [
+        40,
+        40
+      ],
+      "durations_ms": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "loop": false,
+      "source": "original",
+      "recipe": "tools/squad/effects.py"
+    },
+    "beam": {
+      "name": "圣光解放",
+      "category": "光束",
+      "sheet": "sheets/beam.png",
+      "cell": [
+        160,
+        28
+      ],
+      "columns": 8,
+      "anchor": [
+        0,
+        14
+      ],
+      "durations_ms": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": true,
+      "source": "original",
+      "recipe": "tools/squad/effects.py"
+    },
+    "pillar": {
+      "name": "上挑光柱",
+      "category": "光束",
+      "sheet": "sheets/pillar.png",
+      "cell": [
+        38,
+        65
+      ],
+      "columns": 8,
+      "anchor": [
+        19,
+        60
+      ],
+      "durations_ms": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "loop": false,
+      "source": "original",
+      "recipe": "tools/squad/effects.py"
+    },
+    "echo": {
+      "name": "瞬身残像",
+      "category": "残影",
+      "sheet": "sheets/echo.png",
+      "cell": [
+        80,
+        80
+      ],
+      "columns": 8,
+      "anchor": [
+        40,
+        40
+      ],
+      "durations_ms": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "loop": false,
+      "source": "original",
+      "recipe": "tools/squad/effects.py"
+    },
+    "electricHit": {
+      "name": "电火花",
+      "category": "命中",
+      "sheet": "sheets/electricHit.png",
+      "cell": [
+        63,
+        32
+      ],
+      "columns": 5,
+      "anchor": [
+        31,
+        16
+      ],
+      "durations_ms": [
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "loop": false,
+      "source": "warped",
+      "recipe": "Warped shooting fx files/Pixelart/spark/spark.aseprite"
+    },
+    "volPortal": {
+      "name": "立体传送环",
+      "category": "空间效果",
+      "sheet": "sheets/volPortal.png",
+      "cell": [
+        48,
+        64
+      ],
+      "columns": 8,
+      "anchor": [
+        24,
+        60
+      ],
+      "durations_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "source": "rubberduck",
+      "recipe": "teleporter-effect.blend"
+    },
+    "glint": {
+      "name": "剑刃星芒",
+      "category": "光环",
+      "sheet": "sheets/glint.png",
+      "cell": [
+        32,
+        32
+      ],
+      "columns": 8,
+      "anchor": [
+        16,
+        16
+      ],
+      "durations_ms": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": false,
+      "source": "kenney",
+      "recipe": "PNG (Transparent)/star_01.png"
+    },
+    "effHalo": {
+      "name": "圣光刻环",
+      "category": "魔法阵",
+      "sheet": "sheets/effHalo.png",
+      "cell": [
+        76,
+        46
+      ],
+      "columns": 8,
+      "anchor": [
+        38,
+        18
+      ],
+      "durations_ms": [
+        67,
+        66,
+        67,
+        67,
+        66,
+        67,
+        67,
+        66,
+        67,
+        67,
+        66,
+        67
+      ],
+      "loop": false,
+      "source": "effekseer-official",
+      "recipe": "source/effekseer/LiaHalo.efkefc"
+    }
+  }
+}

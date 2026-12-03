@@ -200,5 +200,5 @@ for(const [type,d] of [["hound",62],["drone",127],["heavy",40]]) {
   assert.equal(primary.hp,968);assert.equal(secondary.hp,968);assert.equal(covered.hp,1000);
   report.slamTargets={simultaneousHits:2,protectedByCover:1};
 }
-await writeFile(new URL("../验收/战斗/敌人回归.json",import.meta.url),JSON.stringify(report,null,2)+"\n");
+await writeFile(process.env.ENEMY_REPORT||new URL("../验收/战斗/敌人回归.json",import.meta.url),JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report,null,2));

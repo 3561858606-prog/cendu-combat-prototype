@@ -75,10 +75,10 @@ export class EnemySystem {
   }
   step(e,dx,dy,steer=true) {
     const factor=this.moveScale?.(e)??1;dx*=factor;dy*=factor;
-    const pad=e.def?.padding??0;
+    const pad=e.nav?.padding??e.def?.padding??0;
     if(this.moveBody(e,dx,dy,pad,e.radius)) return true;
     if(!steer) return false;
-    const sign=e.id%2===0?1:-1;
+    const sign=(e.navIndex??e.id)%2===0?1:-1;
     for(const angle of [.65,-.65,1.17,-1.17,1.53,-1.53]) {
       const c=Math.cos(angle),s=Math.sin(angle)*sign;
       if(this.moveBody(e,dx*c-dy*s,dx*s+dy*c,pad,e.radius)) return true;
@@ -94,7 +94,7 @@ export class EnemySystem {
     return options.sort((a,b)=>distance(p,a)-distance(p,b)).find(q=>!connect || clearWalk(this.world,p,q,pad));
   }
   navigate(e,goal,dt) {
-    const pad=e.def.padding;
+    const nav=e.nav||e.def,pad=nav.padding;
     let dest=goal;
     if(!clearWalk(this.world,e,goal,pad)) {
       const expired=this.time>=e.routeUntil || !e.routeGoal || distance(e.routeGoal,goal)>36;
@@ -102,7 +102,7 @@ export class EnemySystem {
         this.routeBudget--;
         const from=this.gridPoint(e,pad,true),to=this.gridPoint(goal,pad);
         e.route=from && to?this.world.findPath(from.x,from.y,to.x,to.y,pad):[];
-        e.routeUntil=this.time+(.65+e.id%5*.07);e.routeGoal={x:goal.x,y:goal.y};
+        e.routeUntil=this.time+(.65+(e.navIndex??e.id)%5*.07);e.routeGoal={x:goal.x,y:goal.y};
       }
       while(e.route.length && distance(e,e.route[0])<3) e.route.shift();
       // Skip only verified clear segments, so rounded corners retain the actor's foot clearance.
@@ -110,8 +110,8 @@ export class EnemySystem {
       if(!e.route.length) return;
       dest=e.route[0];
     } else {e.route=[]; e.routeUntil=0;}
-    const u=unit(e,dest),len=Math.min(distance(e,dest),e.def.speed*dt*(e.state==="patrol"?.52:1));
-    if(len>.05 && this.step(e,u.x*len,u.y*len)) this.face(e,u.x,u.y);
+    const u=unit(e,dest),len=Math.min(distance(e,dest),nav.speed*dt*(e.state==="patrol"?.52:1));
+    if(len>.05 && this.step(e,u.x*len,u.y*len)){if(e.nav)e.facing=direction(u.x,u.y);else this.face(e,u.x,u.y);}
   }
   effect(name,p,angle=0,height=0,radius=0) {
     this.effects.push({name,x:p.x,y:p.y,angle,height,radius,age:0});
@@ -229,7 +229,7 @@ export class EnemySystem {
     for(const effect of this.effects) effect.age+=dt;
     this.effects=this.effects.filter(f=>f.age*1000<this.atlas.effects[f.name].count*this.atlas.effects[f.name].frameMs);
     this.projectiles(dt);
-    for(const e of this.enemies) if((!e.sleep || !e.hp) && !(e.hp>0 && e.effects?.stun)) {
+    for(const e of this.enemies) if((!e.sleep || !e.hp) && !(e.hp>0 && (e.effects?.stun||e.effects?.airborne))) {
       const x=e.x,y=e.y;this.think(e,dt);
       e.moving=Math.abs(e.x-x)+Math.abs(e.y-y)>.01;
     }

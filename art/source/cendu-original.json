@@ -1,0 +1,416 @@
+{
+  "character": "岑渡",
+  "cell": [
+    32,
+    48
+  ],
+  "anchor": [
+    16,
+    46
+  ],
+  "coordinates": "top-left pixel boundary",
+  "rows": [
+    "front",
+    "back",
+    "left",
+    "right"
+  ],
+  "columns": 6,
+  "durations_ms": [
+    300,
+    160,
+    200,
+    260,
+    160,
+    200
+  ],
+  "loop_ms": 1280,
+  "layer_order_back_to_front": [
+    "weapon_back",
+    "body",
+    "gear",
+    "visor",
+    "weapon_front"
+  ],
+  "default_visible": [
+    "body",
+    "gear",
+    "visor"
+  ],
+  "sheets": {
+    "weapon_back": "sheets/weapon_back.png",
+    "body": "sheets/body.png",
+    "gear": "sheets/gear.png",
+    "visor": "sheets/visor.png",
+    "weapon_front": "sheets/weapon_front.png",
+    "default": "sheets/default.png",
+    "equipped": "sheets/equipped.png"
+  },
+  "source_palette": {
+    "ink": "#17212C",
+    "hair": "#202734",
+    "strand": "#303D4A",
+    "sheen": "#50616B",
+    "umber": "#59434A",
+    "earth": "#805C4D",
+    "hide": "#AF8061",
+    "brass": "#D99153",
+    "gold": "#F4BF76",
+    "blush": "#CE947B",
+    "skin": "#F1C6A2",
+    "light": "#FFE1BA",
+    "pine": "#244449",
+    "teal": "#376266",
+    "cloth": "#598181",
+    "lining": "#193439",
+    "pants": "#303540",
+    "seam": "#48505A",
+    "steel": "#67707A",
+    "ivory": "#F4E9CE",
+    "sand": "#D7C9A9",
+    "fold": "#AD9D84",
+    "glass": "#238C9C",
+    "cyan": "#53DCE1",
+    "glint": "#C2FFEF"
+  },
+  "visor_fill": {
+    "rgb": "#238C9C",
+    "alpha": 98
+  },
+  "directions": {
+    "front": [
+      {
+        "hand_right": [
+          5,
+          33
+        ],
+        "source_rect": [
+          0,
+          0,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          5,
+          32
+        ],
+        "source_rect": [
+          32,
+          0,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          5,
+          32
+        ],
+        "source_rect": [
+          64,
+          0,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          5,
+          32
+        ],
+        "source_rect": [
+          96,
+          0,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          5,
+          33
+        ],
+        "source_rect": [
+          128,
+          0,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          5,
+          33
+        ],
+        "source_rect": [
+          160,
+          0,
+          32,
+          48
+        ]
+      }
+    ],
+    "back": [
+      {
+        "hand_right": [
+          26,
+          33
+        ],
+        "source_rect": [
+          0,
+          48,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          26,
+          32
+        ],
+        "source_rect": [
+          32,
+          48,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          26,
+          32
+        ],
+        "source_rect": [
+          64,
+          48,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          26,
+          32
+        ],
+        "source_rect": [
+          96,
+          48,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          26,
+          33
+        ],
+        "source_rect": [
+          128,
+          48,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          26,
+          33
+        ],
+        "source_rect": [
+          160,
+          48,
+          32,
+          48
+        ]
+      }
+    ],
+    "left": [
+      {
+        "hand_right": [
+          10,
+          32
+        ],
+        "source_rect": [
+          0,
+          96,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          10,
+          31
+        ],
+        "source_rect": [
+          32,
+          96,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          10,
+          31
+        ],
+        "source_rect": [
+          64,
+          96,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          10,
+          31
+        ],
+        "source_rect": [
+          96,
+          96,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          10,
+          32
+        ],
+        "source_rect": [
+          128,
+          96,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          10,
+          32
+        ],
+        "source_rect": [
+          160,
+          96,
+          32,
+          48
+        ]
+      }
+    ],
+    "right": [
+      {
+        "hand_right": [
+          16,
+          34
+        ],
+        "source_rect": [
+          0,
+          144,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          16,
+          33
+        ],
+        "source_rect": [
+          32,
+          144,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          16,
+          33
+        ],
+        "source_rect": [
+          64,
+          144,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          16,
+          33
+        ],
+        "source_rect": [
+          96,
+          144,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          16,
+          34
+        ],
+        "source_rect": [
+          128,
+          144,
+          32,
+          48
+        ]
+      },
+      {
+        "hand_right": [
+          16,
+          34
+        ],
+        "source_rect": [
+          160,
+          144,
+          32,
+          48
+        ]
+      }
+    ]
+  },
+  "items": {
+    "survey_baton": {
+      "png": "items/survey_baton.png",
+      "pivot": [
+        3,
+        11
+      ],
+      "source_offset": [
+        2,
+        22
+      ],
+      "source_pose": "front/00"
+    },
+    "visor_front": {
+      "png": "items/visor_front.png",
+      "pivot": [
+        1,
+        1
+      ],
+      "source_offset": [
+        6,
+        14
+      ],
+      "source_pose": "front/00"
+    },
+    "map_wallet": {
+      "png": "items/map_wallet.png",
+      "pivot": [
+        2,
+        1
+      ],
+      "source_offset": [
+        18,
+        29
+      ],
+      "source_pose": "front/00"
+    }
+  }
+}

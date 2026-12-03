@@ -1,0 +1,20 @@
+{
+  "city": {
+    "layers": {
+      "decals": 97,
+      "buildings": 857,
+      "entities": 28,
+      "front": 25
+    },
+    "distinctRGBA": 1007
+  },
+  "sample": {
+    "layers": {
+      "decals": 36,
+      "buildings": 248,
+      "entities": 10,
+      "front": 10
+    },
+    "distinctRGBA": 304
+  }
+}

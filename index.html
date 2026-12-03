@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15212b">
+<title>测试地图 · 岑渡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game/style.css">
+<main id="game" aria-label="测试地图探索原型">
+  <canvas id="scene" aria-label="岑渡所在的城市街区" tabindex="0"></canvas>
+  <section id="location" class="hud">
+    <div class="map-title"><i class="locator"></i><span id="mapTitle">测试地图</span></div>
+    <h1 id="district">正在载入</h1><div id="coordinates"></div>
+  </section>
+  <button id="miniButton" class="hud" aria-label="打开探索地图" title="探索地图 M">
+    <div class="minihead"><span><b>↑</b> N</span><span id="percent">0.0%</span></div>
+    <canvas id="mini" width="140" height="95"></canvas>
+    <div class="minifoot"><span>探索地图</span><kbd>M</kbd></div>
+  </button>
+  <div id="message" role="status"></div>
+  <button id="interact" hidden></button>
+  <div id="controls" class="hud"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>R</kbd> 回基地</span></div>
+  <div id="stick"><i></i></div>
+  <section id="chart" hidden aria-label="探索地图">
+    <div class="chart-card"><div class="chart-head"><div><small id="chartTitle">测试地图</small><h2>探索地图</h2></div><button id="closeChart" aria-label="关闭探索地图">关闭 <kbd>M</kbd></button></div>
+      <div class="chart-body"><canvas id="large" width="512" height="512"></canvas>
+        <aside><h3>已到访街区</h3><ul id="known"></ul><div class="legend"><span>◆ 岑渡</span><span>■ 休息点</span><span>■ 装备箱</span><span>■ 终端</span><span>■ 首领区</span></div><div id="chartProgress"></div><label class="fog-option"><input type="checkbox" id="miniFog"> 小地图迷雾</label></aside>
+      </div>
+    </div>
+  </section>
+  <div id="loading" role="status">正在载入街区…</div>
+</main>
+<script type="module" src="game/main.js"></script>
+</html>

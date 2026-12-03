@@ -1,0 +1,593 @@
+{
+  "stage": "city",
+  "localTime": "2026-12-03 16:14:06",
+  "chrome": "158.0.8127.107",
+  "headless": false,
+  "readyMs": 367,
+  "viewport": [
+    1280,
+    720
+  ],
+  "staticChecks": {
+    "dims": [
+      256,
+      256
+    ],
+    "layers": 11,
+    "images": 1057,
+    "anchors": [
+      {
+        "id": "base",
+        "zone": "安全基地",
+        "pathCells": 1
+      },
+      {
+        "id": "neon",
+        "zone": "霓虹商业街",
+        "pathCells": 101
+      },
+      {
+        "id": "market",
+        "zone": "地下黑市",
+        "pathCells": 83
+      },
+      {
+        "id": "industry",
+        "zone": "工业废墟",
+        "pathCells": 170
+      },
+      {
+        "id": "alley",
+        "zone": "狭窄巷道",
+        "pathCells": 176
+      },
+      {
+        "id": "plaza",
+        "zone": "中央广场",
+        "pathCells": 91
+      },
+      {
+        "id": "lab",
+        "zone": "高科技实验区",
+        "pathCells": 247
+      },
+      {
+        "id": "market-lower",
+        "zone": "地下黑市",
+        "pathCells": 107
+      },
+      {
+        "id": "canal-bridge",
+        "zone": "工业废墟",
+        "pathCells": 147
+      },
+      {
+        "id": "junction-west",
+        "zone": "安全基地",
+        "pathCells": 31
+      },
+      {
+        "id": "junction-north",
+        "zone": "霓虹商业街",
+        "pathCells": 111
+      },
+      {
+        "id": "junction-east",
+        "zone": "工业废墟",
+        "pathCells": 158
+      },
+      {
+        "id": "junction-south",
+        "zone": "狭窄巷道",
+        "pathCells": 143
+      }
+    ],
+    "dataPoints": [
+      {
+        "key": "entry",
+        "type": "Spawn",
+        "reachable": true
+      },
+      {
+        "key": "station-rest",
+        "type": "Rest",
+        "reachable": true
+      },
+      {
+        "key": "base-cache",
+        "type": "Loot",
+        "reachable": true
+      },
+      {
+        "key": "market-cache",
+        "type": "Loot",
+        "reachable": true
+      },
+      {
+        "key": "lower-cache",
+        "type": "Loot",
+        "reachable": true
+      },
+      {
+        "key": "market-exchange",
+        "type": "Terminal",
+        "reachable": true
+      },
+      {
+        "key": "station-guide",
+        "type": "Terminal",
+        "reachable": true
+      },
+      {
+        "key": "lab-terminal",
+        "type": "Terminal",
+        "reachable": true
+      },
+      {
+        "key": "neon-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "industry-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "plaza-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "alley-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "lab-encounter",
+        "type": "Encounter",
+        "reachable": true
+      },
+      {
+        "key": "lab-arena",
+        "type": "Boss",
+        "reachable": true
+      },
+      {
+        "key": "market-stairs",
+        "type": "Event",
+        "reachable": true
+      },
+      {
+        "key": "market-hall",
+        "type": "Event",
+        "reachable": true
+      }
+    ],
+    "sprites": 1017,
+    "passableCells": 53730,
+    "blockedBuilding": true,
+    "stopsAtFacade": true,
+    "boundary": true,
+    "cameraBounds": true,
+    "bridgeTest": {
+      "bridge": true,
+      "waterBlocked": true,
+      "railBlocked": true
+    },
+    "backFade": 1,
+    "frontFade": 0,
+    "baseRoute": 1,
+    "animatedKeys": [
+      "fan0",
+      "ticker0",
+      "fan0-3328-1757",
+      "ticker0-686-3144",
+      "ticker0-773-94",
+      "ticker0-911-94",
+      "ticker0-1536-94",
+      "ticker0-624-283",
+      "ticker0-1212-277",
+      "ticker0-575-456",
+      "ticker0-1531-446",
+      "ticker0-153-709",
+      "ticker0-169-798",
+      "ticker0-592-1003",
+      "fan0-3955-3173",
+      "fan0-3957-3445"
+    ],
+    "logicalViewport": [
+      1280,
+      720
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  "input": {
+    "moved": 32.89760000000092,
+    "facing": "front",
+    "cameraY": 1354.471332564774
+  },
+  "perf": {
+    "seconds": 63.14,
+    "frames": 7577,
+    "avgFPS": 120,
+    "p50ms": 8.3,
+    "p95ms": 9.1,
+    "p99ms": 9.3,
+    "worstMs": 9.4,
+    "over25ms": 0,
+    "over33_4ms": 0,
+    "pathCells": 799,
+    "distancePx": 12629,
+    "arrived": [
+      "neon",
+      "plaza",
+      "canal-bridge",
+      "industry",
+      "lab",
+      "alley",
+      "market-lower",
+      "market",
+      "base"
+    ],
+    "visited": [
+      "base",
+      "plaza",
+      "neon",
+      "industry",
+      "lab",
+      "alley",
+      "market"
+    ],
+    "surveyed": "31.8",
+    "peakVisible": 112,
+    "peakChunks": 48,
+    "newChunks": 207,
+    "waypoints": [
+      [
+        38.5,
+        112.5
+      ],
+      [
+        46.5,
+        112.5
+      ],
+      [
+        46.5,
+        110.5
+      ],
+      [
+        69.5,
+        110.5
+      ],
+      [
+        69.5,
+        104.5
+      ],
+      [
+        77.5,
+        104.5
+      ],
+      [
+        77.5,
+        96.5
+      ],
+      [
+        86.5,
+        96.5
+      ],
+      [
+        86.5,
+        85.5
+      ],
+      [
+        92.5,
+        85.5
+      ],
+      [
+        92.5,
+        77.5
+      ],
+      [
+        95.5,
+        77.5
+      ],
+      [
+        95.5,
+        69.5
+      ],
+      [
+        95.5,
+        69.5
+      ],
+      [
+        111.5,
+        69.5
+      ],
+      [
+        111.5,
+        81.5
+      ],
+      [
+        112.5,
+        81.5
+      ],
+      [
+        112.5,
+        90.5
+      ],
+      [
+        116.5,
+        90.5
+      ],
+      [
+        116.5,
+        97.5
+      ],
+      [
+        118.5,
+        97.5
+      ],
+      [
+        118.5,
+        106.5
+      ],
+      [
+        121.5,
+        106.5
+      ],
+      [
+        121.5,
+        107.5
+      ],
+      [
+        123.5,
+        107.5
+      ],
+      [
+        123.5,
+        117.5
+      ],
+      [
+        123.5,
+        117.5
+      ],
+      [
+        180.5,
+        117.5
+      ],
+      [
+        180.5,
+        116.5
+      ],
+      [
+        180.5,
+        116.5
+      ],
+      [
+        205.5,
+        116.5
+      ],
+      [
+        205.5,
+        114.5
+      ],
+      [
+        205.5,
+        114.5
+      ],
+      [
+        210.5,
+        114.5
+      ],
+      [
+        210.5,
+        90.5
+      ],
+      [
+        209.5,
+        90.5
+      ],
+      [
+        209.5,
+        87.5
+      ],
+      [
+        222.5,
+        87.5
+      ],
+      [
+        222.5,
+        74.5
+      ],
+      [
+        225.5,
+        74.5
+      ],
+      [
+        225.5,
+        53.5
+      ],
+      [
+        225.5,
+        53.5
+      ],
+      [
+        186.5,
+        53.5
+      ],
+      [
+        186.5,
+        64.5
+      ],
+      [
+        184.5,
+        64.5
+      ],
+      [
+        184.5,
+        68.5
+      ],
+      [
+        144.5,
+        68.5
+      ],
+      [
+        144.5,
+        105.5
+      ],
+      [
+        137.5,
+        105.5
+      ],
+      [
+        137.5,
+        121.5
+      ],
+      [
+        133.5,
+        121.5
+      ],
+      [
+        133.5,
+        125.5
+      ],
+      [
+        131.5,
+        125.5
+      ],
+      [
+        131.5,
+        145.5
+      ],
+      [
+        130.5,
+        145.5
+      ],
+      [
+        130.5,
+        202.5
+      ],
+      [
+        121.5,
+        202.5
+      ],
+      [
+        121.5,
+        204.5
+      ],
+      [
+        121.5,
+        204.5
+      ],
+      [
+        93.5,
+        204.5
+      ],
+      [
+        93.5,
+        206.5
+      ],
+      [
+        39.5,
+        206.5
+      ],
+      [
+        39.5,
+        205.5
+      ],
+      [
+        39.5,
+        205.5
+      ],
+      [
+        39.5,
+        181.5
+      ],
+      [
+        39.5,
+        181.5
+      ],
+      [
+        41.5,
+        181.5
+      ],
+      [
+        41.5,
+        180.5
+      ],
+      [
+        44.5,
+        180.5
+      ],
+      [
+        44.5,
+        178.5
+      ],
+      [
+        45.5,
+        178.5
+      ],
+      [
+        45.5,
+        173.5
+      ],
+      [
+        43.5,
+        173.5
+      ],
+      [
+        43.5,
+        161.5
+      ],
+      [
+        42.5,
+        161.5
+      ],
+      [
+        42.5,
+        158.5
+      ],
+      [
+        41.5,
+        158.5
+      ],
+      [
+        41.5,
+        143.5
+      ],
+      [
+        40.5,
+        143.5
+      ],
+      [
+        40.5,
+        127.5
+      ],
+      [
+        38.5,
+        127.5
+      ],
+      [
+        38.5,
+        112.5
+      ]
+    ]
+  },
+  "interactions": {
+    "checkpoint": "station-rest",
+    "box": true,
+    "respawn": [
+      531,
+      1795
+    ],
+    "fog": 20940
+  },
+  "persisted": {
+    "box": true,
+    "fog": 20940,
+    "checkpoint": "station-rest",
+    "refreshed": true
+  },
+  "errors": []
+}

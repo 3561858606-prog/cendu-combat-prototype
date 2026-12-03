@@ -1,0 +1,4704 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "tiledversion": "1.12.2",
+  "name": "城建与街具",
+  "columns": 0,
+  "tilecount": 98,
+  "tilewidth": 208,
+  "tileheight": 183,
+  "margin": 0,
+  "spacing": 0,
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 16,
+    "height": 16
+  },
+  "objectalignment": "bottomleft",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "relay.png",
+      "imagewidth": 100,
+      "imageheight": 159,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "relay"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#62c4ba"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 43
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 68
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 115,
+            "width": 84,
+            "height": 40,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "image": "laundry.png",
+      "imagewidth": 144,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "laundry"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#a6c7d8"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 128,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "image": "tea.png",
+      "imagewidth": 138,
+      "imageheight": 102,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tea"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#ffba72"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 50
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 67,
+            "width": 122,
+            "height": 31,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "image": "print.png",
+      "imagewidth": 92,
+      "imageheight": 159,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "print"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#ef8eac"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 38
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 68
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 115,
+            "width": 76,
+            "height": 40,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "image": "motor.png",
+      "imagewidth": 156,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "motor"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#edac60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 140,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "image": "signal.png",
+      "imagewidth": 92,
+      "imageheight": 153,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "signal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#64bfda"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 40
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 66
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 111,
+            "width": 76,
+            "height": 38,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "image": "stack.png",
+      "imagewidth": 156,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "stack"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#c79561"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 48
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 63,
+            "width": 140,
+            "height": 29,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "image": "lodging.png",
+      "imagewidth": 144,
+      "imageheight": 120,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "lodging"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#ed9c76"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 58
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 79,
+            "width": 128,
+            "height": 37,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "image": "arcade.png",
+      "imagewidth": 122,
+      "imageheight": 102,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "arcade"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#ee7eb5"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 30
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 50
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 67,
+            "width": 106,
+            "height": 31,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "image": "inlet.png",
+      "imagewidth": 156,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "inlet"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#6fcfbd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 140,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "image": "research.png",
+      "imagewidth": 136,
+      "imageheight": 114,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "research"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#8ae0d2"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 55
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 75,
+            "width": 120,
+            "height": 35,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "image": "clinic.png",
+      "imagewidth": 138,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "clinic"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#95d9b9"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 122,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "image": "parts.png",
+      "imagewidth": 164,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "parts"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#de9677"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 148,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "image": "loft.png",
+      "imagewidth": 108,
+      "imageheight": 153,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "loft"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#eac77e"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 44
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 66
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 111,
+            "width": 92,
+            "height": 38,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "image": "freight.png",
+      "imagewidth": 164,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "freight"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#cf9763"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 48
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 63,
+            "width": 148,
+            "height": 29,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "image": "deli.png",
+      "imagewidth": 122,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "deli"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#df91ab"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 26
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 53
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 6,
+            "y": 71,
+            "width": 106,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "image": "supply.png",
+      "imagewidth": 29,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "supply"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#5dddba"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 19
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 14
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 20
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 14,
+            "width": 25,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "image": "supply_open.png",
+      "imagewidth": 29,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "supply_open"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 14,
+            "width": 25,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "image": "crate.png",
+      "imagewidth": 29,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "crate"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 14,
+            "width": 25,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "image": "hardcase.png",
+      "imagewidth": 29,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "hardcase"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 14,
+            "width": 25,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "image": "cab.png",
+      "imagewidth": 67,
+      "imageheight": 38,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "cab"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "vehicle"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 4,
+            "y": 20,
+            "width": 59,
+            "height": 12,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "image": "van.png",
+      "imagewidth": 77,
+      "imageheight": 38,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "van"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "vehicle"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 4,
+            "y": 20,
+            "width": 69,
+            "height": 12,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "image": "patrol.png",
+      "imagewidth": 67,
+      "imageheight": 38,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "patrol"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "vehicle"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 4,
+            "y": 20,
+            "width": 59,
+            "height": 12,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "image": "lamp.png",
+      "imagewidth": 28,
+      "imageheight": 59,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "lamp"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "lamp"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 49
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 20
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 13
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 8,
+            "y": 51,
+            "width": 10,
+            "height": 6,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "image": "lamp_amber.png",
+      "imagewidth": 28,
+      "imageheight": 59,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "lamp_amber"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "lamp"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 49
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 20
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 13
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 8,
+            "y": 51,
+            "width": 10,
+            "height": 6,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "image": "lamp_pink.png",
+      "imagewidth": 28,
+      "imageheight": 59,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "lamp_pink"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "lamp"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 49
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 20
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 13
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 8,
+            "y": 51,
+            "width": 10,
+            "height": 6,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "image": "rail.png",
+      "imagewidth": 50,
+      "imageheight": 24,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "rail"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 46,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "image": "barricade.png",
+      "imagewidth": 50,
+      "imageheight": 24,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "barricade"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 46,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "image": "rest_cot.png",
+      "imagewidth": 47,
+      "imageheight": 29,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "rest_cot"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "rest"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 24
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 35
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 3,
+            "y": 18,
+            "width": 40,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "image": "terminal.png",
+      "imagewidth": 25,
+      "imageheight": 43,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "terminal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "signal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 25
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 12
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 16
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 3,
+            "y": 33,
+            "width": 19,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "image": "vendor.png",
+      "imagewidth": 33,
+      "imageheight": 45,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "vendor"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "signal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 25
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 16
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 16
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 3,
+            "y": 35,
+            "width": 27,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "image": "beacon.png",
+      "imagewidth": 25,
+      "imageheight": 43,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "beacon"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "signal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 25
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 12
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 16
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 3,
+            "y": 33,
+            "width": 19,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "image": "cart.png",
+      "imagewidth": 48,
+      "imageheight": 45,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "cart"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 24
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 22
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 20
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 5,
+            "y": 33,
+            "width": 37,
+            "height": 9,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "image": "tank.png",
+      "imagewidth": 44,
+      "imageheight": 61,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tank"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 4,
+            "y": 51,
+            "width": 35,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "image": "generator.png",
+      "imagewidth": 53,
+      "imageheight": 38,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "generator"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 5,
+            "y": 28,
+            "width": 42,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "image": "planter.png",
+      "imagewidth": 41,
+      "imageheight": 29,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "planter"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 4,
+            "y": 19,
+            "width": 32,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "image": "pallet.png",
+      "imagewidth": 38,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pallet"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 3,
+            "y": 8,
+            "width": 30,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "image": "duct.png",
+      "imagewidth": 54,
+      "imageheight": 28,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "duct"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 5,
+            "y": 18,
+            "width": 43,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "image": "bollard.png",
+      "imagewidth": 12,
+      "imageheight": 20,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "bollard"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 10,
+            "width": 9,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "image": "fan0.png",
+      "imagewidth": 31,
+      "imageheight": 26,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "fan0"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 27,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      },
+      "animation": [
+        {
+          "tileid": 39,
+          "duration": 170
+        },
+        {
+          "tileid": 40,
+          "duration": 170
+        },
+        {
+          "tileid": 41,
+          "duration": 170
+        },
+        {
+          "tileid": 42,
+          "duration": 170
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "image": "fan1.png",
+      "imagewidth": 31,
+      "imageheight": 26,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "fan1"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 27,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "image": "fan2.png",
+      "imagewidth": 31,
+      "imageheight": 26,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "fan2"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 27,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "image": "fan3.png",
+      "imagewidth": 31,
+      "imageheight": 26,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "fan3"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 17,
+            "width": 27,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "image": "ticker0.png",
+      "imagewidth": 21,
+      "imageheight": 55,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "ticker0"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 32
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 10
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 19
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 7,
+            "y": 49,
+            "width": 5,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      },
+      "animation": [
+        {
+          "tileid": 43,
+          "duration": 420
+        },
+        {
+          "tileid": 44,
+          "duration": 420
+        },
+        {
+          "tileid": 45,
+          "duration": 420
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "image": "ticker1.png",
+      "imagewidth": 21,
+      "imageheight": 55,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "ticker1"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 32
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 10
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 19
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 7,
+            "y": 49,
+            "width": 5,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "image": "ticker2.png",
+      "imagewidth": 21,
+      "imageheight": 55,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "ticker2"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 32
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 10
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 19
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 7,
+            "y": 49,
+            "width": 5,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "image": "wire.png",
+      "imagewidth": 132,
+      "imageheight": 36,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "wire"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "overhang"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "image": "awning.png",
+      "imagewidth": 120,
+      "imageheight": 51,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "awning"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "overhang"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "image": "stairs.png",
+      "imagewidth": 70,
+      "imageheight": 40,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "stairs"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "image": "plaza_seal.png",
+      "imagewidth": 157,
+      "imageheight": 157,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "plaza_seal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "image": "boss_seal.png",
+      "imagewidth": 133,
+      "imageheight": 133,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "boss_seal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "image": "base_seal.png",
+      "imagewidth": 93,
+      "imageheight": 93,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "base_seal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "image": "wet_blue.png",
+      "imagewidth": 65,
+      "imageheight": 25,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "wet_blue"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "image": "wet_pink.png",
+      "imagewidth": 65,
+      "imageheight": 25,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "wet_pink"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "image": "wet_gold.png",
+      "imagewidth": 65,
+      "imageheight": 25,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "wet_gold"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "image": "mark_s.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_s"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "image": "mark_n.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_n"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "image": "mark_d.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_d"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "image": "mark_l.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_l"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "image": "mark_m.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_m"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "image": "mark_p.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "mark_p"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "image": "pool_teal.png",
+      "imagewidth": 96,
+      "imageheight": 54,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pool_teal"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "light"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "image": "pool_pink.png",
+      "imagewidth": 96,
+      "imageheight": 54,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pool_pink"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "light"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "image": "pool_gold.png",
+      "imagewidth": 96,
+      "imageheight": 54,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pool_gold"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "light"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "image": "cast_shadow.png",
+      "imagewidth": 100,
+      "imageheight": 27,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "cast_shadow"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "decal"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "image": "to_neon.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_neon"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f175a0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "image": "to_base.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_base"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "image": "to_market.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_market"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "image": "to_plaza.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_plaza"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#abcecf"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "image": "to_labs.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_labs"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#91ebcb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "image": "to_yard.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_yard"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "image": "to_alley.png",
+      "imagewidth": 80,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "to_alley"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "sign"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#c4a5cb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 18
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 15
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 40,
+            "width": 60,
+            "height": 5,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "image": "station.png",
+      "imagewidth": 188,
+      "imageheight": 169,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "station"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#90e3bb"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 94
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 122
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 17,
+            "y": 122,
+            "width": 154,
+            "height": 41,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "image": "theatre.png",
+      "imagewidth": 208,
+      "imageheight": 181,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "theatre"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f576a8"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 104
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 130
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 19,
+            "y": 130,
+            "width": 171,
+            "height": 43,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "image": "market_gate.png",
+      "imagewidth": 196,
+      "imageheight": 141,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "market_gate"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#eb9c78"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 98
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 102
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 18,
+            "y": 102,
+            "width": 161,
+            "height": 34,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "image": "foundry.png",
+      "imagewidth": 188,
+      "imageheight": 183,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "foundry"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#e59d62"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 94
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 132
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 17,
+            "y": 132,
+            "width": 154,
+            "height": 44,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "image": "laboratory.png",
+      "imagewidth": 191,
+      "imageheight": 182,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "laboratory"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#76ded1"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 95
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 131
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 17,
+            "y": 131,
+            "width": 157,
+            "height": 44,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "image": "tower.png",
+      "imagewidth": 150,
+      "imageheight": 155,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tower"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#71cadd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 75
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 112
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 14,
+            "y": 112,
+            "width": 123,
+            "height": 37,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "image": "noodles.png",
+      "imagewidth": 137,
+      "imageheight": 130,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "noodles"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#f4b774"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 68
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 94
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 12,
+            "y": 94,
+            "width": 112,
+            "height": 31,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "image": "workshop.png",
+      "imagewidth": 133,
+      "imageheight": 130,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "workshop"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 66
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 94
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 12,
+            "y": 94,
+            "width": 109,
+            "height": 31,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "image": "tenement.png",
+      "imagewidth": 118,
+      "imageheight": 174,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tenement"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 59
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 125
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 11,
+            "y": 125,
+            "width": 97,
+            "height": 42,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "image": "records.png",
+      "imagewidth": 149,
+      "imageheight": 139,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "records"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#e480b0"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 74
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 100
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 13,
+            "y": 100,
+            "width": 122,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "image": "depot.png",
+      "imagewidth": 164,
+      "imageheight": 139,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "depot"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 82
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 100
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 15,
+            "y": 100,
+            "width": 134,
+            "height": 33,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 83,
+      "image": "metro.png",
+      "imagewidth": 135,
+      "imageheight": 118,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "metro"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 67
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 85
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 12,
+            "y": 85,
+            "width": 111,
+            "height": 28,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "image": "pocket_pine.png",
+      "imagewidth": 88,
+      "imageheight": 72,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pocket_pine"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 44
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 52
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 8,
+            "y": 52,
+            "width": 72,
+            "height": 17,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "image": "container_stack.png",
+      "imagewidth": 103,
+      "imageheight": 84,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "container_stack"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 51
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 60
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 9,
+            "y": 60,
+            "width": 84,
+            "height": 20,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "image": "greenhouse.png",
+      "imagewidth": 121,
+      "imageheight": 115,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "greenhouse"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 60
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 83
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 11,
+            "y": 83,
+            "width": 99,
+            "height": 28,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 87,
+      "image": "pressure_plant.png",
+      "imagewidth": 116,
+      "imageheight": 100,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pressure_plant"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 58
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 72
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 72,
+            "width": 95,
+            "height": 24,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "image": "ruin_wall.png",
+      "imagewidth": 95,
+      "imageheight": 51,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "ruin_wall"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 47
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 37
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 9,
+            "y": 37,
+            "width": 78,
+            "height": 12,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "image": "newsstand.png",
+      "imagewidth": 85,
+      "imageheight": 75,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "newsstand"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "building"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#89b8bd"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 39
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 42
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 54
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 8,
+            "y": 54,
+            "width": 70,
+            "height": 18,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "image": "retaining.png",
+      "imagewidth": 64,
+      "imageheight": 44,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "retaining"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "wall"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 0,
+            "y": 35,
+            "width": 64,
+            "height": 8,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 91,
+      "image": "market_truss.png",
+      "imagewidth": 128,
+      "imageheight": 39,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "market_truss"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "overhang"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 28
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 27
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "image": "undercroft_pier.png",
+      "imagewidth": 48,
+      "imageheight": 65,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "undercroft_pier"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "wall"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 10,
+            "y": 54,
+            "width": 27,
+            "height": 9,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 93,
+      "image": "parts_stall.png",
+      "imagewidth": 65,
+      "imageheight": 49,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "parts_stall"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "prop"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#efad60"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 25
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 31
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 24
+        }
+      ],
+      "objectgroup": {
+        "type": "objectgroup",
+        "draworder": "index",
+        "objects": [
+          {
+            "id": 1,
+            "name": "footprint",
+            "type": "",
+            "x": 2,
+            "y": 36,
+            "width": 60,
+            "height": 9,
+            "rotation": 0,
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 94,
+      "image": "door_service.png",
+      "imagewidth": 34,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "door_service"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "facade"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "image": "door_clean.png",
+      "imagewidth": 34,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "door_clean"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "facade"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "image": "window_lit.png",
+      "imagewidth": 40,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "window_lit"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "facade"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#dfb272"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 19
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 20
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 14
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "image": "window_cool.png",
+      "imagewidth": 40,
+      "imageheight": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "window_cool"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "facade"
+        },
+        {
+          "name": "fade",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "value": "#79b8bc"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "value": 19
+        },
+        {
+          "name": "lightX",
+          "type": "int",
+          "value": 20
+        },
+        {
+          "name": "lightY",
+          "type": "int",
+          "value": 14
+        }
+      ]
+    }
+  ]
+}

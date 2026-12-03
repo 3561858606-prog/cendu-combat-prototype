@@ -1,0 +1,47 @@
+:root {color-scheme:dark;font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:#edeee3;background:#13202b}
+* {box-sizing:border-box}
+html,body,main {width:100%;height:100%;margin:0;overflow:hidden}
+button {font:inherit;color:inherit;cursor:pointer}
+[hidden] {display:none!important}
+#scene {position:absolute;left:0;top:0;image-rendering:pixelated;outline:0;touch-action:none}
+main::after {content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 9vw #1017253d}
+.hud {z-index:1;position:absolute;background:#12232de8;border:1px solid #89a9a052;border-radius:3px;box-shadow:0 3px 12px #0b152847}
+#location {top:22px;left:22px;min-width:152px;border-left:3px solid var(--district,#a0d4b6);padding:11px 16px 10px;pointer-events:none}
+.map-title,.minihead,.minifoot {display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:1px}
+.map-title {justify-content:flex-start;gap:8px;color:#c6d9ce}
+.locator {display:inline-block;width:8px;height:8px;border:1px solid var(--district,#b4e9c4);transform:rotate(45deg)}
+h1 {font-size:23px;line-height:1.3;margin:3px 0;font-weight:650;letter-spacing:2px}
+#coordinates,.minihead,#chartProgress {font:11px/1.25 ui-monospace,monospace;letter-spacing:.5px;color:#a8c1b8;font-variant-numeric:tabular-nums}
+#miniButton {top:22px;right:22px;padding:7px 8px 5px;text-align:initial}
+.minihead b {color:#c5e7c8;font-size:12px}
+#mini {display:block;margin:4px 0;width:140px;height:95px;image-rendering:pixelated;border:1px solid #a6c2ad24}
+.minifoot {color:#b6c7bc;font-size:10px}
+kbd {font:10px/1.4 ui-monospace,monospace;letter-spacing:.4px;padding:1px 4px;border:1px solid #afc0b857;border-radius:2px;color:#d4e0d2}
+#controls {left:22px;bottom:17px;padding:6px 9px;display:flex;align-items:center;gap:16px;color:#c6d0c8;font-size:11px;pointer-events:none}
+#controls kbd {margin-right:4px}
+#message,#interact {position:absolute;z-index:2;left:50%;transform:translateX(-50%);background:#142632ed;color:#e6efdc;padding:9px 16px;border:1px solid #90bbaa93;border-radius:4px;font-size:13px}
+#message {bottom:65px;opacity:0;transition:opacity 140ms;pointer-events:none}
+#message.show {opacity:1}
+#interact {bottom:22px}
+#interact kbd {margin-right:8px}
+#loading {position:absolute;inset:0;z-index:5;background:#14232e;display:grid;place-content:center;padding:40px;color:#bad0c5}
+#chart {position:absolute;inset:0;z-index:4;display:grid;place-content:center;background:#101b26b8;backdrop-filter:blur(3px)}
+.chart-card {width:min(760px,94vw);background:#172831;color:#e1e9dc;border:1px solid #7b9c94;padding:22px;box-shadow:0 12px 60px #07101899}
+.chart-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chart-head small {color:#a5c1b0;font-size:12px}
+h2 {margin:3px 0 0;font-size:24px;letter-spacing:2px}
+#closeChart {background:#23353d;border:1px solid #5e796f;padding:6px 11px;font-size:12px}
+.chart-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,155px);gap:22px}
+#large {width:100%;max-height:64vh;object-fit:contain;image-rendering:pixelated;background:#101f29;border:1px solid #5b746d}
+aside h3 {font-size:13px;margin:0;color:#bacbc1}
+aside ul {padding:0;list-style:none;font-size:13px;margin:9px 0 20px}
+aside li {margin:7px 0;border-left:3px solid var(--zone);padding-left:8px}
+.legend {display:grid;gap:4px;font-size:11px;color:#e6e5cd}
+.legend span:nth-child(2) {color:#9af2c9}.legend span:nth-child(3) {color:#f0bb75}.legend span:nth-child(4) {color:#99c8e2}.legend span:nth-child(5) {color:#f284a7}
+#chartProgress {margin-top:16px}
+#stick {display:none;position:absolute;z-index:3;bottom:23px;left:23px;width:92px;height:92px;border-radius:50%;background:#182c37aa;border:1px solid #92b4a870;touch-action:none}
+#stick i {position:absolute;width:30px;height:30px;inset:30px;border-radius:50%;background:#b1d4caa0;pointer-events:none}
+@media (pointer:coarse) {#stick {display:block} #controls {display:none} #interact {left:auto;right:22px;transform:none}}
+@media(max-width:600px),(max-height:440px) {#location {top:10px;left:10px;min-width:106px;padding:6px 10px}h1 {font-size:17px}#miniButton {top:10px;right:10px}#mini {width:94px;height:63px} #controls {left:10px;bottom:10px;gap:6px}.chart-card {padding:10px}.chart-body {gap:10px}.chart-head {margin-bottom:7px}}
+
+.fog-option {display:flex;align-items:center;gap:4px;margin-top:14px;font-size:12px;color:#d2ded4;cursor:pointer}.fog-option input {accent-color:#81cdb4}

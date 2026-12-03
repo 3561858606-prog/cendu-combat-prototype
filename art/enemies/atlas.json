@@ -1,0 +1,124 @@
+{
+  "directions": [
+    "front",
+    "back",
+    "left",
+    "right"
+  ],
+  "clips": {
+    "idle": {
+      "column": 0,
+      "count": 6
+    },
+    "move": {
+      "column": 6,
+      "count": 8
+    },
+    "turn": {
+      "column": 14,
+      "count": 4
+    },
+    "windup": {
+      "column": 18,
+      "count": 5
+    },
+    "attack": {
+      "column": 23,
+      "count": 4
+    },
+    "recover": {
+      "column": 27,
+      "count": 4
+    },
+    "hit": {
+      "column": 31,
+      "count": 3
+    },
+    "death": {
+      "column": 34,
+      "count": 7
+    }
+  },
+  "actors": {
+    "hound": {
+      "cell": [
+        72,
+        56
+      ],
+      "anchor": [
+        36,
+        44
+      ]
+    },
+    "drone": {
+      "cell": [
+        72,
+        64
+      ],
+      "anchor": [
+        36,
+        52
+      ],
+      "muzzle": {
+        "front": [
+          39,
+          44
+        ],
+        "back": [
+          33,
+          32
+        ],
+        "left": [
+          22,
+          39
+        ],
+        "right": [
+          50,
+          39
+        ]
+      }
+    },
+    "heavy": {
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        72
+      ]
+    }
+  },
+  "effects": {
+    "bolt": {
+      "row": 0,
+      "count": 4,
+      "frameMs": 60
+    },
+    "muzzle": {
+      "row": 1,
+      "count": 4,
+      "frameMs": 30
+    },
+    "bite": {
+      "row": 2,
+      "count": 4,
+      "frameMs": 45
+    },
+    "slam": {
+      "row": 3,
+      "count": 6,
+      "frameMs": 55
+    },
+    "spark": {
+      "row": 4,
+      "count": 5,
+      "frameMs": 36
+    },
+    "pulse": {
+      "row": 5,
+      "count": 4,
+      "frameMs": 55
+    }
+  }
+}

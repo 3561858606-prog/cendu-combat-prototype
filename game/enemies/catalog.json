@@ -1,0 +1,9 @@
+{
+  "rules": {"activeLimit": 16, "wakeDistance": 560, "sleepDistance": 690, "spawnDistance": 1050, "spawnMargin": 40, "lostSeconds": 1.4},
+  "types": {
+    "hound": {"name":"机械猎犬","callSign":"赤齿","serial":"H–04","color":"#ed776d","behavior":"pounce","hp":48,"speed":98,"range":75,"damage":14,"interval":1.15,"padding":1,"targetRadius":7,"sense":260,"leash":350,"reach":83,"loot":"hound-scrap","timing":{"idle":900,"move":440,"turn":130,"windup":470,"attack":220,"recover":450,"hit":180,"death":640}},
+    "drone": {"name":"武装无人机","callSign":"浮标","serial":"D–12","color":"#8ed8bf","behavior":"ranged","hp":55,"speed":66,"range":170,"minRange":94,"damage":11,"interval":1.4,"padding":0,"targetRadius":8,"sense":295,"leash":380,"projectileSpeed":176,"projectileLife":1.55,"loot":"drone-coil","timing":{"idle":820,"move":640,"turn":170,"windup":700,"attack":180,"recover":470,"hit":210,"death":700}},
+    "heavy": {"name":"重装机器人","callSign":"沉桩","serial":"B–08","color":"#efad60","behavior":"slam","hp":155,"speed":38,"range":46,"damage":32,"interval":1.85,"padding":4,"targetRadius":12,"sense":225,"leash":310,"blastRadius":58,"loot":"heavy-plate","timing":{"idle":1250,"move":940,"turn":240,"windup":1050,"attack":260,"recover":890,"hit":240,"death":990}}
+  },
+  "tables": {"standard":["hound","drone"],"elite":["heavy","drone"],"pack":["hound"],"flight":["drone"],"foundry":["heavy"]}
+}

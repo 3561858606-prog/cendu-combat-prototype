@@ -1,0 +1,60 @@
+{
+  "editor": "Tiled 1.12.2",
+  "mapDimensions": [
+    256,
+    256
+  ],
+  "externalTilesets": [
+    {
+      "firstgid": 1,
+      "source": "../art/tiles/terrain.tsj"
+    },
+    {
+      "firstgid": 753,
+      "source": "../art/objects/city.tsj"
+    },
+    {
+      "firstgid": 851,
+      "source": "../art/placements/streets.tsj"
+    }
+  ],
+  "autoShadows": 885,
+  "mixedTiles": [
+    [
+      6,
+      6,
+      180
+    ],
+    [
+      7,
+      6,
+      184
+    ],
+    [
+      6,
+      7,
+      178
+    ],
+    [
+      7,
+      7,
+      177
+    ]
+  ],
+  "matchedNeighborEdges": 100,
+  "game": {
+    "spawn": [
+      640,
+      1792
+    ],
+    "oldChestReleased": true,
+    "newChestBlocked": true,
+    "newEvent": "editor.proof",
+    "brushCells": [
+      180,
+      184,
+      178,
+      177
+    ]
+  }
+}

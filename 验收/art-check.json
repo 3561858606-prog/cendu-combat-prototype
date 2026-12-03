@@ -1,0 +1,20 @@
+{
+  "objectTiles": 98,
+  "nonemptyTerrainAndMarkTiles": 742,
+  "cornerPatterns": 16,
+  "compatibleFullPixelEdges": 128,
+  "sourceSheets": 5,
+  "mixedDistrictPairs": 11,
+  "objectFootprints": 74,
+  "matchingObjectLayers": 98,
+  "maps": {
+    "sample": {
+      "paintedGroundCells": 16384,
+      "distinctPaintedTiles": 282
+    },
+    "city": {
+      "paintedGroundCells": 65536,
+      "distinctPaintedTiles": 446
+    }
+  }
+}

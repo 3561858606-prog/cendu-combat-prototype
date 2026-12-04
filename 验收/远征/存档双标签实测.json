@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.108",
+  "secondTabWrite": [
+    false,
+    "另一游戏窗口正在使用此存档，请回到原窗口"
+  ],
+  "firstTabRewardRepeatSettlement": [
+    true,
+    false,
+    true
+  ],
+  "staleTabSettlement": [
+    false,
+    "此窗口的档案已过期，请刷新后继续"
+  ],
+  "reopened": {
+    "materials": 7,
+    "run": null,
+    "outcome": "extract"
+  }
+}

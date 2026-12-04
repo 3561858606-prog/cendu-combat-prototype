@@ -1,0 +1,117 @@
+{
+  "cell": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    54
+  ],
+  "directions": [
+    "front",
+    "back",
+    "left",
+    "right"
+  ],
+  "layers": [
+    "drive",
+    "distant_arm",
+    "body",
+    "coat",
+    "near_arm",
+    "hair",
+    "glasses",
+    "weapon",
+    "scan"
+  ],
+  "clips": {
+    "idle": {
+      "column": 0,
+      "frames": 6,
+      "durations_ms": [
+        260,
+        200,
+        170,
+        260,
+        170,
+        240
+      ],
+      "loop": true
+    },
+    "move": {
+      "column": 6,
+      "frames": 6,
+      "durations_ms": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "loop": true
+    },
+    "attack": {
+      "column": 12,
+      "frames": 6,
+      "durations_ms": [
+        55,
+        50,
+        45,
+        55,
+        75,
+        90
+      ],
+      "loop": false
+    },
+    "cast": {
+      "column": 18,
+      "frames": 6,
+      "durations_ms": [
+        60,
+        75,
+        70,
+        65,
+        70,
+        75
+      ],
+      "loop": false
+    },
+    "hit": {
+      "column": 24,
+      "frames": 3,
+      "durations_ms": [
+        55,
+        65,
+        65
+      ],
+      "loop": false
+    },
+    "death": {
+      "column": 27,
+      "frames": 6,
+      "durations_ms": [
+        85,
+        90,
+        110,
+        130,
+        170,
+        250
+      ],
+      "loop": false
+    },
+    "revive": {
+      "column": 33,
+      "frames": 6,
+      "durations_ms": [
+        75,
+        80,
+        85,
+        95,
+        110,
+        125
+      ],
+      "loop": false
+    }
+  }
+}

@@ -2,11 +2,23 @@ import {initialize,setBonuses} from '../combat/core.js';
 import {skills} from '../combat/catalog.js';
 import {distance,direction,unit} from '../enemies/geometry.js';
 
+import {roster,changeTactics,partySnapshot,restoreParty} from './roster.js';
+import {absorbField} from './novi.js';
+
 const defaults={aggression:1,protection:1,chase:1,survival:1,independence:1,formation:1,sense:150,leash:230,returnRange:45,guardRange:60,lowHp:.3,allyCritical:.38,think:.2,targetStick:1,formationOffset:28};
 const forward={front:[0,1],back:[0,-1],left:[-1,0],right:[1,0]};
 const follow=()=>({kind:'follow'});
 export class Party{
-  constructor(core,sim,leader){Object.assign(this,{core,sim,leader,members:[],selected:null,aiming:null,formation:'vanguard',nextSlot:0});}
+  constructor(core,sim,leader){Object.assign(this,{core,sim,leader,members:[],selected:null,aiming:null,formation:'vanguard',nextSlot:0,tactics:[]});leader.fieldAbsorb=damage=>absorbField(this,leader,damage);}
+  setRoster(ids){
+    if(!Array.isArray(ids)||ids.some(id=>!Object.hasOwn(roster,id))||new Set(ids).size!==ids.length)return false;
+    for(const member of [...this.members])if(!ids.includes(member.id))this.remove(member);
+    for(const id of ids)if(!this.members.some(a=>a.id===id)&&!this.add(roster[id]))return false;
+    this.members.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));this.setTactics(this.tactics);return true;
+  }
+  setTactics(ids){changeTactics(this,ids);}
+  snapshot(){return partySnapshot(this);}
+  restore(data,resolveActor){return restoreParty(this,data,resolveActor);}
   spawnPoint(anchor,radius=6){
     for(const gap of [21,33,48,67,86])for(let i=0;i<16;i++){
       const ang=(i+this.members.length*3)*Math.PI/8,p={x:anchor.x+Math.cos(ang)*gap,y:anchor.y+Math.sin(ang)*gap};
@@ -22,6 +34,7 @@ export class Party{
       decideIn:0,stickyUntil:0,auto:Object.fromEntries(Object.keys(def.bindings).map(k=>[k,true])),
       route:[],routeUntil:0,navIndex:++this.nextSlot,nav:{padding:def.padding??0,speed:def.base.speed},
       charges:0,chargeTime:0,swing:0,hurtAt:-10,revivedAt:-10});
+    a.fieldAbsorb=damage=>absorbField(this,a,damage);
     a.hurt=(damage,source)=>this.core.strike(source,a,{damage});
     this.core.add(a);a.unregister=this.sim.register(a);this.members.push(a);this.selected??=a;this.bonuses(a,true);
     this.notify('join',{actor:a});
@@ -48,7 +61,7 @@ export class Party{
   ready(a,key){
     const id=a?.bindings[key],spec=a?.template.skills?.[id]||skills[id];
     const funded=spec&&Object.entries(spec.cost||{}).every(([k,v])=>a.grants[k]&&a.pools[k]>=v);
-    return !!(funded&&a.hp>0&&this.leader.hp>0&&!a.effects.stun&&!a.effects.airborne&&a.stagger<=0&&!a.dash&&!a.action&&!(a.cooldowns[id]>0));
+    return !!(funded&&a.template.canPrepare?.(a,key)!==false&&a.hp>0&&this.leader.hp>0&&!a.effects.stun&&!a.effects.airborne&&a.stagger<=0&&!a.dash&&!a.action&&!(a.cooldowns[id]>0));
   }
   cast(a,key,req){
     if(!this.ready(a,key))return false;

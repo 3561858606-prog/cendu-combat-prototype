@@ -952,6 +952,120 @@
       "loop": false,
       "source": "effekseer-official",
       "recipe": "source/effekseer/LiaHalo.efkefc"
+    },
+    "quantumAssembly": {
+      "name": "量子组装扫描",
+      "category": "魔法阵",
+      "sheet": "sheets/quantumAssembly.png",
+      "cell": [
+        76,
+        46
+      ],
+      "columns": 8,
+      "anchor": [
+        38,
+        18
+      ],
+      "durations_ms": [
+        67,
+        66,
+        67,
+        67,
+        66,
+        67,
+        67,
+        66,
+        67,
+        67,
+        66,
+        67
+      ],
+      "loop": false,
+      "source": "effekseer-official",
+      "recipe": "source/effekseer/LiaHalo.efkefc",
+      "derived_from": "effHalo",
+      "palette": [
+        "#15263a",
+        "#29506a",
+        "#318c9d",
+        "#67cec9",
+        "#c4fff0"
+      ]
+    },
+    "quantumBreak": {
+      "name": "量子解体电弧",
+      "category": "命中",
+      "sheet": "sheets/quantumBreak.png",
+      "cell": [
+        63,
+        32
+      ],
+      "columns": 5,
+      "anchor": [
+        31,
+        16
+      ],
+      "durations_ms": [
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "loop": false,
+      "source": "warped",
+      "recipe": "Warped shooting fx files/Pixelart/spark/spark.aseprite",
+      "derived_from": "electricHit",
+      "palette": [
+        "#1f344d",
+        "#276274",
+        "#5cb5bb",
+        "#e6bb63",
+        "#ffead2"
+      ]
+    },
+    "quantumWard": {
+      "name": "量子屏障折射",
+      "category": "护盾",
+      "sheet": "sheets/quantumWard.png",
+      "cell": [
+        72,
+        88
+      ],
+      "columns": 8,
+      "anchor": [
+        36,
+        84
+      ],
+      "durations_ms": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "loop": true,
+      "source": "pvfx-foundry",
+      "recipe": "effects/holy/shield-bubble/strict/grid/manifest.json",
+      "derived_from": "shield",
+      "palette": [
+        "#24384f",
+        "#2e5b78",
+        "#44899c",
+        "#68bfbf",
+        "#d4ffeb"
+      ]
     }
   }
 }

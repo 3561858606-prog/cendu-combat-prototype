@@ -1,0 +1,105 @@
+{
+  "directions": 4,
+  "clips": 15,
+  "cels": 316,
+  "idlePixelIdentical": 24,
+  "layers": 5,
+  "oraMergedExact": true,
+  "distinctPerView": {
+    "idle": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "move": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "slash_a": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "slash_b": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "empowered_a": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "empowered_b": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "charge": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "blink": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "rise": [
+      7,
+      7,
+      7,
+      7
+    ],
+    "beam_charge": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "beam": [
+      6,
+      3,
+      6,
+      6
+    ],
+    "beam_end": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "death": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "revive": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "fx": 31,
+  "categories": 12,
+  "fxFrames": 451,
+  "rawEffekseerDistinctFrames": 12,
+  "originalArchivesVerified": true
+}

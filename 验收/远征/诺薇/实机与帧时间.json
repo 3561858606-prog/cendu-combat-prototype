@@ -1,0 +1,88 @@
+{
+  "browser": "158.0.8127.108",
+  "mode": "headed",
+  "cpu": "Apple M5 Max",
+  "memoryGiB": 36,
+  "viewport": [
+    1440,
+    900
+  ],
+  "errors": [],
+  "roster": [
+    "lia",
+    "novi"
+  ],
+  "manual": {
+    "devices": [
+      {
+        "id": "novi:0",
+        "kind": "turret",
+        "hp": 64,
+        "life": 39.050000000000054
+      },
+      {
+        "id": "novi:1",
+        "kind": "field",
+        "hp": 64,
+        "life": 39.53333333333336
+      }
+    ],
+    "overclock": 5,
+    "energy": 7.136666666666649,
+    "deployed": 5,
+    "primaryActive": false,
+    "cooldowns": {
+      "quantumDeploy": 3.0500000000000034,
+      "quantumScreen": 5.533333333333335,
+      "quantumOverclock": 19
+    },
+    "auto": {
+      "primary": false,
+      "deploy": false,
+      "screen": false,
+      "recall": false,
+      "overclock": false
+    }
+  },
+  "recall": [
+    {
+      "id": "novi:0",
+      "kind": null,
+      "hp": 64,
+      "life": 38.733333333333405
+    },
+    {
+      "id": "novi:1",
+      "kind": "field",
+      "hp": 64,
+      "life": 39.21666666666671
+    }
+  ],
+  "pressure": {
+    "spawned": 22,
+    "samples": 1200,
+    "seconds": 10.000399999999978,
+    "renderFPS": 119.99520019199258,
+    "medianMs": 8.300000000000182,
+    "p95Ms": 9.099999999998545,
+    "p99Ms": 9.299999999999272,
+    "worstMs": 9.399999999999636,
+    "over25ms": 0,
+    "peakDevices": 2,
+    "activeEnemies": [
+      16,
+      16
+    ],
+    "effects": [
+      72,
+      75
+    ],
+    "simulationSteps": 603,
+    "note": "真实训练地图，英雄/同伴无敌、敌人测试生命3500；AI、寻路、伤害、弹体、图集渲染与固定步长照常；测试器维持至少72个公共特效。"
+  },
+  "studio": {
+    "novi": 7,
+    "lia": 15,
+    "hardwareToggle": true
+  }
+}

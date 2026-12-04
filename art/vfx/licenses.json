@@ -11,7 +11,7 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "credit_required": false,
       "scope": "官网 CC-0 Sample Effects 项下的官方 13 件集，允许改作与游戏使用。",
-      "use": "编辑环形效果，原生录制后统一着色，与莉娅光束蓄力配合。",
+      "use": "编辑环形效果，原生录制后统一着色，与莉娅光束蓄力配合。 诺薇组装扫描沿用同一录制图集，烘焙为青绿调色。",
       "evidence": "官网 Sample Effects 和 Effekseer Official Effects 小节。",
       "files": [
         {
@@ -33,7 +33,7 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "credit_required": false,
       "scope": "采用 effects 下的 sprite-sheet.png、manifest.json 及许可列出的随附说明。原包逐文件声明有范围；本库分发包仅含许可列出的文件，保留第三方告知。",
-      "use": "选取 18 组 strict 网格动画并转换尺寸、轴点、帧时长。",
+      "use": "选取 18 组 strict 网格动画并转换尺寸、轴点、帧时长。 诺薇屏障折射由公共 shield 图集烘焙配色。",
       "evidence": "licenses/pvfx.txt 与 licenses/pvfx-third-party.txt",
       "files": [
         {
@@ -95,7 +95,7 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "credit_required": false,
       "scope": "发布页 CC0，包内明确允许个人及商业使用、修改与再分发。",
-      "use": "五帧电火花、原始 Aseprite 工程及图像留档。",
+      "use": "五帧电火花、原始 Aseprite 工程及图像留档。 诺薇设备解体以该组电弧重新着色。",
       "evidence": "licenses/warped.txt",
       "files": [
         {
@@ -161,10 +161,13 @@
       "name": "莉娅圣剑特效与程序化音色",
       "author": "本项目",
       "license": "项目原创",
-      "scope": "本项目制作的弧斩、强化弧斩、定向光束、垂直光柱、残影及合成音色。",
+      "scope": "本项目制作的弧斩、强化弧斩、定向光束、垂直光柱、残影及合成音色。 诺薇人物、裸足悬浮平台、眼镜、模块浮游武装、炮塔、屏障投影器和技能图标由本项目逐像素绘制，用户三张示意图仅供造型参考。",
       "editable": [
         "tools/squad/effects.py",
-        "game/combat/view.js"
+        "game/combat/view.js",
+        "art/squad/novi/source/novi.ora",
+        "tools/squad/novi_art.py",
+        "tools/squad/novi_effects.py"
       ],
       "credit_required": false
     }

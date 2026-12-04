@@ -12,9 +12,12 @@ export const behaviors = {
     if(stop!==Infinity){
       if(victim)combat.strike(actor,victim,hit);
       effect.origin={x:actor.x+(muzzle.x-actor.x)*stop,y:actor.y+(muzzle.y-actor.y)*stop};
-      effect.u=u;combat.emit('impact',effect.origin);return;
+      effect.u=u;combat.emit('impact',effect.origin);
+      if(victim&&hit.pierces>0)combat.bullets.push({...effect.origin,u,left:hit.range,owner:actor,spec:hit,
+        struck:[victim.id??victim.ballisticId],pierces:hit.pierces-1,bounces:hit.bounces||0});
+      return;
     }
-    combat.bullets.push({x:muzzle.x,y:muzzle.y,u,left:hit.range,owner:actor,spec:hit});
+    combat.bullets.push({x:muzzle.x,y:muzzle.y,u,left:hit.range,owner:actor,spec:hit,pierces:hit.pierces||0,bounces:hit.bounces||0});
     effect.origin={x:muzzle.x,y:muzzle.y};effect.u=u;
   },
   area({combat,actor,action,hit,effect}) { combat.area(actor,effect.origin,action.u,hit); },

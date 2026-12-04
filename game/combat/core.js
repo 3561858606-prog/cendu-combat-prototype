@@ -12,7 +12,7 @@ export class FixedClock {
 export function initialize(actor,base,loadout={}){
   actor.base={...base};actor.bonuses={};actor.hp=base.hp;actor.radius=base.radius;
   Object.assign(actor,{gear:{},pools:{},cooldowns:{},effects:{},shield:0,shieldTime:0,shieldSkill:null,stagger:0,deadTime:0,
-    action:null,dash:null,invulnerable:false,dodging:false,armor:base.armor||0,passiveTime:0,marked:null,aim:{x:1,y:0}});
+    gearCharge:{},runTraits:{},gearTraits:{},modifyRunSkill:null,action:null,dash:null,invulnerable:false,dodging:false,armor:base.armor||0,passiveTime:0,marked:null,aim:{x:1,y:0}});
   configure(actor,loadout);
   return actor;
 }
@@ -35,6 +35,12 @@ export function configure(a,next){
     }
   }
   for(const id of seen)for(const [key,v] of Object.entries(items[id].regen||{}))if(grants[key])grants[key].regen+=v;
+  const traits=Object.fromEntries([...seen].filter(id=>items[id].trait).map(id=>[items[id].trait,true]));
+  if(grants.ammo&&(traits.pierce||a.runTraits?.pierce)){
+    grants.ammo.max=Math.max(1,grants.ammo.max-2);grants.ammo.start=Math.min(grants.ammo.start,grants.ammo.max);
+  }
+  a.gearTraits=traits;
+  for(const key of Object.keys(a.gearCharge||{}))if(!hasTrait(a,key))delete a.gearCharge[key];
   for(const [key,g] of Object.entries(grants))a.pools[key]=Math.min(g.max,a.pools[key]??g.start);
   if(a.action&&!Object.values(bindings).includes(a.action.id))a.action=null;
   if(a.dash&&next.mobility!==a.gear.mobility)a.dash=null;
@@ -73,6 +79,26 @@ function direction(a,p){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||distance(a,p)<.001)return {...(a.aim||{x:1,y:0})};
   return unit(a,p);
 }
+const hasTrait=(a,key)=>!!(a.gearTraits?.[key]||a.runTraits?.[key]);
+const chargeDamage={interruptShot:12,shieldCounter:10,dashShot:9};
+function grantFeedback(actor){
+  if(actor.hp<=0||actor.passiveTime>0)return;
+  for(const id of Object.values(actor.gear)){
+    const bonus=items[id]?.onHit,g=bonus&&actor.grants[bonus.resource];
+    if(g){actor.pools[bonus.resource]=Math.min(g.max,actor.pools[bonus.resource]+bonus.gain);actor.passiveTime=bonus.interval;}
+  }
+}
+// Use the expanded wall face that the projectile actually hit, including angled shots on thin walls.
+function reflected(world,point,r,u){
+  const fuzz=.002,norm={x:false,y:false};
+  for(const q of world.solids.query(point.x-r-fuzz,point.y-r-fuzz,2*(r+fuzz),2*(r+fuzz))){
+    const left=q.x-r,right=q.x+q.w+r,top=q.y-r,bottom=q.y+q.h+r;
+    if(point.x<left-fuzz||point.x>right+fuzz||point.y<top-fuzz||point.y>bottom+fuzz)continue;
+    if((u.x>0&&Math.abs(point.x-left)<fuzz)||(u.x<0&&Math.abs(point.x-right)<fuzz))norm.x=true;
+    if((u.y>0&&Math.abs(point.y-top)<fuzz)||(u.y<0&&Math.abs(point.y-bottom)<fuzz))norm.y=true;
+  }
+  return norm.x||norm.y?{x:norm.x?-u.x:u.x,y:norm.y?-u.y:u.y}:null;
+}
 const cooldown=(a,id)=>a.cooldowns[id]||0;
 export class Combat {
   constructor(world,events=()=>{},implementations=behaviors){
@@ -84,7 +110,10 @@ export class Combat {
     if(!this.actors.has(a)||a.hp<=0||!items[a.gear.optic]?.commands?.includes(id)||!this.opponents(a).includes(target))return false;
     a.marked=target;this.emit("command",{actor:a,id,target});return true;
   }
-  add(a){this.actors.add(a);return a;}
+  add(a){
+    if(a.id==null&&a.ballisticId==null)a.ballisticId='unregistered-'+(this.nextBallisticId=(this.nextBallisticId||0)+1);
+    this.actors.add(a);return a;
+  }
   opponents(a){return [...this.actors].filter(b=>b!==a&&b.faction!==a.faction&&b.hp>0);}
   clear(a,b){return wallHit(this.world,a,b)===Infinity;}
   move(a,dx,dy){this.world.move(a,dx,dy);}
@@ -93,10 +122,13 @@ export class Combat {
     if(target.hp<=0||target.invulnerable||target.dash?.invulnerable||((target.dash||target.dodging)&&!spec.ignoreDodge))return out;
     out.hit=true;
     const damage=Math.max(0,(spec.damage??0)-(target.stats?.defense||0));
-    out.absorbed=Math.min(target.shield,damage);target.shield-=out.absorbed;
+    const fieldAbsorbed=Math.min(damage,Math.max(0,target.fieldAbsorb?.(damage,source)||0));
+    const personalAbsorbed=Math.min(target.shield,damage-fieldAbsorbed);
+    target.shield-=personalAbsorbed;out.absorbed=fieldAbsorbed+personalAbsorbed;
     out.loss=Math.min(target.hp,damage-out.absorbed);target.hp-=out.loss;
     const armor=armorLevel(target);
-    out.interrupt=spec.interrupt!==false&&(spec.breakPower||0)>=armor;
+    out.interrupt=spec.interrupt!==false&&!(fieldAbsorbed>0&&fieldAbsorbed>=damage-1e-8)&&(spec.breakPower||0)>=armor;
+    const effectiveInterrupt=out.interrupt&&!!((target.action&&!target.action.released)||target.state==='windup');
     if(out.interrupt){target.action=null;target.stagger=rules.hitTime;}
     if(spec.knock&&out.interrupt&&source&&!target.effects.airborne){
       const u=direction(source,target);this.move(target,u.x*spec.knock,u.y*spec.knock);
@@ -106,17 +138,24 @@ export class Combat {
       target.effects[key]={remaining:Math.max(target.effects[key]?.remaining||0,duration),pulse:target.effects[key]?.pulse??statuses[key].period,source};
     }
     if(!target.hp){out.killed=true;target.action=null;target.dash=null;target.effects={};}
-    if(source?.hp>0&&spec.trigger!==false&&source.passiveTime<=0){
-      for(const id of Object.values(source.gear)) {
-        const bonus=items[id]?.onHit,g=bonus&&source.grants[bonus.resource];
-        if(g){source.pools[bonus.resource]=Math.min(g.max,source.pools[bonus.resource]+bonus.gain);source.passiveTime=bonus.interval;}
+    const triggered=spec.trigger!==false;
+    if(triggered&&out.absorbed>0&&target.hp>0&&hasTrait(target,'shieldCounter'))target.gearCharge.shieldCounter=true;
+    if(triggered&&source?.hp>0){
+      grantFeedback(source);
+      if(source.template){
+        for(const ally of this.actors){
+          if(ally===source||ally.hp<=0||ally.faction!==source.faction)continue;
+          if(effectiveInterrupt&&hasTrait(ally,'interruptShot'))ally.gearCharge.interruptShot=true;
+          if(ally.marked===target&&(out.loss>0||out.absorbed>0))grantFeedback(ally);
+        }
       }
     }
-    this.emit('hit',{source,target,...out});return out;
+    this.emit('hit',{source,target,...out,effectiveInterrupt,triggered,fieldAbsorbed,personalAbsorbed});
+    return {...out,effectiveInterrupt};
   }
   use(actor,binding,request={}){return this.cast(actor,actor.bindings[binding],request);}
   cast(a,id,request={}){
-    const spec=a.template?.skills?.[id]||skills[id],behavior=this.behavior(a,spec);
+    const base=a.template?.skills?.[id]||skills[id],spec=base&&(a.modifyRunSkill?.(id,base)??base),behavior=this.behavior(a,spec);
     if(!spec||!behavior||!Object.values(a.bindings).includes(id)||!this.actors.has(a)||a.hp<=0||a.stagger>0||a.effects.stun||a.effects.airborne||a.dash||cooldown(a,id)>0)return false;
     if(a.action&&spec.kind!=='dash')return false;
     const point=request.point||request.target||a,target=request.target;
@@ -148,11 +187,27 @@ export class Combat {
     }
     if(center!==a&&(distance(a,center)>s.castRange||!this.clear(a,center)))return fail();
     if(s.commitOnRelease&&Object.entries(s.cost||{}).some(([key,v])=>!a.grants[key]||a.pools[key]<v))return fail();
+    if(s.kind==='projectile'){
+      if(hasTrait(a,'pierce'))hit.pierces=Math.max(2,hit.pierces||0);
+      if(hasTrait(a,'ricochet'))hit.bounces=Math.max(1,hit.bounces||0);
+    }
+    if(k.id===a.bindings.primary){
+      const charges=Object.keys(a.gearCharge||{}).filter(key=>hasTrait(a,key)&&chargeDamage[key]);
+      if(charges.length){
+        hit.damage+=Math.max(...charges.map(key=>chargeDamage[key]));
+        for(const key of charges)delete a.gearCharge[key];
+      }
+    }
     const effect={actor:a,id:k.id,origin:{x:center.x,y:center.y},u:k.u,point:k.point,spec:s};
     if(this.behavior(a,s)({combat:this,actor:a,action:k,hit,effect})===false)return fail();
     if(s.commitOnRelease){
       for(const [key,v] of Object.entries(s.cost||{}))a.pools[key]-=v;
       a.cooldowns[k.id]=Math.max(0,(s.cooldown||0)-(s.cadenceFromStart?k.age:0));
+    }
+    if(s.kind==='dash'&&hasTrait(a,'dashShot'))a.gearCharge.dashShot=true;
+    if(k.id==='emp'&&hasTrait(a,'empEcho')){
+      const spec={shape:'circle',range:hit.range+24,damage:9,trigger:false,interrupt:false};
+      this.zones.push({...effect.origin,owner:a,u:k.u,spec,kind:'echo',left:.36,wait:.36});
     }
     this.emit('release',effect);
   }
@@ -183,18 +238,50 @@ export class Combat {
         if(a.action===k&&k.released)this.behavior(a,k.spec).tick?.(this,a,k);
         if(a.action===k&&k.age+1e-8>=(k.spec.windup||0)+(k.spec.recovery||0))a.action=null;}
     }
-    for(const b of this.bullets){
-      const len=Math.min(b.left,b.spec.speed*dt),end={x:b.x+b.u.x*len,y:b.y+b.u.y*len};
+    for(const b of this.bullets)this.advanceBullet(b,dt);
+    this.bullets=this.bullets.filter(b=>b.left>0);
+    for(const z of this.zones){
+      if((z.wait-=dt)<=1e-8){
+        if(z.kind==='echo'){
+          if(z.owner.hp>0){
+            this.area(z.owner,z,z.u,z.spec);
+            this.emit('echo',{origin:{x:z.x,y:z.y},u:z.u,spec:z.spec});
+          }
+          z.left=0;continue;
+        }
+        this.area(z.owner,z,z.u,z.spec);z.wait+=z.spec.period;
+      }
+      z.left-=dt;
+    }
+    this.zones=this.zones.filter(z=>z.left>0);
+  }
+  advanceBullet(b,dt){
+    let remaining=Math.min(b.left,b.spec.speed*dt);
+    while(remaining>1e-8&&b.left>0){
+      const end={x:b.x+b.u.x*remaining,y:b.y+b.u.y*remaining};
       let fraction=wallHit(this.world,b,end,b.spec.radius),victim;
       for(const t of this.opponents(b.owner)){
-        const impact=circleHit(b,end,t,b.spec.radius+t.radius);
-        if(impact<fraction){fraction=impact;victim=t;}
+        if(b.struck?.includes(t.id??t.ballisticId))continue;
+        const at=circleHit(b,end,t,b.spec.radius+t.radius);
+        if(at<fraction){fraction=at;victim=t;}
       }
-      b.x+=b.u.x*len*Math.min(1,fraction);b.y+=b.u.y*len*Math.min(1,fraction);b.left-=len;
-      if(fraction!==Infinity){b.left=0;if(victim)this.strike(b.owner,victim,b.spec);this.emit('impact',{x:b.x,y:b.y});}
+      const travel=remaining*Math.min(1,fraction);
+      b.x+=b.u.x*travel;b.y+=b.u.y*travel;b.left-=travel;remaining-=travel;
+      if(fraction===Infinity)return;
+      this.emit('impact',{x:b.x,y:b.y});
+      if(victim){
+        this.strike(b.owner,victim,b.spec);
+        if(b.pierces>0){(b.struck??=[]).push(victim.id??victim.ballisticId);b.pierces--;continue;}
+      }else if(b.bounces>0){
+        const u=reflected(this.world,b,b.spec.radius,b.u);
+        if(u){
+          b.u=u;b.bounces--;
+          const nudge=Math.min(.005,b.left);
+          b.x+=u.x*nudge;b.y+=u.y*nudge;b.left-=nudge;remaining=Math.max(0,remaining-nudge);
+          continue;
+        }
+      }
+      b.left=0;
     }
-    this.bullets=this.bullets.filter(b=>b.left>0);
-    for(const z of this.zones){if((z.wait-=dt)<=0){this.area(z.owner,z,z.u,z.spec);z.wait+=z.spec.period;}z.left-=dt;}
-    this.zones=this.zones.filter(z=>z.left>0);
   }
 }

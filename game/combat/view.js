@@ -5,9 +5,9 @@ import {pose} from './poses.js';
 
 export async function loadHeroArt(){
   const base='./art/combat/',cache=new Map();
-  const [atlas,body,gear,visor,equipment]=await Promise.all([fetch(base+'atlas.json').then(r=>r.json()),
-    ...['body','gear','visor','equipment'].map(id=>imageAsset(base+id+'.png',cache))]);
-  return {atlas,body,gear,visor,equipment};
+  const [atlas,body,gear,visor,equipment,rifle]=await Promise.all([fetch(base+'atlas.json').then(r=>r.json()),
+    ...['body','gear','visor','equipment'].map(id=>imageAsset(base+id+'.png',cache)),imageAsset(base+'items/reflector.png',cache)]);
+  return {atlas,body,gear,visor,equipment,rifle};
 }
 const tau=Math.PI*2,teal='#70f6de',amber='#ffc278',rose='#ff837b';
 function ring(c,x,y,r,color){
@@ -52,7 +52,8 @@ export class BattleView{
     if(kind==='hit'){
       if(e.loss||e.absorbed)fx('number',{x:e.target.x,y:e.target.y-(e.target.type==='heavy'?50:37),label:e.loss?'−'+e.loss:'◇ '+e.absorbed,color:e.target===this.s.p?rose:e.absorbed&&!e.loss?teal:amber},.59);
       if(e.target===this.s.p){this.shake=.12;this.lastHit=this.s.core.time;this.sound('hit');}
-    }else if(kind==='impact')fx('impact',e,.12);
+    }else if(kind==='echo')fx('emp',e,.26);
+    else if(kind==='impact')fx('impact',e,.12);
     else if(kind==='release'&&!e.actor.template){fx(e.spec.fx,e,.19);this.sound(e.spec.fx);}
   }
   tick(dt){
@@ -78,7 +79,7 @@ export class BattleView{
       else if(p.action?.spec.fx==='reload')swing=-.85;
       c.save();c.translate(Math.round(base.hand.x),Math.round(base.hand.y));c.rotate(angle+swing);
       if(aim.x<0)c.scale(1,-1);
-      c.drawImage(hero.equipment,0,16*row,32,16,-pivot[0],-pivot[1],32,16);c.restore();
+      c.drawImage(weapon.wield.image==='rifle'?hero.rifle:hero.equipment,0,16*row,32,16,-pivot[0],-pivot[1],32,16);c.restore();
     };
     c.save();c.fillStyle='#10192588';c.beginPath();c.ellipse(x+1,y+1,p.hp?11:17,3,0,0,tau);c.fill();
     const behind=p.facing==='back'||(p.facing==='left'&&aim.y<-.45);

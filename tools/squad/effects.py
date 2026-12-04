@@ -4,6 +4,10 @@ from io import BytesIO
 from zipfile import ZipFile
 from PIL import Image,ImageDraw
 import math,json
+if __package__:
+    from .novi_effects import bake as bake_quantum
+else:
+    from novi_effects import bake as bake_quantum
 ROOT=Path(__file__).resolve().parents[2]/'art/vfx';OUT=ROOT/'sheets'
 CURATED=[
  ('sweep','斩击','大剑横扫','melee/greatsword-sweep'),('upper','斩击','升龙光轨','melee/uppercut'),
@@ -97,6 +101,6 @@ def main():
         frames=[im.crop((x,y,x+100,y+100)).resize((50,50),Image.Resampling.NEAREST) for y in range(0,im.height,100) for x in range(0,im.width,100)]
         frames=[f for f in frames if f.getbbox()]
         save(catalog,'magicHit','命中','碎光命中',frames,(25,25),[50]*len(frames),'codemanu','5_magickahit_spritesheet.png')
-    authored(catalog);additional(catalog)
+    authored(catalog);additional(catalog);bake_quantum(catalog,ROOT)
     (ROOT/'catalog.json').write_text(json.dumps({'version':1,'origin':'top-left','sampling':'nearest','effects':catalog},ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':main()

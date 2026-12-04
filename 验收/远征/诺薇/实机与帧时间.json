@@ -18,7 +18,7 @@
         "id": "novi:0",
         "kind": "turret",
         "hp": 64,
-        "life": 39.050000000000054
+        "life": 39.03333333333339
       },
       {
         "id": "novi:1",
@@ -28,11 +28,11 @@
       }
     ],
     "overclock": 5,
-    "energy": 7.136666666666649,
+    "energy": 7.136666666666642,
     "deployed": 5,
     "primaryActive": false,
     "cooldowns": {
-      "quantumDeploy": 3.0500000000000034,
+      "quantumDeploy": 3.0333333333333368,
       "quantumScreen": 5.533333333333335,
       "quantumOverclock": 19
     },
@@ -49,7 +49,7 @@
       "id": "novi:0",
       "kind": null,
       "hp": 64,
-      "life": 38.733333333333405
+      "life": 38.71666666666674
     },
     {
       "id": "novi:1",
@@ -61,12 +61,13 @@
   "pressure": {
     "spawned": 22,
     "samples": 1200,
-    "seconds": 10.000399999999978,
-    "renderFPS": 119.99520019199258,
+    "checkpoints": [],
+    "seconds": 10.000099999999984,
+    "renderFPS": 119.99880001200007,
     "medianMs": 8.300000000000182,
-    "p95Ms": 9.099999999998545,
-    "p99Ms": 9.299999999999272,
-    "worstMs": 9.399999999999636,
+    "p95Ms": 9,
+    "p99Ms": 9.200000000000728,
+    "worstMs": 9.400000000000091,
     "over25ms": 0,
     "peakDevices": 2,
     "activeEnemies": [
@@ -77,8 +78,8 @@
       72,
       75
     ],
-    "simulationSteps": 603,
-    "note": "真实训练地图，英雄/同伴无敌、敌人测试生命3500；AI、寻路、伤害、弹体、图集渲染与固定步长照常；测试器维持至少72个公共特效。"
+    "simulationSteps": 604,
+    "note": "英雄/同伴无敌、敌人测试生命3500；AI、寻路、伤害、弹体、图集渲染与固定步长照常；测试器维持至少72个公共特效。"
   },
   "studio": {
     "novi": 7,

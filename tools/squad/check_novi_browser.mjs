@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import os from 'node:os';
+import {measurePressure} from './pressure.mjs';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
 const out=fileURLToPath(new URL('../../验收/远征/诺薇/',import.meta.url));
 await mkdir(out,{recursive:true});
@@ -58,37 +59,7 @@ try{
   report.recall=await page.evaluate(()=>cityGame.battle.party.selected.quantum.slots.map(d=>({id:d.id,kind:d.kind,hp:d.hp,life:d.life})));
   await page.click('#trainButton');
   // Stress fixture spawns legal bodies and grants durability so the same load survives the entire sample.
-  report.pressure=await page.evaluate(async()=>{
-    const b=cityGame.battle,p=b.p,s=b.sim; b.party.setRoster(['lia','novi']);b.squadPanel.rebuild();
-    p.invulnerable=true;for(const a of b.party.members){a.invulnerable=true;for(const k in a.auto)a.auto[k]=true;}
-    const types=['hound','drone','heavy'];let spawned=0;
-    for(let y=-176;y<=176&&spawned<22;y+=18)for(let x=-172;x<=172&&spawned<22;x+=21){
-      const pos={x:p.x+x,y:p.y+y},r=Math.hypot(x,y),type=types[spawned%3],def=s.catalog.types[type];
-      if(r>42&&r<170&&s.free(pos,def)&&s.visible(p,pos)&&s.hasExit(pos,def.padding)){s.add(type,pos);spawned++;}
-    }
-    for(const e of s.enemies)e.hp=e.stats.hp=3500;
-    const frameTimes=[],fxs=[],actives=[],ids=['quantumAssembly','quantumBreak','quantumWard','spark','arc','wave','rift','effHalo'];
-    let last,count=0,art=0,start=b.steps,peakDevices=0;const pad=30,samples=1200;
-    return new Promise(resolve=>{function render(stamp){
-      count++;
-      while(b.squadView.fx.length<72){
-        const j=art++,angle=j*2.39996;
-        b.squadView.add(ids[j%ids.length],{x:p.x+Math.cos(angle)*(42+j%77),y:p.y+Math.sin(angle)*(28+j%63)},.67+(j%9)*.04,{sx:.44+(j%5)*.11,alpha:.59});
-      }
-      if(count>pad&&last!==undefined){
-        frameTimes.push(stamp-last);fxs.push(b.squadView.fx.length);
-        actives.push(s.enemies.filter(e=>e.hp&&!e.sleep).length);
-        peakDevices=Math.max(peakDevices,b.party.members[1].quantum.slots.filter(d=>d.kind).length);
-      }
-      last=stamp;
-      if(frameTimes.length<samples){requestAnimationFrame(render);return;}
-      const t=frameTimes.toSorted((a,b)=>a-b),sum=t.reduce((x,y)=>x+y,0);
-      resolve({spawned,samples,seconds:sum/1000,renderFPS:1000*t.length/sum,medianMs:t[Math.trunc(t.length/2)],
-        p95Ms:t[Math.trunc(t.length*.95)],p99Ms:t[Math.trunc(t.length*.99)],worstMs:t.at(-1),over25ms:t.filter(v=>v>25).length,
-        peakDevices,activeEnemies:[Math.min(...actives),Math.max(...actives)],effects:[Math.min(...fxs),Math.max(...fxs)],simulationSteps:b.steps-start,
-        note:'真实训练地图，英雄/同伴无敌、敌人测试生命3500；AI、寻路、伤害、弹体、图集渲染与固定步长照常；测试器维持至少72个公共特效。'});
-    }requestAnimationFrame(render);});
-  });
+  report.pressure=await page.evaluate(measurePressure,{});
   assert.equal(report.pressure.activeEnemies[0],16);assert(report.pressure.effects[0]>=72);assert(report.pressure.simulationSteps>report.pressure.seconds*45);
   await page.screenshot({path:out+'03_高密度小队实机.png'});
   await page.goto(new URL('/effects.html',page.url()).href);await page.waitForFunction(()=>document.body.dataset.ready==='true');

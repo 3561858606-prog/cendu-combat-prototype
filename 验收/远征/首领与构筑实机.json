@@ -1,0 +1,230 @@
+{
+  "browser": "158.0.8127.108",
+  "scene": "原城区、独立首领遭遇。固定装备和站位，原生命/伤害/冷却/敌人AI，自动输入每步1/60秒。",
+  "scenarios": [
+    {
+      "build": "枪械单人",
+      "team": [],
+      "mods": [
+        "speed_loader",
+        "dense_guard"
+      ],
+      "start": {
+        "x": 3600,
+        "y": 848,
+        "boss": {
+          "x": 3715,
+          "y": 848
+        }
+      },
+      "time": 42.37,
+      "heroHP": 100,
+      "bossHP": 0,
+      "bossMax": 1550,
+      "phases": [
+        "rail",
+        "crush",
+        "vent"
+      ],
+      "damage": 1630,
+      "absorbed": 0,
+      "allies": {},
+      "minHP": 100,
+      "orders": 0,
+      "uses": {
+        "bolt": 141,
+        "guard": 5,
+        "reload": 17,
+        "step": 10
+      },
+      "interrupts": 5,
+      "drones": 2,
+      "state": "death"
+    },
+    {
+      "build": "近战突进",
+      "team": [
+        "lia"
+      ],
+      "mods": [
+        "spear_tip",
+        "dash_charge"
+      ],
+      "start": {
+        "x": 3600,
+        "y": 848,
+        "boss": {
+          "x": 3715,
+          "y": 848
+        }
+      },
+      "time": 21.28,
+      "heroHP": 100,
+      "bossHP": 0,
+      "bossMax": 1550,
+      "phases": [
+        "rail",
+        "crush",
+        "vent"
+      ],
+      "damage": 1582,
+      "absorbed": 0,
+      "allies": {
+        "lia": 583
+      },
+      "minHP": 100,
+      "orders": 1,
+      "uses": {
+        "step": 9,
+        "cleave": 36,
+        "holyBeam": 2,
+        "guard": 3,
+        "thrust": 8,
+        "holyRise": 2,
+        "holySlash": 17,
+        "emp": 4
+      },
+      "interrupts": 6,
+      "drones": 2,
+      "state": "death"
+    },
+    {
+      "build": "远程交叉火力",
+      "team": [
+        "novi"
+      ],
+      "mods": [
+        "novi_spread",
+        "speed_loader"
+      ],
+      "start": {
+        "x": 3600,
+        "y": 848,
+        "boss": {
+          "x": 3715,
+          "y": 848
+        }
+      },
+      "time": 37.72,
+      "heroHP": 100,
+      "bossHP": 0,
+      "bossMax": 1550,
+      "phases": [
+        "rail",
+        "crush",
+        "vent"
+      ],
+      "damage": 1614,
+      "absorbed": 0,
+      "allies": {
+        "novi": 231
+      },
+      "minHP": 100,
+      "orders": 2,
+      "uses": {
+        "ricochetBolt": 77,
+        "quantumScreen": 1,
+        "guard": 5,
+        "quantumDeploy": 2,
+        "quantumOverclock": 1,
+        "quantumBolt": 23,
+        "reload": 12,
+        "step": 4,
+        "quantumRecall": 1
+      },
+      "interrupts": 4,
+      "drones": 2,
+      "state": "death"
+    },
+    {
+      "build": "双人部署",
+      "team": [
+        "lia",
+        "novi"
+      ],
+      "mods": [
+        "novi_focus",
+        "lia_lance",
+        "squad_relay"
+      ],
+      "start": {
+        "x": 3600,
+        "y": 848,
+        "boss": {
+          "x": 3715,
+          "y": 848
+        }
+      },
+      "time": 19.42,
+      "heroHP": 100,
+      "bossHP": 0,
+      "bossMax": 1550,
+      "phases": [
+        "rail",
+        "crush",
+        "vent"
+      ],
+      "damage": 1598,
+      "absorbed": 42,
+      "allies": {
+        "lia": 530,
+        "novi": 405
+      },
+      "minHP": 100,
+      "orders": 1,
+      "uses": {
+        "ricochetBolt": 36,
+        "quantumDeploy": 1,
+        "holyBeam": 2,
+        "guard": 2,
+        "quantumScreen": 1,
+        "quantumOverclock": 1,
+        "quantumBolt": 20,
+        "holyRise": 2,
+        "holySlash": 15,
+        "reload": 5
+      },
+      "interrupts": 5,
+      "drones": 2,
+      "state": "death"
+    },
+    {
+      "build": "站桩对照",
+      "team": [],
+      "mods": [
+        "speed_loader",
+        "dense_guard"
+      ],
+      "start": {
+        "x": 3600,
+        "y": 848,
+        "boss": {
+          "x": 3715,
+          "y": 848
+        }
+      },
+      "time": 18.33,
+      "heroHP": 0,
+      "bossHP": 908,
+      "bossMax": 1550,
+      "phases": [
+        "rail",
+        "crush",
+        "vent"
+      ],
+      "damage": 722,
+      "absorbed": 0,
+      "allies": {},
+      "minHP": 0,
+      "orders": 0,
+      "uses": {
+        "bolt": 61,
+        "reload": 7
+      },
+      "interrupts": 2,
+      "drones": 2,
+      "state": "attack"
+    }
+  ],
+  "errors": []
+}

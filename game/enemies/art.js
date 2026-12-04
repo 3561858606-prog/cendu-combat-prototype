@@ -1,6 +1,7 @@
 import {imageAsset} from "../world.js";
 import {animation} from "./simulation.js";
 import {gunPose,shotHeight} from "./turret.js";
+import {specialTell,hazardArt,variantArt} from './security-art.js';
 import {inside} from "./geometry.js";
 const root=new URL("../../art/enemies/",import.meta.url);
 async function data(url) {
@@ -51,24 +52,26 @@ function telegraph(ctx,e) {
 }
 export function battlefieldArt(sim,art) {
   return {collect(ctx,sortable,view) {
+    for(const h of sim.hazards)if(inside(view,h,h.radius))hazardArt(ctx,h);
     for(const e of sim.enemies) {
       if(!inside(view,e,90)) continue;
-      telegraph(ctx,e);
+      if(!e.variant||!specialTell(ctx,e,sim))telegraph(ctx,e);
       ctx.fillStyle="#101a2b66";ctx.beginPath();ctx.ellipse(Math.round(e.x)+2,Math.round(e.y)+1,e.radius*1.35,Math.max(3,e.radius*.43),0,0,2*Math.PI);ctx.fill();
       sortable.push({sortY:e.y,id:e.id+.1,draw(c){
         const lift=e.effects?.airborne;
         c.save();if(lift)c.translate(0,-Math.round(18*Math.sin(Math.PI*Math.min(1,lift.remaining/.8))));
         const {clip,progress,facing}=animation(e);
         const dir=facing||e.facing, model=art.atlas.actors[e.type];
-        if(model.turret && e.target && !["death","hit"].includes(clip)) {
+        const custom=variantArt(c,art,e,clip,progress,dir,sprite);
+        if(!custom && model.turret && e.target && !["death","hit"].includes(clip)) {
           const gun=gunPose(art.atlas,e,dir,clip,progress,e.target,e.lock?.row??null);
           const {cell,anchor}=model.turret;
           c.drawImage(art.turrets[e.type],gun.recoil*cell,gun.row*cell,cell,cell,
                       Math.round(gun.x-anchor[0]),Math.round(gun.y-anchor[1]),cell,cell);
           sprite(c,art,e.type,dir,clip,progress,e.x,e.y,1,art.bodies[e.type]);
-        } else sprite(c,art,e.type,dir,clip,progress,e.x,e.y);
+        } else if(!custom)sprite(c,art,e.type,dir,clip,progress,e.x,e.y);
         if(e.hp>0 && e.hp<e.def.hp) {
-          const x=Math.round(e.x)-10,y=Math.round(e.y)-(art.atlas.actors[e.type].labelHeight??40);
+          const x=Math.round(e.x)-10,y=Math.round(e.y)-(e.variant==='securityBoss'?75:(art.atlas.actors[e.type].labelHeight??40));
           c.fillStyle="#111d27";c.fillRect(x-1,y-1,22,4);c.fillStyle=e.def.color;c.fillRect(x,y,Math.ceil(20*e.hp/e.def.hp),2);
         }
         c.restore();

@@ -1,3 +1,4 @@
+import {variantDef,VARIANTS,installVariant,updateRepair,tickHazards} from './variants.js';
 import {behaviors} from "./behaviors.js";
 import {EncounterSpawner} from "./spawner.js";
 import {distance,unit,direction,clearWalk,wallHit,circleHit} from "./geometry.js";
@@ -7,7 +8,7 @@ const walking=new Set(["patrol","chase","retreat","return"]);
 export class EnemySystem {
   constructor(world,catalog,atlas,{random=Math.random,onEvent=()=>{}}={}) {
     this.world=world;this.catalog=catalog;this.atlas=atlas;this.random=random;this.onEvent=onEvent;
-    this.targets=new Map();this.enemies=[];this.shots=[];this.effects=[];
+    this.targets=new Map();this.enemies=[];this.shots=[];this.hazards=[];this.effects=[];
     this.time=0;this.nextId=1;this.nextWake=0;this.routeBudget=0;
     this.spawner=new EncounterSpawner(this,world,random);
   }
@@ -20,15 +21,18 @@ export class EnemySystem {
     return [...this.targets.values()].filter(t=>t.faction!==e.faction && t.hp>0);
   }
   visible(a,b) {return wallHit(this.world,a,b)===Infinity;}
-  add(type,position,zone=null) {
-    const def=this.catalog.types[type];
+  addVariant(variant,position,zone=null) {
+    return this.add(VARIANTS[variant]?.base,position,zone,variant);
+  }
+  add(type,position,zone=null,variant=null) {
+    const def=variant?variantDef(this.catalog,variant):this.catalog.types[type];
     if(!def || !behaviors[def.behavior]) throw Error("未知敌人或行为 · "+type);
     const id=this.nextId++;
     const e={id,type,def,zone,x:position.x,y:position.y,home:{...position},faction:"machine",radius:def.targetRadius,
       hp:def.hp,brain:behaviors[def.behavior],state:"idle",age:0,facing:"front",turn:0,clipTime:0,
       idleUntil:this.time+.5+this.random()*1.6,scan:0,ready:0,route:[],routeUntil:0,
       target:null,lastSeen:null,lastSeenAt:0,goal:null,lock:null,victims:new Set(),sleep:true};
-    this.enemies.push(e);this.nextWake=0;this.onSpawn?.(e);
+    this.enemies.push(e);this.nextWake=0;this.onSpawn?.(e);if(variant)installVariant(this,e,variant);
     return e;
   }
   set(e,state) {
@@ -62,6 +66,9 @@ export class EnemySystem {
   moveBody(e,dx,dy,pad,radius) {
     const dest={x:e.x+dx,y:e.y+dy};
     if(!this.world.canSweep(e.x,e.y,dest.x,dest.y,pad)) return false;
+    // Materialized pylons obstruct entry. Someone already inside can always move outward.
+    if(this.hazards.some(h=>h.kind==='seal'&&h.warm<=0&&h.left>0
+      &&distance(dest,h)<h.radius+radius&&distance(dest,h)<distance(e,h)))return false;
     for(const other of this.enemies) {
       if(other===e || other.hp<=0) continue;
       const score=this.spacingScore(e,other,dest);
@@ -131,9 +138,10 @@ export class EnemySystem {
     this.effect("spark",e,0,e.def.hitHeight??14);
     if(!e.hp) {
       this.set(e,"death");e.sleep=false;e.lock=null;
-      const detail={id:e.id,type:e.type,table:e.def.loot,x:e.x,y:e.y,source:source?.id};
+      const detail={id:e.id,type:e.type,variant:e.variant||null,table:e.def.loot,x:e.x,y:e.y,source:source?.id};
       this.onEvent("drop",detail);this.world.emit("enemy:drop",detail);
     } else if(interrupt) {
+      if(e.variant==='eliteHound')e.challenge.second=false;
       e.lock=null;e.ready=this.time+.24;this.set(e,"hit");e.age=0;
       if(source && this.targets.has(source.id)) {e.target=source;e.lastSeen={x:source.x,y:source.y};e.lastSeenAt=this.time;}
     }
@@ -155,12 +163,14 @@ export class EnemySystem {
     } else if(e.state==="attack") {
       this.set(e,"recover");
     } else if(e.state==="recover"||e.state==="hit") {
+      if(e.state==="recover" && e.brain.afterRecover?.(this,e))return;
       if(e.state==="recover") e.ready=this.time+e.def.interval;
       e.lock=null;this.set(e,"idle");e.scan=0;
     } else if(e.state==="death") e.finished=true;
   }
   think(e,dt) {
     e.age+=dt;e.clipTime+=dt;e.turn=Math.max(0,e.turn-dt);
+    if(e.variant==='repairDrone'&&e.hp>0&&updateRepair(this,e,dt))return;
     if(phaseStates.has(e.state)) {this.phase(e,dt);return;}
     if(this.time>=e.scan) {this.chooseTarget(e);e.scan=this.time+.14+(e.id%4)*.019;}
     const t=e.target;
@@ -170,6 +180,7 @@ export class EnemySystem {
       if(!goal) {this.set(e,"return");return;}
       const d=distance(e,goal);
       let choice=seen?e.brain.choose(this,e,goal,d):"chase";
+      if(choice==="hold"){this.face(e,goal.x-e.x,goal.y-e.y);this.set(e,'hold');return;}
       if(choice==="windup" && this.time<e.ready) {this.face(e,goal.x-e.x,goal.y-e.y);this.set(e,"hold");return;}
       if(choice==="windup") {
         this.face(e,goal.x-e.x,goal.y-e.y);this.set(e,"windup");
@@ -229,6 +240,7 @@ export class EnemySystem {
     for(const effect of this.effects) effect.age+=dt;
     this.effects=this.effects.filter(f=>f.age*1000<this.atlas.effects[f.name].count*this.atlas.effects[f.name].frameMs);
     this.projectiles(dt);
+    if(this.hazards.length)tickHazards(this,dt);
     for(const e of this.enemies) if((!e.sleep || !e.hp) && !(e.hp>0 && (e.effects?.stun||e.effects?.airborne))) {
       const x=e.x,y=e.y;this.think(e,dt);
       e.moving=Math.abs(e.x-x)+Math.abs(e.y-y)>.01;

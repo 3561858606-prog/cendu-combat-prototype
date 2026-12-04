@@ -1,0 +1,179 @@
+{
+  "browser": "158.0.8127.108",
+  "paths": {
+    "victory": {
+      "seed": 170,
+      "goals": [
+        "cipher",
+        "salvage"
+      ],
+      "events": [
+        "repair",
+        "grid",
+        "trial",
+        "relay"
+      ],
+      "runId": "exp-1",
+      "outcome": "victory",
+      "success": true,
+      "roster": [
+        "lia",
+        "novi"
+      ],
+      "materials": 38,
+      "earnedMaterials": 38,
+      "loot": [
+        {
+          "uid": "exp-1/box-0/0",
+          "def": "reflector",
+          "quality": "common",
+          "rank": 0
+        },
+        {
+          "uid": "exp-1/drop-22/0",
+          "def": "aftershock",
+          "quality": "common",
+          "rank": 0
+        }
+      ],
+      "lost": [],
+      "discardedSupply": 28,
+      "details": {
+        "completed": 2,
+        "elapsed": 97.24999999999577,
+        "kills": 21,
+        "events": 1,
+        "mods": [
+          "guard_counter",
+          "emp_echo",
+          "squad_relay",
+          "lia_fan"
+        ]
+      }
+    },
+    "saved": {
+      "alive": 6,
+      "seed": 173,
+      "run": "exp-1",
+      "foes": [
+        5,
+        6,
+        7
+      ]
+    },
+    "continue": {
+      "seed": 173,
+      "goals": [
+        "cipher",
+        "salvage"
+      ],
+      "events": [
+        "relay",
+        "repair",
+        "trial",
+        "beacon"
+      ],
+      "runId": "exp-1",
+      "outcome": "extract",
+      "success": true,
+      "roster": [
+        "lia",
+        "novi"
+      ],
+      "materials": 10,
+      "earnedMaterials": 10,
+      "loot": [
+        {
+          "uid": "exp-1/box-0/0",
+          "def": "reflector",
+          "quality": "common",
+          "rank": 0
+        }
+      ],
+      "lost": [],
+      "discardedSupply": 11,
+      "details": {
+        "completed": 1,
+        "elapsed": 39.78333333333236,
+        "kills": 9,
+        "events": 0,
+        "mods": [
+          "lia_fan",
+          "squad_relay"
+        ]
+      }
+    },
+    "extract": {
+      "seed": 97,
+      "goals": [
+        "salvage",
+        "uplink"
+      ],
+      "events": [
+        "relay",
+        "trial",
+        "crate",
+        "grid"
+      ],
+      "runId": "exp-1",
+      "outcome": "extract",
+      "success": true,
+      "roster": [
+        "novi"
+      ],
+      "materials": 10,
+      "earnedMaterials": 10,
+      "loot": [
+        {
+          "uid": "exp-1/box-0/0",
+          "def": "reflector",
+          "quality": "common",
+          "rank": 0
+        }
+      ],
+      "lost": [],
+      "discardedSupply": 11,
+      "details": {
+        "completed": 1,
+        "elapsed": 41.699999999998916,
+        "kills": 7,
+        "events": 0,
+        "mods": [
+          "quickstep",
+          "dash_charge"
+        ]
+      }
+    },
+    "death": {
+      "seed": 19,
+      "goals": [
+        "cipher",
+        "salvage"
+      ],
+      "events": [
+        "beacon",
+        "repair",
+        "relay",
+        "crate"
+      ],
+      "runId": "exp-1",
+      "outcome": "death",
+      "success": false,
+      "roster": [],
+      "materials": 0,
+      "earnedMaterials": 0,
+      "loot": [],
+      "lost": [],
+      "discardedSupply": 0,
+      "details": {
+        "completed": 0,
+        "elapsed": 24.06666666666658,
+        "kills": 1,
+        "events": 0,
+        "mods": []
+      }
+    }
+  },
+  "errors": [],
+  "method": "Chrome Canvas；正常碰撞、资源、技能和敌我 AI，固定步进加速移动与战斗；菜单使用实际键鼠。"
+}

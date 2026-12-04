@@ -13,7 +13,8 @@ async function start() {
   const world=await World.load("./maps/"+mapId+".tmj");
   const combatMode=query.get("mode")!=="explore";
   const renderer=new Renderer($("scene"),world,combatMode?1.65:1);
-  const survey=new Exploration(world,mapId);
+  const expeditionMode=combatMode && mapId==="city" && !["training","combat"].includes(query.get("mode")) && !query.has("party");
+  const survey=new Exploration(world,expeditionMode?mapId+".expedition":mapId);
   const p={x:world.spawn.x,y:world.spawn.y,facing:"front",walking:false,stride:0};
   const initial=survey.checkpoint;
   if (initial) {p.x=initial.p.useX;p.y=initial.p.useY;}
@@ -39,6 +40,7 @@ async function start() {
     canvas.addEventListener("lostpointercapture",()=>{battle.held=false;});
     addEventListener("pointerup",()=>{battle.held=false;});
   }
+  const expedition=expeditionMode?new (await import("./expedition/runtime.js")).Expedition(battle,survey,query.get("seed")):null;
   function respawn() {
     const cp=survey.checkpoint;
     const x=cp?.p.useX??world.spawn.x,y=cp?.p.useY??world.spawn.y;
@@ -47,6 +49,7 @@ async function start() {
   }
   function use() {
     if(chartOpen||battle?.paused||p.hp===0) return;
+    if(expedition){expedition.interact();return;}
     const point=world.nearby(p.x,p.y);
     if (!point) return;
     if (point.kind==="Rest") {
@@ -77,7 +80,7 @@ async function start() {
     $("chartProgress").textContent="已测绘 "+survey.percent()+"%";
   }
   function toggleChart() {
-    if(battle && (battle.panel.open||p.hp<=0))return;
+    if(battle && (battle.panel.open||expedition?.paused||p.hp<=0))return;
     chartOpen=!chartOpen;if(battle){battle.chart=chartOpen;battle.clearInput();}$("chart").hidden=!chartOpen;keys.clear();motion.x=motion.y=0;
     if(chartOpen) {p.walking=false;drawChart();$("closeChart").focus();}
     else $("scene").focus({preventScroll:true});
@@ -92,6 +95,12 @@ async function start() {
     const ox=world.meta.originTileX||0,oy=world.meta.originTileY||0;
     $("coordinates").textContent="X "+String(Math.floor(p.x/16)+ox).padStart(3,"0")+"   Y "+String(Math.floor(p.y/16)+oy).padStart(3,"0");
     $("percent").textContent=survey.percent()+"%";survey.draw($("mini"),p);
+    if(expedition){
+      expedition.ui.hud();const m=expedition.running?expedition.nearest():null;
+      $("interact").hidden=!m||chartOpen||expedition.paused;
+      if(m)$("interact").textContent=expedition.nearby().length>1?"F　选择现场交互":"F　"+m.label;
+      return;
+    }
     near=world.nearby(p.x,p.y);$("interact").hidden=!near||chartOpen;
     if(near) {
       const label=near.kind==="Rest"?"休息":near.kind==="Loot"?(survey.opened.has(near.p.key)?"查看空箱":"检查装备箱"):"访问终端";
@@ -142,6 +151,15 @@ async function start() {
   $("miniButton").onclick=toggleChart;$("closeChart").onclick=toggleChart;$("interact").onclick=use;
   addEventListener("keydown",e=>{
     if (e.metaKey||e.ctrlKey||e.altKey) return;
+    if(expedition?.screen){
+      if(!e.repeat&&e.code==="Escape"){e.preventDefault();expedition.ui.close();}
+      return;
+    }
+    if(expedition?.running&&!chartOpen&&!e.repeat){
+      if(e.code==="KeyG"){expedition.ui.show("bag");return;}
+      if(e.code==="Escape"&&!battle.party.aiming){expedition.ui.show("pause");return;}
+      if(e.code==="KeyJ"){expedition.ui.show("orders");return;}
+    }
     if (battle?.panel.open){
       if(!e.repeat&&["Escape","KeyG"].includes(e.code)){e.preventDefault();battle.panel.toggle();} return;
     }
@@ -177,11 +195,11 @@ async function start() {
   stick.onlostpointercapture=reset;
   addEventListener("blur",reset);
   addEventListener("resize",()=>{renderer.resize();renderer.follow(p,0,true);});
-  addEventListener("pagehide",()=>survey.save());
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){reset();survey.save();}});
+  addEventListener("pagehide",()=>{expedition?.save();survey.save();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){reset();expedition?.save();survey.save();}});
   // The prototype exposes the same live APIs used by gameplay and acceptance.
-  window.cityGame={world,player:p,renderer,survey,battle,respawn:battle?()=>battle.restart():respawn,interact:use,refreshLoot};
+  window.cityGame={world,player:p,renderer,survey,battle,expedition,respawn:battle?()=>battle.restart():respawn,interact:use,refreshLoot};
   survey.discover(p.x,p.y);updateHud();$("loading").hidden=true;
-  $("scene").focus({preventScroll:true});requestAnimationFrame(tick);
+  if(!expedition)$("scene").focus({preventScroll:true});requestAnimationFrame(tick);
 }
 start().catch(e=>{$("loading").textContent="地图载入失败 · "+e.message;console.error(e);});

@@ -3,11 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#15212b">
-<title>测试地图 · 岑渡</title>
+<title>岑渡 · 街区远征</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="game/style.css">
 <link rel="stylesheet" href="game/combat/battle.css">
 <link rel="stylesheet" href="game/squad/squad.css">
+<link rel="stylesheet" href="game/expedition/expedition.css">
 <main id="game" aria-label="测试地图探索原型">
   <canvas id="scene" aria-label="岑渡所在的城市街区" tabindex="0"></canvas>
   <section id="location" class="hud">
@@ -37,7 +38,7 @@
       <div class="healthRail"><i id="healthBar"></i></div><div id="resources"></div>
       <div class="kit"><i id="weaponIcon"></i><span id="equippedName"></span></div>
     </section>
-    <nav id="battleMenu" aria-label="演练工具"><a href="effects.html" target="_blank" rel="noopener" class="fx-link">动作与特效</a><button id="trainButton">进入演练</button><button id="gearButton">换装 <kbd>G</kbd></button><button id="debugButton" aria-pressed="false">调试</button><button id="soundButton" aria-pressed="false">声音关</button></nav>
+    <nav id="battleMenu" aria-label="演练工具"><a href="effects.html" target="_blank" rel="noopener" class="fx-link">动作与特效</a><button id="trainButton">进入演练</button><button id="expPause" hidden>暂停 Esc</button><button id="gearButton">换装 <kbd>G</kbd></button><button id="debugButton" aria-pressed="false">调试</button><button id="soundButton" aria-pressed="false">声音关</button></nav>
     <section id="partyPanel" class="hud" hidden aria-label="全息小队指挥"></section>
     <div id="hotbar" aria-label="战斗操作"></div><pre id="debugReadout" class="hud" hidden></pre>
     <section id="loadout" class="combatModal" hidden role="dialog" aria-modal="true" aria-labelledby="loadoutTitle">
@@ -47,6 +48,10 @@
     <section id="defeat" class="combatModal" hidden role="dialog" aria-modal="true" aria-labelledby="failTitle"><div class="sheet loss"><small>行动记录</small><h2 id="failTitle">岑渡倒下了</h2><p id="result"></p><button id="restartButton">从补给点重新开始</button></div></section>
   </div>
   <div id="loading" role="status">正在载入街区…</div>
+  <button id="expObjective" class="hud" hidden aria-label="任务与路线追踪"><b></b><span></span><small></small><small></small></button>
+  <section id="expModal" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="expTitle">
+    <article class="exp-sheet"><header><span class="signal" aria-hidden="true"></span><h2 id="expTitle"></h2></header><div id="expBody"></div><p id="expNotice" role="status"></p><footer id="expFooter"></footer></article>
+  </section>
 </main>
 <script type="module" src="game/main.js"></script>
 </html>

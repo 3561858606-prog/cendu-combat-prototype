@@ -100,13 +100,23 @@ export class Exploration {
     ctx.fillStyle="#101f29";ctx.fillRect(0,0,w,h);
     ctx.drawImage(wide || this.miniFog ? this.masked : this.base,sx,sy,Math.min(spanX,this.width),Math.min(spanY,this.height),dx,dy,Math.min(spanX,this.width)*k,Math.min(spanY,this.height)*k);
     const pos=(x,y)=>[(x/16-sx)*k+dx,(y/16-sy)*k+dy];
-    for(const f of this.world.features) {
+    for(const f of this.expeditionMarks?[]:this.world.features) {
       if (!["Rest","Loot","Boss","Terminal"].includes(f.kind)) continue;
       const fx=f.x+f.w/2,fy=f.y+f.h/2;
       if (!this.fog[Math.floor(fy/16)*this.width+Math.floor(fx/16)]) continue;
       const [x,y]=pos(fx,fy);
       ctx.fillStyle={Rest:"#9af2c9",Loot:"#f0bb75",Boss:"#f284a7",Terminal:"#99c8e2"}[f.kind];
       ctx.fillRect(Math.round(x)-2,Math.round(y)-2,4,4);
+    }
+    if(this.expeditionPath){
+      const path=this.expeditionPath();ctx.save();ctx.strokeStyle='#f3d799a6';ctx.lineWidth=wide?1.4:1;ctx.setLineDash(wide?[4,3]:[2,2]);ctx.beginPath();
+      const [px,py]=pos(player.x,player.y);ctx.moveTo(px,py);for(const q of path)ctx.lineTo(...pos(q.x,q.y));ctx.stroke();ctx.restore();
+    }
+    if(this.expeditionMarks)for(const m of this.expeditionMarks()){
+      const [x,y]=pos(m.x,m.y);
+      if(x<0||y<0||x>w||y>h)continue;
+      ctx.fillStyle="#132331";ctx.fillRect(x-4,y-4,9,9);ctx.fillStyle=m.color;
+      ctx.font="bold "+(wide?13:9)+"px system-ui";ctx.textAlign="center";ctx.fillText(m.glyph,x,y+4);ctx.textAlign="start";
     }
     const [x,y]=pos(player.x,player.y);
     ctx.save();ctx.translate(Math.round(x),Math.round(y));

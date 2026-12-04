@@ -27,8 +27,8 @@ class BattleSession {
     this.clearInput();this.clock.remainder=0;this.kills=0;this.steps=0;this.failed=false;this.hitstop=0;this.restIn=0;this.squadView.fx=[];this.squadView.after=[];
     const p=this.p;p.id='cendu';p.faction='party';p.facing='front';p.walking=false;p.stride=0;
     initialize(p,heroBase,gear);this.view.reset();
-    let state=this.seed;
-    const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+    this.randomState=this.seed;
+    const random=()=>{this.randomState=(Math.imul(this.randomState,1664525)+1013904223)>>>0;return this.randomState/4294967296;};
     const sim=this.sim=new EnemySystem(this.world,this.machines.catalog,this.machines.atlas,{random});
     const core=this.core=new Combat(this.world,(type,e)=>this.event(type,e));
     core.move=(a,dx,dy)=>this.move(a,dx,dy);
@@ -103,7 +103,7 @@ class BattleSession {
     if(ally&&this.commandOnline){this.party.select(ally);this.squadPanel.show();this.squadPanel.rebuild();return true;}
     return false;
   }
-  get paused(){return this.chart||this.panel.open||this.failed||document.hidden;}
+  get paused(){return this.expedition?.paused||this.chart||this.panel.open||this.failed||document.hidden;}
   clearInput(){this.queue.length=0;this.held=false;this.party?.cancel();this.onClear?.();}
   aimPoint(){
     const c=this.renderer;
@@ -123,7 +123,7 @@ class BattleSession {
     const p=this.p,moving=Math.hypot(dx,dy),movement=moving?{x:dx/Math.max(1,moving),y:dy/Math.max(1,moving)}:null;
     if(this.paused)return;
     this.clock.advance(dt,step=>{
-      if(this.failed)return;
+      if(this.failed||this.expedition?.paused)return;
       if(this.hitstop>0){this.hitstop-=step;return;}
       const point=this.aimPoint(),u=unit(p,point);
       if(u.x||u.y)p.aim=u;
@@ -144,8 +144,9 @@ class BattleSession {
       this.sim.tick(step,{...r.camera,w:r.canvas.width,h:r.canvas.height},p.hp>0?[p,...this.party.members.filter(a=>a.hp>0)]:[]);
       for(const a of this.core.actors)if(a.finished)this.core.actors.delete(a);
       this.steps++;this.view.tick(step);this.squadView.tick(step);
-      if((this.restIn-=step)<=0){this.restIn=.4;if(this.party.members.some(a=>!a.hp))this.party.rest(this.world.nearby(p.x,p.y));}
-      if(p.hp<=0&&p.deadTime>=rules.deathTime){this.failed=true;this.clearInput();this.panel.fail();}
+      this.expedition?.tick(step);
+      if(!this.expedition&&(this.restIn-=step)<=0){this.restIn=.4;if(this.party.members.some(a=>!a.hp))this.party.rest(this.world.nearby(p.x,p.y));}
+      if(p.hp<=0&&p.deadTime>=rules.deathTime){this.failed=true;this.clearInput();if(this.expedition)this.expedition.settle('death');else this.panel.fail();}
     });
   }
   training(){
@@ -173,5 +174,5 @@ class BattleSession {
   }
   collect(ctx,sorted,view){this.enemyArt.collect(ctx,sorted,view);this.view.collect(ctx,sorted);this.squadView.collect(ctx,sorted);}
   drawHero(ctx){this.view.hero(ctx);}
-  overlay(ctx){this.view.overlay(ctx);}
+  overlay(ctx){this.view.overlay(ctx);this.expedition?.draw(ctx);}
 }

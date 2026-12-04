@@ -1,0 +1,131 @@
+{
+  "mode": "headless",
+  "browser": "158.0.8127.108",
+  "platform": "darwin",
+  "cpu": "Apple M5 Max",
+  "memoryGiB": 36,
+  "viewport": [
+    1440,
+    900
+  ],
+  "errors": [],
+  "explore": {
+    "hero": 40.53333333333319,
+    "lia": 89.01473120672439
+  },
+  "decodedSounds": 9,
+  "manualFixture": {
+    "types": [
+      "hound",
+      "drone",
+      "heavy"
+    ],
+    "direction": {
+      "x": 2038,
+      "y": 1880
+    },
+    "targets": [
+      1,
+      2
+    ]
+  },
+  "manualBeam": {
+    "pulses": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "losses": [
+      6,
+      6
+    ]
+  },
+  "manualRise": {
+    "gap": 16,
+    "radii": 13,
+    "remainingCD": 7.8500000000000005,
+    "airborne": true
+  },
+  "autoBattle": {
+    "skills": [
+      "holyBeam",
+      "holyRise",
+      "holySlash"
+    ],
+    "kills": 1,
+    "minGap": 0.018450810595803446,
+    "liaHP": 82,
+    "heroHP": 25
+  },
+  "coopWave": {
+    "heroHits": 11,
+    "liaHits": 6,
+    "casts": [
+      "guard",
+      "holyBeam",
+      "emp",
+      "bolt",
+      "bolt",
+      "bolt",
+      "bolt",
+      "bolt",
+      "bolt",
+      "bolt",
+      "bolt",
+      "reload",
+      "bolt",
+      "holySlash",
+      "bolt"
+    ],
+    "heroHP": 100,
+    "liaHP": 53,
+    "kills": 3,
+    "survivors": []
+  },
+  "path": {
+    "from": {
+      "x": 629,
+      "y": 1792
+    },
+    "to": {
+      "x": 552,
+      "y": 1800
+    },
+    "usedPath": true,
+    "wall": false,
+    "order": "guard",
+    "remaining": 4.36545428160787
+  },
+  "restAndDefeat": {
+    "fallen": 0,
+    "stillDown": 0,
+    "revived": 96,
+    "safe": "测绘站行军床",
+    "failed": true
+  },
+  "performance": {
+    "samples": 360,
+    "placed": 20,
+    "peakActiveEnemies": 16,
+    "minActiveEnemies": 16,
+    "meanActiveEnemies": 16,
+    "minFx": 72,
+    "peakFx": 79,
+    "ticks": 386,
+    "elapsedMs": 5999.7,
+    "avgFPS": 60,
+    "p50ms": 16.7,
+    "p95ms": 16.7,
+    "p99ms": 16.8,
+    "worstMs": 16.8,
+    "over25ms": 0
+  },
+  "studio": {
+    "effects": 28,
+    "actions": 15,
+    "categories": 12
+  }
+}

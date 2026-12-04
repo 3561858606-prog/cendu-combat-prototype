@@ -80,6 +80,7 @@ class BattleSession {
     this.world.emit('combat:'+type,e);
   }
   equip(slot,id){
+    if(this.expedition)return false;
     const ok=configure(this.p,{...this.p.gear,[slot]:id});
     if(ok){this.clearInput();this.world.emit('combat:equip',{actor:this.p,slot,id});}
     return ok;
@@ -150,6 +151,7 @@ class BattleSession {
     });
   }
   training(){
+    if(this.expedition)return;
     const z=this.sim.spawner.zones.find(z=>z.point.name==='广场演练')||this.sim.spawner.zones[0];
     if(!z)return;
     const spot=z.point,point=this.sim.gridPoint({x:spot.x+spot.w*.33,y:spot.y+spot.h*.55},0);
@@ -169,6 +171,7 @@ class BattleSession {
     this.renderer.follow(this.p,0,true);this.flash('演练开始 · '+spot.name);
   }
   restart(){
+    if(this.expedition)return;
     Object.assign(this.p,this.respawnPoint?.()||this.world.spawn);this.reset(this.p.gear);
     this.renderer.follow(this.p,0,true);this.flash('已重整装备');this.renderer.canvas.focus();
   }

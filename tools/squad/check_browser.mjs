@@ -23,7 +23,8 @@ try{
  const screen=async key=>page.evaluate(key=>{
    const {battle:b,renderer:r}=cityGame,pos=window[key],box=r.canvas.getBoundingClientRect();return [box.left+(pos.x-Math.round(r.camera.x))*box.width/r.canvas.width,box.top+(pos.y-Math.round(r.camera.y))*box.height/r.canvas.height];
  },key);
- const start=await state();await page.keyboard.down('a');await page.waitForTimeout(360);await page.keyboard.up('a');await page.waitForTimeout(500);
+ const start=await state(),stepStart=await page.evaluate(()=>cityGame.battle.steps);await page.keyboard.down('a');
+ await page.waitForFunction(step=>cityGame.battle.steps>=step+22,stepStart);await page.keyboard.up('a');await page.waitForTimeout(500);
  const moved=await state();report.explore={hero:Math.hypot(moved.px-start.px,moved.py-start.py),lia:Math.hypot(moved.x-start.x,moved.y-start.y)};
  assert(report.explore.hero>15&&report.explore.lia>10);
  await page.keyboard.press('1');assert(await page.locator('.party-body').isVisible());await page.selectOption('select[aria-label="小队阵型"]','rear');

@@ -1,0 +1,61 @@
+{
+  "browser": "158.0.8127.108",
+  "paths": {
+    "victory": {
+      "seed": 711,
+      "goals": [
+        "uplink",
+        "salvage"
+      ],
+      "events": [
+        "trial",
+        "crate",
+        "repair",
+        "beacon"
+      ],
+      "runId": "exp-1",
+      "outcome": "victory",
+      "success": true,
+      "roster": [],
+      "materials": 48,
+      "earnedMaterials": 48,
+      "loot": [
+        {
+          "uid": "exp-1/box-0/0",
+          "def": "reflector",
+          "quality": "uncommon",
+          "rank": 0
+        },
+        {
+          "uid": "exp-1/drop-56/0",
+          "def": "relayScope",
+          "quality": "uncommon",
+          "rank": 0
+        }
+      ],
+      "lost": [],
+      "discardedSupply": 26,
+      "details": {
+        "completed": 2,
+        "elapsed": 1284.5666666658271,
+        "kills": 56,
+        "events": 1,
+        "mods": [
+          "overdrive",
+          "sabot",
+          "dash_charge",
+          "dense_guard",
+          "guard_counter"
+        ]
+      }
+    }
+  },
+  "errors": [],
+  "method": "Chrome Canvas；正常碰撞、资源、技能和敌我 AI，固定步进加速移动与战斗；菜单使用实际键鼠。",
+  "camp": {
+    "rankBeforeSmelt": 3,
+    "beforeSmelt": 22,
+    "afterSmelt": 37,
+    "reloadConfirmed": true
+  }
+}

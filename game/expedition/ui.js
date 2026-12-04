@@ -1,7 +1,8 @@
 import {gearCatalog,describeItem,upgradeCost,salvageValue,compatibleSlots,compareItems,qualities} from './gear.js';
 import {slotNames} from '../combat/catalog.js';
 import {missions} from './routes.js';
-import {MODIFIERS} from './modifiers.js';
+import {operationOptions} from './operations.js';
+import {MODIFIERS,offerModifiers} from './modifiers.js';
 import {EVENT_TYPES,eventHint} from './challenges.js';
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -32,7 +33,10 @@ export class ExpeditionPanel {
     this.show(x.screen==='abandon'?'pause':'');
   }
   show(screen){
-    const x=this.exp;x.screen=screen;x.b.clearInput();this.root.hidden=!screen;this.confirm=null;this.notice.textContent='';
+    const x=this.exp;
+    if(screen==='storage')x.persistenceBlocked=true;
+    if(x.persistenceBlocked)screen='storage';
+    x.screen=screen;x.b.clearInput();this.root.hidden=!screen;this.confirm=null;this.notice.textContent='';
     document.body.classList.toggle('exp-dialog',!!screen);
     if(screen){this.render();this.root.focus({preventScroll:true});}
     else x.b.renderer.canvas.focus({preventScroll:true});
@@ -43,7 +47,7 @@ export class ExpeditionPanel {
     $('expTitle').textContent=titles[s]||'';this.list.replaceChildren();this.footer.replaceChildren();
     this.notice.textContent=x.error||(!x.store.readable?x.store.error:'');
     const fn=this[s];if(typeof fn==='function')fn.call(this);
-    if(!['camp','mods','report','storage'].includes(s))this.button(x.running?'返回街区':'返回营地',()=>this.close(),{id:'back'});
+    if(!['camp','mods','report','storage','pause'].includes(s))this.button(x.running?'返回街区':'返回营地',()=>this.close(),{id:'back'});
   }
   camp(){
     const x=this.exp,store=x.store,p=store.state.profile,r=x.run;
@@ -66,7 +70,7 @@ export class ExpeditionPanel {
     this.button('图鉴',()=>this.show('codex'),{id:'codex'});
     if(store.state.lastReport)this.button('上次行动报告',()=>this.show('report'));
     const link=make('a','进入旧版战斗演练');link.href='?mode=training';this.footer.append(link);
-    this.text('WASD 移动，Shift 奔跑，鼠标普攻，R 武器动作，空格闪避，Q / E 主动技能。F 交互，M 地图，G 背包，Esc 暂停。','small');
+    this.text('WASD 移动，Shift 奔跑，鼠标普攻，R 武器动作，空格闪避，Q / E 主动技能。F 交互，M 地图，J 追踪，G 背包，Esc 暂停。','small');
   }
   bag(){
     const x=this.exp,store=x.store,current=x.run||store.state.profile,bag=store.inventory();
@@ -142,7 +146,7 @@ export class ExpeditionPanel {
   }
   mods(){
     const x=this.exp,p=x.route.pending[0];this.text('选取一项，持续到本次远征结束。');
-    const list=this.group('option-list');
+    const list=this.group('option-list');this.button('保存并返回营地',()=>x.saveExit(),{id:'save-exit'});
     for(const id of p.options)this.button(MODIFIERS[id].name+'　'+MODIFIERS[id].description,()=>x.takeMod(id),{parent:list,id:'mod-'+id});
   }
   box(){
@@ -153,13 +157,14 @@ export class ExpeditionPanel {
     const x=this.exp,t=this.target,m=missions[t.type];
     this.text(m.name+' · '+m.steps[t.stage],'h3');
     this.text('地点　'+t.stops[t.stage].district+'　／　进度 '+(t.stage+1)+' / '+t.stops.length);
-    this.text((t.type==='uplink'?'守住终端 72 像素范围，累计校准 '+m.scan+' 秒，同时清除守卫。':'击破现场守卫，返回标记处按 F 取回数据。')+
-      (t.stage?' 敌群含一台精英。任务完成后获得 7 材料、4 补给及一项改装。':' 首段报酬为 3 材料、4 补给及一项改装。'));
-    this.button('开始行动',()=>x.activateObjective(),{cls:'primary',id:'start-objective'});
+    this.text('清除起点护卫后，前往地图上的接驳标记。装置沿街推进时可分头搜索装备、参加支线或休整；贴近装置和使用沿路加速器可缩短行程。');
+    this.text((t.stage?'完成主要目标获得 7 材料':'完成首段获得 3 材料')+'、4 补给及一项局内改装。无兼容改装时额外获得 3 材料。');
+    for(const op of operationOptions(t))this.button(op.label+'　'+op.description,()=>x.activateObjective(op.id),{parent:this.list,cls:'route-choice',id:op.id==='mapped'?'start-objective':'start-breach'});
   }
   event(){
     const x=this.exp,e=this.target,spec=EVENT_TYPES[e.type];this.text(spec.name,'h3');
     if(e.status!=='ready'){this.text(eventHint(e));return;}
+    if(spec.choices.some(op=>op.reward.includes('改装')))this.text('改装无可用候选时，返还 3 强化材料。','small');
     const list=this.group('option-list');
     for(const op of spec.choices)this.button(op.label+'　'+op.risk+'　'+op.reward,()=>{if(!x.choose(e,op.id))x.error='当前条件无法执行此选项';},{parent:list,id:'event-'+op.id});
   }
@@ -168,7 +173,8 @@ export class ExpeditionPanel {
     this.text((open?'区域安全':'近处仍有敌人，需先脱战')+'　·　复活剩余 '+p.revive+' 次　·　额外服务剩余 '+p.service+' 次');
     this.button('复活阵亡队友',()=>x.service(p,'revive'),{disabled:!open||!p.revive||!x.b.party.members.some(a=>!a.hp),id:'revive'});
     this.button('恢复 58% 生命并补充资源',()=>x.service(p,'heal'),{disabled:!open||!p.service,id:'heal'});
-    this.button('采购一项改装 · 6 补给',()=>x.service(p,'mod'),{disabled:!open||!p.service||x.run.supply<6,id:'service-mod'});
+    const available=offerModifiers(x.route.mods,x.run.seed,x.run.roster,x.store.loadout()).length>0;
+    this.button(available?'采购一项改装 · 6 补给':'暂无兼容改装',()=>x.service(p,'mod'),{disabled:!open||!p.service||x.run.supply<6||!available,id:'service-mod'});
   }
   boss(){
     this.text('七号试验场 · 中央安保机','h3');
@@ -183,7 +189,7 @@ export class ExpeditionPanel {
     const x=this.exp,r=x.route,card=$('expObjective');
     card.hidden=!x.running;$('expPause').hidden=!x.running;
     if(!x.running)return;
-    const markers=x.markers(),mark=markers.find(m=>m.id===r.tracked)||markers.find(m=>m.id==='main'||m.id==='boss');
+    const mark=x.focusMark();
     const heading=mark?['东','东南','南','西南','西','西北','北','东北'][(Math.round(Math.atan2(mark.y-x.b.p.y,mark.x-x.b.p.x)/(Math.PI/4))+8)%8]:'';
     const line=mark?heading+' '+Math.round(Math.hypot(mark.x-x.b.p.x,mark.y-x.b.p.y)/16)+' 格　'+mark.label:'';
     const status=r.events.find(e=>e.status==='active');

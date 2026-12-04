@@ -8,3 +8,4 @@
 .exp-dialog #expObjective,.exp-dialog #tactical,.exp-dialog #location,.exp-dialog #miniButton,.exp-dialog #controls{visibility:hidden}
 @media(max-width:560px){.exp-sheet>header,.exp-sheet>footer,#expBody{padding:10px 12px}.bag-grid{grid-template-columns:1fr}.bag-list{max-height:20vh}.crew,.codex-list{grid-template-columns:1fr}#expObjective{left:8px;top:90px}}
 .crew label{display:grid;grid-template-columns:52px 16px 1fr;align-items:center;gap:0 5px;min-height:74px}.crew label b{font-size:14px}.crew label input{margin:0}.crew label small{grid-column:2/4;margin:0;align-self:start}.crew-pixel{display:block;grid-row:1/3;width:52px;height:58px;image-rendering:pixelated;background-repeat:no-repeat}.crew-pixel.lia{background-image:url('../../art/squad/lia/actions.png');background-position:-15px -12px}.crew-pixel.novi{background-image:url('../../art/squad/novi/actions.png');background-position:-6px -4px}
+.route-choice{display:block;width:100%;text-align:left;margin-top:8px}

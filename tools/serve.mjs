@@ -24,7 +24,7 @@ const server=createServer(async(req,res)=>{
   } catch {res.writeHead(404).end();}
 });
 const auto=process.argv.includes("--open");
-const entry=process.argv.includes("--enemies")?"enemies.html":process.argv.includes("--explore")?"?mode=explore":"";
+const entry=process.argv.includes("--enemies")?"enemies.html":process.argv.includes("--explore")?"?mode=explore":process.argv.includes("--training")?"?mode=training":"";
 const openURL=url=>spawn("open",[url],{stdio:"ignore"});
 server.on("error",async err=>{
   if(err.code==="EADDRINUSE" && auto) {

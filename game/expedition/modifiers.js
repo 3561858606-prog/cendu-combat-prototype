@@ -27,7 +27,7 @@ function equipped(gear){
 }
 export function offerModifiers(owned,seed=1,roster=[],gear=null,n=3,experimental=false) {
   const ids=idsOf(owned),families=new Set(ids.map(i=>MODIFIERS[i]?.family).filter(Boolean));
-  const members=roster.map(a=>a.id||a),loadout=equipped(gear),known=loadout.length>0;
+  const members=roster.map(a=>a.id||a),loadout=equipped(gear),known=gear!=null;
   const enabled=new Set(loadout.flatMap(item=>[...Object.keys(item.bindings||{}),...Object.values(item.bindings||{}),item.skill]));
   const eligible=Object.entries(MODIFIERS).filter(([id,m])=>{
     if(experimental&&m.trait&&m.trait!=='pierce')return false;

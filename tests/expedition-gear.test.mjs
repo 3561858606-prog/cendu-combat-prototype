@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {ExpeditionStore} from '../game/expedition/store.js';
-import {gearCatalog,economy,lootPool,instanceStats,salvageValue} from '../game/expedition/gear.js';
+import {gearCatalog,economy,lootPool,instanceStats,salvageValue,compareItems} from '../game/expedition/gear.js';
 import {Combat,initialize,configure} from '../game/combat/core.js';
 import {heroBase,starter} from '../game/combat/catalog.js';
 
@@ -98,4 +98,12 @@ test('追加脉冲只一次、无二级触发，屏障完全拦截保护引导�
   hero.action={released:false,spec:{}};hero.fieldAbsorb=()=>8;hero.shield=3;const hit=combat.strike(target,hero,{damage:8});
   assert.equal(hit.loss,0);assert.equal(hit.absorbed,8);assert(!hit.interrupt);assert(hero.action);
   const next=combat.strike(target,hero,{damage:15});assert.equal(next.loss,4);assert(!hero.action);
+});
+
+test('装备比较同时汇总实例属性与原有固定属性，展示替换差额',()=>{
+  const standard={quality:'common',rank:0};
+  const armor={...standard,def:'brace'},shield={...standard,def:'emitter'},enhanced={...armor,rank:1};
+  assert.match(compareItems(enhanced,shield),/生命上限 \+29/);
+  assert.match(compareItems(shield,armor),/生命上限 -24/);
+  assert.match(compareItems(armor,null),/空槽/);
 });

@@ -28,7 +28,7 @@ export const lootPool = ['sword','reflector','penetrator','relayScope','capacito
 export const gearCatalog = Object.fromEntries(Object.entries(items).map(([id,item])=>[
   id,{id,...item,description:notes[id],attribute:traitsBySlot[item.slot][0],step:traitsBySlot[item.slot][1]}
 ]));
-export const statNames={hp:'生命上限',power:'技能伤害',speed:'移动速度'};
+export const statNames={hp:'生命上限',power:'技能伤害',speed:'移动速度',defense:'防御'};
 export function instanceStats(instance){
   const def=gearCatalog[instance.def],quality=qualities[instance.quality];
   return {[def.attribute]:(instance.rank+quality.bonus)*def.step};
@@ -44,9 +44,18 @@ export function describeItem(item){
 }
 export function compatibleSlots(defId){return Object.keys(slots).filter(slot=>slots[slot]===gearCatalog[defId]?.slot);}
 export function compareItems(item,equipped){
-  const desc=describeItem(item);
-  if(!equipped)return desc+' 当前槽位空置。';
-  const [stat,value]=Object.entries(instanceStats(item))[0],delta=value-(instanceStats(equipped)[stat]||0);
-  return desc+' 替换 '+gearCatalog[equipped.def].name+'，独立'+statNames[stat]+' '+(delta>=0?'+':'')+delta+'。现有效果：'+gearCatalog[equipped.def].description;
+  if(!equipped)return '空槽，装入后启用此装备。';
+  const total=i=>{
+    const out={...gearCatalog[i.def].stats};
+    for(const [key,n] of Object.entries(instanceStats(i)))out[key]=(out[key]||0)+n;
+    return out;
+  };
+  const next=total(item),old=total(equipped);
+  const changes=Object.keys(statNames).flatMap(k=>{
+    const delta=(next[k]||0)-(old[k]||0);
+    return delta?[statNames[k]+' '+(delta>0?'+':'')+delta]:[];
+  });
+  const previous=gearCatalog[equipped.def];
+  return '替换 '+previous.name+'。'+(changes.length?changes.join('，'):'静态属性相同')+'。卸下效果：'+previous.description;
 }
 export function describeSlots(uid,slotsByUid){return Object.keys(slotsByUid).filter(s=>slotsByUid[s]===uid).map(s=>slotNames[s]).join('、');}

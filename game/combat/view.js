@@ -131,6 +131,13 @@ export class BattleView{
       c.lineWidth=2;c.strokeStyle='#15212b';c.strokeText(f.label,f.x,y);c.fillStyle=f.color;c.fillText(f.label,f.x,y);
     }
     c.globalAlpha=1;c.lineWidth=1;
+    const charge=p.gearCharge;
+    if(p.hp>0&&charge&&(charge.interruptShot||charge.shieldCounter||charge.dashShot)){
+      const label=charge.interruptShot?'接力 +12':charge.shieldCounter?'反击 +10':'机动 +9';
+      c.font='bold 9px system-ui';c.lineWidth=3;c.strokeStyle='#13202c';c.fillStyle='#ffe29b';
+      c.strokeText(label,Math.round(p.x),Math.round(p.y)-47);c.fillText(label,Math.round(p.x),Math.round(p.y)-47);
+      c.lineWidth=1;c.font='bold 9px monospace';
+    }
     for(const a of s.core.actors){
       if(!a.hp)continue;
       const tag=a.effects.stun?'✦':a.effects.burn?'▲':a.effects.slow?'≈':a===p.marked?'⌖':'';

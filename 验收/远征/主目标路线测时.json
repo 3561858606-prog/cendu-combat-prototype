@@ -1,0 +1,216 @@
+{
+  "browser": "158.0.8127.108",
+  "method": "实际城区栅格寻路，独立行动推进、角色以 130 像素/秒移动、主动提前接驳并使用加速器。统计四段主任务本身，不含巡逻战斗、段间转移、支线、营地和首领。",
+  "samples": [
+    {
+      "seed": 170,
+      "mode": "mapped",
+      "phases": [
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 8800,
+          "playerPixels": 15598,
+          "seconds": 277
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 8800,
+          "playerPixels": 11851,
+          "seconds": 165
+        },
+        {
+          "mission": "salvage",
+          "stage": 0,
+          "devicePixels": 8768,
+          "playerPixels": 16697,
+          "seconds": 258
+        },
+        {
+          "mission": "salvage",
+          "stage": 1,
+          "devicePixels": 8768,
+          "playerPixels": 18588,
+          "seconds": 279
+        }
+      ],
+      "minutes": 16.3
+    },
+    {
+      "seed": 170,
+      "mode": "breach",
+      "phases": [
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 4384,
+          "playerPixels": 8748,
+          "seconds": 125
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 4448,
+          "playerPixels": 4907,
+          "seconds": 74
+        },
+        {
+          "mission": "salvage",
+          "stage": 0,
+          "devicePixels": 4432,
+          "playerPixels": 9976,
+          "seconds": 119
+        },
+        {
+          "mission": "salvage",
+          "stage": 1,
+          "devicePixels": 4416,
+          "playerPixels": 8418,
+          "seconds": 125
+        }
+      ],
+      "minutes": 7.4
+    },
+    {
+      "seed": 250,
+      "mode": "mapped",
+      "phases": [
+        {
+          "mission": "uplink",
+          "stage": 0,
+          "devicePixels": 8848,
+          "playerPixels": 19193,
+          "seconds": 283
+        },
+        {
+          "mission": "uplink",
+          "stage": 1,
+          "devicePixels": 8800,
+          "playerPixels": 15266,
+          "seconds": 238
+        },
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 8768,
+          "playerPixels": 16529,
+          "seconds": 277
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 8704,
+          "playerPixels": 12806,
+          "seconds": 165
+        }
+      ],
+      "minutes": 16.1
+    },
+    {
+      "seed": 250,
+      "mode": "breach",
+      "phases": [
+        {
+          "mission": "uplink",
+          "stage": 0,
+          "devicePixels": 4544,
+          "playerPixels": 10248,
+          "seconds": 131
+        },
+        {
+          "mission": "uplink",
+          "stage": 1,
+          "devicePixels": 4448,
+          "playerPixels": 7746,
+          "seconds": 109
+        },
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 4352,
+          "playerPixels": 9713,
+          "seconds": 125
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 4384,
+          "playerPixels": 7210,
+          "seconds": 76
+        }
+      ],
+      "minutes": 7.4
+    },
+    {
+      "seed": 429,
+      "mode": "mapped",
+      "phases": [
+        {
+          "mission": "uplink",
+          "stage": 0,
+          "devicePixels": 8784,
+          "playerPixels": 18763,
+          "seconds": 280
+        },
+        {
+          "mission": "uplink",
+          "stage": 1,
+          "devicePixels": 8800,
+          "playerPixels": 17554,
+          "seconds": 241
+        },
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 8752,
+          "playerPixels": 14942,
+          "seconds": 274
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 8736,
+          "playerPixels": 13917,
+          "seconds": 167
+        }
+      ],
+      "minutes": 16
+    },
+    {
+      "seed": 429,
+      "mode": "breach",
+      "phases": [
+        {
+          "mission": "uplink",
+          "stage": 0,
+          "devicePixels": 4384,
+          "playerPixels": 8819,
+          "seconds": 125
+        },
+        {
+          "mission": "uplink",
+          "stage": 1,
+          "devicePixels": 4608,
+          "playerPixels": 9571,
+          "seconds": 114
+        },
+        {
+          "mission": "cipher",
+          "stage": 0,
+          "devicePixels": 4432,
+          "playerPixels": 5999,
+          "seconds": 123
+        },
+        {
+          "mission": "cipher",
+          "stage": 1,
+          "devicePixels": 4448,
+          "playerPixels": 4498,
+          "seconds": 74
+        }
+      ],
+      "minutes": 7.3
+    }
+  ]
+}
